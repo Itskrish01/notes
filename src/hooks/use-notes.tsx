@@ -28,48 +28,6 @@ export function useNotes() {
   const [isCreating, setIsCreating] = useState(false);
   const router = useRouter();
 
-  // Fetch all notes
-  const fetchNotes = useCallback(async () => {
-    try {
-      setLoading(true);
-      const response = await fetch("/api/notes");
-
-      if (!response.ok) {
-        throw new Error("Failed to fetch notes");
-      }
-
-      const data = await response.json();
-      setNotes(data);
-    } catch (error) {
-      console.error("Error fetching notes:", error);
-      toast.error("Failed to load notes");
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  // Fetch a specific note
-  const fetchNote = useCallback(async (id: string) => {
-    try {
-      setLoading(true);
-      const response = await fetch(`/api/notes/${id}`);
-
-      if (!response.ok) {
-        throw new Error("Failed to fetch note");
-      }
-
-      const data = await response.json();
-      setSelectedNote(data);
-      return data;
-    } catch (error) {
-      console.error("Error fetching note:", error);
-      toast.error("Failed to load note");
-      return null;
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
   // Create a new note
   const createNote = useCallback(
     async (note: { title: string; content: string; tagIds?: string[] }) => {
@@ -281,19 +239,12 @@ export function useNotes() {
     setIsCreating(false);
   }, []);
 
-  // Load notes on mount
-  useEffect(() => {
-    fetchNotes();
-  }, [fetchNotes]);
-
   return {
     notes,
     loading,
     selectedNote,
     isCreating,
     setSelectedNote,
-    fetchNotes,
-    fetchNote,
     createNote,
     updateNote,
     deleteNote,
