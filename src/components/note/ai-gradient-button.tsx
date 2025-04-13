@@ -52,16 +52,6 @@ export function AIGradientButton({
         {icon}
         <span>{label}</span>
       </div>
-
-      {/* Advanced gradient background */}
-      <div
-        className={cn(
-          "absolute inset-0 opacity-0 bg-gradient-to-r",
-          loading
-            ? "opacity-100 gradient-pulse"
-            : "group-hover:opacity-10 ai-button-shine transition-opacity"
-        )}
-      />
     </Button>
   );
 }
