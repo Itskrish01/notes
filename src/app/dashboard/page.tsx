@@ -171,48 +171,42 @@ export default async function DashboardPage({
 
               return (
                 <Link href={`/dashboard/notes/${note.id}`} key={note.id}>
-                  <Card className="group cursor-pointer overflow-hidden transition-all hover:shadow-md hover:border-primary/30 flex flex-col h-full relative">
-                    <div
-                      className={cn(
-                        "h-1 w-full bg-gradient-to-r absolute inset-x-0 top-0",
-                        note.tags.length > 0
-                          ? "from-primary/80 to-primary/40"
-                          : "from-muted-foreground/30 to-muted-foreground/10"
-                      )}
-                    />
+                  <div className="group relative flex flex-col h-full overflow-hidden rounded-lg border border-border/50 bg-background transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-[0_10px_40px_-25px_rgba(0,0,0,0.15)]">
+                    {/* Gradient line animation on hover */}
+
+                    {/* Recent badge */}
                     {isRecent && (
-                      <div className="absolute top-3 right-3">
-                        <div className="bg-emerald-500/10 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-[10px] font-medium px-1.5 py-0.5 rounded-sm flex items-center gap-1">
-                          <Sparkles className="h-3 w-3" />
-                          <span>Recent</span>
+                      <div className="absolute right-3 bottom-3 z-10">
+                        <div className="flex items-center gap-1 rounded-full border border-border/50 bg-background/80 px-2.5 py-1 shadow-sm backdrop-blur-sm">
+                          <Sparkles className="h-3 w-3 text-primary" />
+                          <span className="text-[10px] font-medium text-primary">
+                            Recent
+                          </span>
                         </div>
                       </div>
                     )}
-                    <CardHeader className="pb-2 pt-4">
-                      <div className="flex items-start justify-between">
-                        <CardTitle className="text-lg sm:text-xl line-clamp-1 group-hover:text-primary transition-colors">
-                          {note.title}
-                        </CardTitle>
-                        <BookOpen className="h-4 w-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
+
+                    {/* Header */}
+                    <div className="p-4 pb-2">
+                      <div className="flex items-start justify-between gap-3">
+                        <h3 className="line-clamp-1 text-base font-medium leading-tight text-foreground transition-colors group-hover:text-primary">
+                          {note.title || "Untitled Note"}
+                        </h3>
+                        <BookOpen className="h-4 w-4 flex-shrink-0 text-muted-foreground/70 transition-all group-hover:scale-110 group-hover:text-primary" />
                       </div>
-                      {note.tags.length > 0 && (
-                        <div className="flex flex-wrap gap-1 mt-1.5">
-                          {note.tags.map((tag) => (
-                            <Badge
-                              key={tag.id}
-                              variant="secondary"
-                              className="text-xs font-normal"
-                            >
-                              {tag.name}
-                            </Badge>
-                          ))}
-                        </div>
-                      )}
-                    </CardHeader>
-                    <CardContent className="text-sm flex-1">
-                      <div className="line-clamp-3 text-muted-foreground min-h-[4.5rem]">
+                      <p className="mt-1.5 text-[11px] font-medium tracking-wide text-muted-foreground/70">
+                        {formatDistanceToNow(new Date(note.updatedAt), {
+                          addSuffix: true,
+                        })}
+                      </p>
+                    </div>
+
+                    {/* Content */}
+                    <div className="flex-grow px-4 pb-3 pt-0">
+                      <div className="min-h-[4.5rem] leading-relaxed">
                         {note.content ? (
-                          <span
+                          <p
+                            className="line-clamp-3 text-sm text-muted-foreground/90"
                             dangerouslySetInnerHTML={{
                               __html:
                                 note.content
@@ -222,21 +216,27 @@ export default async function DashboardPage({
                             }}
                           />
                         ) : (
-                          <span className="italic text-muted-foreground/70">
+                          <p className="text-sm italic text-muted-foreground/50">
                             No content
-                          </span>
+                          </p>
                         )}
                       </div>
-                    </CardContent>
-                    <CardFooter className="pt-2 border-t text-xs text-muted-foreground flex items-center gap-2 mt-auto">
-                      <Clock className="h-3 w-3" />
-                      <span>
-                        {formatDistanceToNow(new Date(note.updatedAt), {
-                          addSuffix: true,
-                        })}
-                      </span>
-                    </CardFooter>
-                  </Card>
+                    </div>
+
+                    {/* Tags */}
+                    {note.tags.length > 0 && (
+                      <div className="mt-auto flex flex-wrap gap-1.5 px-4 pb-4 pt-0">
+                        {note.tags.map((tag) => (
+                          <span
+                            key={tag.id}
+                            className="inline-flex rounded-md bg-secondary px-2 py-0.5 text-[10px] font-medium tracking-wide text-secondary-foreground transition-colors hover:bg-primary/10 hover:text-primary"
+                          >
+                            {tag.name}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
                 </Link>
               );
             });

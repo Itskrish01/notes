@@ -48,10 +48,21 @@ import {
 } from "@/components/ui/hover-card";
 import { AIFeaturesPanel } from "./ai-features-panel";
 import { BackgroundGradient } from "../ui/background-gradient";
+
 interface NoteEditorProps {
   noteId?: string;
   isCreating?: boolean;
   onCancel?: () => void;
+  initialNote?: {
+    id: string;
+    title: string;
+    content: string;
+    tags: Array<{ id: string; name: string }>;
+    createdAt: string;
+    updatedAt: string;
+    isFavorite: boolean;
+    isArchived: boolean;
+  };
 }
 
 interface Tag {
@@ -64,19 +75,22 @@ export function NoteEditor({
   noteId,
   isCreating = false,
   onCancel,
+  initialNote,
 }: NoteEditorProps) {
-  const [title, setTitle] = useState("");
-  const [content, setContent] = useState("");
-  const [selectedTagIds, setSelectedTagIds] = useState<string[]>([]);
+  const [title, setTitle] = useState(initialNote?.title ?? "");
+  const [content, setContent] = useState(initialNote?.content ?? "");
+  const [selectedTagIds, setSelectedTagIds] = useState<string[]>(
+    initialNote?.tags.map((tag) => tag.id) ?? []
+  );
   const [saving, setSaving] = useState(false);
   const [tagDialogOpen, setTagDialogOpen] = useState(false);
   const [newTagName, setNewTagName] = useState("");
-  const [note, setNote] = useState<any>(null);
+
   const [isMobile, setIsMobile] = useState(false);
   const [showTips, setShowTips] = useState(true);
 
   const router = useRouter();
-  const { fetchNote, createNote, updateNote } = useNotes();
+  const { createNote, updateNote } = useNotes();
   const { tags, createTag } = useTags();
 
   const {
@@ -96,48 +110,20 @@ export function NoteEditor({
     loadingFixGrammar,
   } = useAI();
 
-  // Clean AI-generated content by removing markdown code blocks
-  const cleanAIContent = (content: string) => {
-    // Remove markdown code blocks (```html, ```javascript, etc.)
-    return content.replace(/```(\w+)?|```/g, "");
-  };
-
-  // Check for mobile viewport
   useEffect(() => {
     if (typeof window !== "undefined") {
       const checkScreenSize = () => {
         setIsMobile(window.innerWidth < 768);
       };
 
-      // Initial check
       checkScreenSize();
 
-      // Add event listener for resize
       window.addEventListener("resize", checkScreenSize);
 
-      // Cleanup
       return () => window.removeEventListener("resize", checkScreenSize);
     }
   }, []);
 
-  // Fetch note data if editing an existing note
-  useEffect(() => {
-    if (noteId && !isCreating) {
-      const loadNote = async () => {
-        const note = await fetchNote(noteId);
-        if (note) {
-          setNote(note);
-          setTitle(note.title);
-          setContent(note.content);
-          setSelectedTagIds(note.tags.map((tag: { id: string }) => tag.id));
-        }
-      };
-
-      loadNote();
-    }
-  }, [noteId, isCreating, fetchNote]);
-
-  // Handle saving the note (create or update)
   const handleSave = useCallback(async () => {
     if (!title.trim()) {
       toast.error("Title cannot be empty");
@@ -181,7 +167,6 @@ export function NoteEditor({
     router,
   ]);
 
-  // Handle tag selection
   const handleTagSelect = (tagId: string) => {
     setSelectedTagIds((prev) =>
       prev.includes(tagId)
@@ -190,7 +175,6 @@ export function NoteEditor({
     );
   };
 
-  // Handle creating a new tag
   const handleCreateTag = async () => {
     if (!newTagName.trim()) return;
 
@@ -210,7 +194,6 @@ export function NoteEditor({
     }
   };
 
-  // Handle key press for creating a new tag
   const handleKeyPress = (e: React.KeyboardEvent) => {
     if (e.key === "Enter" && newTagName.trim()) {
       handleCreateTag();
@@ -234,21 +217,24 @@ export function NoteEditor({
               </Button>
 
               <div className="flex flex-wrap items-center gap-2 mt-2 sm:mt-0">
-                {note && !isCreating && (
+                {initialNote && !isCreating && (
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <div className="hidden sm:flex items-center text-xs text-muted-foreground mr-2">
                         <Info className="h-3.5 w-3.5 mr-1 opacity-70" />
                         <span>
                           Last edited:{" "}
-                          {format(new Date(note.updatedAt), "MMM d, yyyy")}
+                          {format(
+                            new Date(initialNote.updatedAt),
+                            "MMM d, yyyy"
+                          )}
                         </span>
                       </div>
                     </TooltipTrigger>
                     <TooltipContent>
                       <p>
                         Created on{" "}
-                        {format(new Date(note.createdAt), "MMM d, yyyy")}
+                        {format(new Date(initialNote.createdAt), "MMM d, yyyy")}
                       </p>
                     </TooltipContent>
                   </Tooltip>

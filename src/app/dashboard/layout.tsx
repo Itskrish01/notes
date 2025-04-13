@@ -2,7 +2,6 @@ import { Sidebar } from "@/components/layout/sidebar";
 import { TopBar } from "@/components/layout/top-bar";
 import { getCurrentUser } from "@/lib/session";
 import { redirect } from "next/navigation";
-import { Toaster } from "sonner";
 
 export default async function DashboardLayout({
   children,
