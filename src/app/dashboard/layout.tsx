@@ -1,5 +1,6 @@
-import { Sidebar } from "@/components/layout/sidebar";
 import { TopBar } from "@/components/layout/top-bar";
+import { ServerSidebar } from "@/components/layout/server-sidebar";
+import { ClientSidebarWrapper } from "@/components/layout/client-sidebar-wrapper";
 import { getCurrentUser } from "@/lib/session";
 import { redirect } from "next/navigation";
 
@@ -17,12 +18,16 @@ export default async function DashboardLayout({
   return (
     <div className="flex flex-col md:flex-row h-screen bg-background overflow-hidden">
       <div className="hidden md:block w-64 flex-shrink-0 h-screen border-r">
-        <Sidebar />
+        <ClientSidebarWrapper>
+          <ServerSidebar />
+        </ClientSidebarWrapper>
       </div>
 
       <div className="flex flex-col w-full h-screen overflow-hidden relative">
         <div className="md:hidden absolute z-40">
-          <Sidebar />
+          <ClientSidebarWrapper>
+            <ServerSidebar />
+          </ClientSidebarWrapper>
         </div>
 
         <TopBar user={user} />
