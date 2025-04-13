@@ -21,10 +21,13 @@ import {
   Save,
   Sparkles,
   Info,
+  Wand2,
+  RefreshCw,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useNotes } from "@/hooks/use-notes";
 import { useTags } from "@/hooks/use-tags";
+import { useAI } from "@/hooks/use-ai";
 import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
@@ -35,6 +38,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { AIGradientButton } from "./ai-gradient-button";
 
 interface NoteEditorProps {
   noteId?: string;
@@ -64,6 +68,8 @@ export function NoteEditor({
   const router = useRouter();
   const { fetchNote, createNote, updateNote } = useNotes();
   const { tags, createTag } = useTags();
+  const { generateTitle, rephraseContent, loadingTitle, loadingRephrase } =
+    useAI();
 
   // Fetch note data if editing an existing note
   useEffect(() => {
@@ -162,11 +168,39 @@ export function NoteEditor({
     }
   };
 
+  // Handle AI title generation
+  const handleGenerateTitle = async () => {
+    if (!content) {
+      toast.error("Add some content first to generate a title");
+      return;
+    }
+
+    const generatedTitle = await generateTitle(content);
+    if (generatedTitle) {
+      setTitle(generatedTitle);
+      toast.success("Title generated with AI");
+    }
+  };
+
+  // Handle AI content rephrasing
+  const handleRephraseContent = async () => {
+    if (!content) {
+      toast.error("Add some content first to rephrase");
+      return;
+    }
+
+    const rephrasedContent = await rephraseContent(content);
+    if (rephrasedContent) {
+      setContent(rephrasedContent);
+      toast.success("Content rephrased with AI");
+    }
+  };
+
   return (
     <div className="flex flex-col min-h-[calc(100vh-120px)]">
       <TooltipProvider>
         <div className="sticky top-0 z-10 bg-background/95 backdrop-blur-sm">
-          <div className="max-w-5xl mx-auto w-full px-4 pt-6 pb-2">
+          <div className="w-full px-4 pt-6 pb-2">
             <div className="flex items-center justify-between gap-2 mb-4">
               <Button
                 variant="ghost"
@@ -274,6 +308,43 @@ export function NoteEditor({
                   </DialogContent>
                 </Dialog>
 
+                {/* AI Features */}
+                <div className="flex items-center gap-2">
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <div>
+                        <AIGradientButton
+                          loading={loadingTitle}
+                          onClick={handleGenerateTitle}
+                          label="Generate Title"
+                          icon={<Wand2 className="h-4 w-4" />}
+                          disabled={!content || saving}
+                        />
+                      </div>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      <p>Use AI to generate a title based on your content</p>
+                    </TooltipContent>
+                  </Tooltip>
+
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <div>
+                        <AIGradientButton
+                          loading={loadingRephrase}
+                          onClick={handleRephraseContent}
+                          label="Rephrase"
+                          icon={<RefreshCw className="h-4 w-4" />}
+                          disabled={!content || saving}
+                        />
+                      </div>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      <p>Rephrase your content with AI</p>
+                    </TooltipContent>
+                  </Tooltip>
+                </div>
+
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Button
@@ -330,7 +401,7 @@ export function NoteEditor({
         </div>
 
         <div className="flex-1 overflow-auto">
-          <div className="max-w-5xl mx-auto px-4 py-4">
+          <div className="max-w-5xl px-4 py-4">
             <div
               className={cn(
                 "bg-card rounded-lg border shadow-sm overflow-hidden",
