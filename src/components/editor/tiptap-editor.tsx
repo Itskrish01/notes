@@ -42,6 +42,12 @@ interface TiptapEditorProps {
   saving: boolean;
 }
 
+// Helper function to clean AI-generated content
+const cleanAIContent = (content: string): string => {
+  // Remove markdown triple backticks with language identifiers
+  return content.replace(/```(\w+)?\n|```/g, "");
+};
+
 export function TiptapEditor({
   content,
   onChange,
@@ -78,7 +84,7 @@ export function TiptapEditor({
       Underline,
       CodeBlock,
     ],
-    content,
+    content: cleanAIContent(content),
     editorProps: {
       attributes: {
         class:
@@ -92,9 +98,10 @@ export function TiptapEditor({
   });
 
   useEffect(() => {
-    // Update editor content when content prop changes
+    // Update editor content when content prop changes, but clean it first
     if (editor && content !== editor.getHTML()) {
-      editor.commands.setContent(content);
+      const cleanedContent = cleanAIContent(content);
+      editor.commands.setContent(cleanedContent);
     }
   }, [editor, content]);
 

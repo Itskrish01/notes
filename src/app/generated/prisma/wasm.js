@@ -133,6 +133,7 @@ exports.Prisma.NoteScalarFieldEnum = {
   title: 'title',
   content: 'content',
   isArchived: 'isArchived',
+  isFavorite: 'isFavorite',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   userId: 'userId'

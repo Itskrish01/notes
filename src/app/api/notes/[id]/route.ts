@@ -17,9 +17,12 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
       return NextResponse.json({ error: "Not authenticated" }, { status: 401 });
     }
 
+    // Safely access params after all async operations
+    const noteId = params.id;
+
     const note = await prisma.note.findUnique({
       where: {
-        id: params.id,
+        id: noteId,
         userId: user.id,
       },
       include: {
@@ -50,12 +53,15 @@ export async function PATCH(request: NextRequest, { params }: RouteParams) {
       return NextResponse.json({ error: "Not authenticated" }, { status: 401 });
     }
 
+    // Safely access params after all async operations
+    const noteId = params.id;
+
     const { title, content, tagIds } = await request.json();
 
     // Verify note belongs to user
     const existingNote = await prisma.note.findUnique({
       where: {
-        id: params.id,
+        id: noteId,
         userId: user.id,
       },
     });
@@ -75,7 +81,7 @@ export async function PATCH(request: NextRequest, { params }: RouteParams) {
       // Update the note
       const updatedNote = await tx.note.update({
         where: {
-          id: params.id,
+          id: noteId,
         },
         data: updateData,
         include: {
@@ -88,7 +94,7 @@ export async function PATCH(request: NextRequest, { params }: RouteParams) {
         // Disconnect all existing tags
         await tx.note.update({
           where: {
-            id: params.id,
+            id: noteId,
           },
           data: {
             tags: {
@@ -101,7 +107,7 @@ export async function PATCH(request: NextRequest, { params }: RouteParams) {
         if (tagIds.length > 0) {
           await tx.note.update({
             where: {
-              id: params.id,
+              id: noteId,
             },
             data: {
               tags: {
@@ -114,7 +120,7 @@ export async function PATCH(request: NextRequest, { params }: RouteParams) {
         // Fetch the note with updated tags
         return await tx.note.findUnique({
           where: {
-            id: params.id,
+            id: noteId,
           },
           include: {
             tags: true,
@@ -144,10 +150,13 @@ export async function DELETE(request: NextRequest, { params }: RouteParams) {
       return NextResponse.json({ error: "Not authenticated" }, { status: 401 });
     }
 
+    // Safely access params after all async operations
+    const noteId = params.id;
+
     // Verify note belongs to user
     const existingNote = await prisma.note.findUnique({
       where: {
-        id: params.id,
+        id: noteId,
         userId: user.id,
       },
     });
@@ -158,7 +167,7 @@ export async function DELETE(request: NextRequest, { params }: RouteParams) {
 
     await prisma.note.delete({
       where: {
-        id: params.id,
+        id: noteId,
       },
     });
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { TiptapEditor } from "@/components/editor/tiptap-editor";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
@@ -23,6 +23,8 @@ import {
   Info,
   Wand2,
   RefreshCw,
+  HelpCircle,
+  Lightbulb,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useNotes } from "@/hooks/use-notes";
@@ -39,6 +41,11 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { AIGradientButton } from "./ai-gradient-button";
+import {
+  HoverCard,
+  HoverCardContent,
+  HoverCardTrigger,
+} from "@/components/ui/hover-card";
 
 interface NoteEditorProps {
   noteId?: string;
@@ -64,12 +71,38 @@ export function NoteEditor({
   const [tagDialogOpen, setTagDialogOpen] = useState(false);
   const [newTagName, setNewTagName] = useState("");
   const [note, setNote] = useState<any>(null);
+  const [isMobile, setIsMobile] = useState(false);
+  const [showTips, setShowTips] = useState(true);
 
   const router = useRouter();
   const { fetchNote, createNote, updateNote } = useNotes();
   const { tags, createTag } = useTags();
   const { generateTitle, rephraseContent, loadingTitle, loadingRephrase } =
     useAI();
+
+  // Clean AI-generated content by removing markdown code blocks
+  const cleanAIContent = (content: string) => {
+    // Remove markdown code blocks (```html, ```javascript, etc.)
+    return content.replace(/```(\w+)?|```/g, "");
+  };
+
+  // Check for mobile viewport
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const checkScreenSize = () => {
+        setIsMobile(window.innerWidth < 768);
+      };
+
+      // Initial check
+      checkScreenSize();
+
+      // Add event listener for resize
+      window.addEventListener("resize", checkScreenSize);
+
+      // Cleanup
+      return () => window.removeEventListener("resize", checkScreenSize);
+    }
+  }, []);
 
   // Fetch note data if editing an existing note
   useEffect(() => {
@@ -177,7 +210,8 @@ export function NoteEditor({
 
     const generatedTitle = await generateTitle(content);
     if (generatedTitle) {
-      setTitle(generatedTitle);
+      // Clean the title if it has any code blocks
+      setTitle(cleanAIContent(generatedTitle));
       toast.success("Title generated with AI");
     }
   };
@@ -191,7 +225,8 @@ export function NoteEditor({
 
     const rephrasedContent = await rephraseContent(content);
     if (rephrasedContent) {
-      setContent(rephrasedContent);
+      // Clean the content before setting it
+      setContent(cleanAIContent(rephrasedContent));
       toast.success("Content rephrased with AI");
     }
   };
@@ -200,23 +235,23 @@ export function NoteEditor({
     <div className="flex flex-col min-h-[calc(100vh-120px)]">
       <TooltipProvider>
         <div className="sticky top-0 z-10 bg-background/95 backdrop-blur-sm">
-          <div className="w-full px-4 pt-6 pb-2">
-            <div className="flex items-center justify-between gap-2 mb-4">
+          <div className="w-full px-2 sm:px-6 pt-4 sm:pt-6 pb-2">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={handleCancel}
-                className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground"
+                className="self-start flex items-center gap-1.5 text-muted-foreground hover:text-foreground group"
               >
-                <ArrowLeft className="h-4 w-4" />
+                <ArrowLeft className="h-4 w-4 group-hover:-translate-x-0.5 transition-transform" />
                 <span>Back</span>
               </Button>
 
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2 mt-2 sm:mt-0">
                 {note && !isCreating && (
                   <Tooltip>
                     <TooltipTrigger asChild>
-                      <div className="flex items-center text-xs text-muted-foreground mr-2">
+                      <div className="hidden sm:flex items-center text-xs text-muted-foreground mr-2">
                         <Info className="h-3.5 w-3.5 mr-1 opacity-70" />
                         <span>
                           Last edited:{" "}
@@ -238,10 +273,10 @@ export function NoteEditor({
                     <Button
                       variant="outline"
                       size="sm"
-                      className="flex items-center gap-1.5"
+                      className="flex items-center gap-1.5 border-dashed"
                     >
                       <TagIcon className="h-4 w-4" />
-                      <span>Tags</span>
+                      <span className="sm:inline">Tags</span>
                     </Button>
                   </DialogTrigger>
                   <DialogContent>
@@ -262,7 +297,7 @@ export function NoteEditor({
                           <Plus className="h-4 w-4 mr-1" /> Add
                         </Button>
                       </div>
-                      <div className="grid grid-cols-1 gap-2 max-h-[300px] overflow-y-auto">
+                      <div className="grid grid-cols-1 gap-2 max-h-[300px] overflow-y-auto no-scrollbar">
                         {tags.length === 0 ? (
                           <div className="flex flex-col items-center justify-center py-8 text-muted-foreground">
                             <TagIcon className="h-8 w-8 mb-2 opacity-50" />
@@ -308,41 +343,66 @@ export function NoteEditor({
                   </DialogContent>
                 </Dialog>
 
-                {/* AI Features */}
+                {/* AI Features with improved design */}
                 <div className="flex items-center gap-2">
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <div>
+                  <HoverCard>
+                    <HoverCardTrigger asChild>
+                      <div className="relative group">
+                        <div className="absolute inset-0 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 rounded-md blur opacity-30 group-hover:opacity-60 transition-opacity"></div>
                         <AIGradientButton
                           loading={loadingTitle}
                           onClick={handleGenerateTitle}
-                          label="Generate Title"
+                          label={isMobile ? "" : "Generate Title"}
                           icon={<Wand2 className="h-4 w-4" />}
                           disabled={!content || saving}
+                          className="relative min-w-8"
                         />
                       </div>
-                    </TooltipTrigger>
-                    <TooltipContent>
-                      <p>Use AI to generate a title based on your content</p>
-                    </TooltipContent>
-                  </Tooltip>
+                    </HoverCardTrigger>
+                    <HoverCardContent className="w-80">
+                      <div className="flex justify-between space-x-4">
+                        <div className="space-y-1">
+                          <h4 className="text-sm font-semibold">
+                            AI Title Generation
+                          </h4>
+                          <p className="text-xs text-muted-foreground">
+                            Our AI will analyze your note content and suggest a
+                            relevant, concise title based on the main themes.
+                          </p>
+                        </div>
+                      </div>
+                    </HoverCardContent>
+                  </HoverCard>
 
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <div>
+                  <HoverCard>
+                    <HoverCardTrigger asChild>
+                      <div className="relative group">
+                        <div className="absolute inset-0 bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 rounded-md blur opacity-30 group-hover:opacity-60 transition-opacity"></div>
                         <AIGradientButton
                           loading={loadingRephrase}
                           onClick={handleRephraseContent}
-                          label="Rephrase"
+                          label={isMobile ? "" : "Rephrase"}
                           icon={<RefreshCw className="h-4 w-4" />}
                           disabled={!content || saving}
+                          className="relative min-w-8"
                         />
                       </div>
-                    </TooltipTrigger>
-                    <TooltipContent>
-                      <p>Rephrase your content with AI</p>
-                    </TooltipContent>
-                  </Tooltip>
+                    </HoverCardTrigger>
+                    <HoverCardContent className="w-80">
+                      <div className="flex justify-between space-x-4">
+                        <div className="space-y-1">
+                          <h4 className="text-sm font-semibold">
+                            AI Rephrasing
+                          </h4>
+                          <p className="text-xs text-muted-foreground">
+                            Enhance your writing by rephrasing your content
+                            while preserving its original meaning. Perfect for
+                            improving clarity and flow.
+                          </p>
+                        </div>
+                      </div>
+                    </HoverCardContent>
+                  </HoverCard>
                 </div>
 
                 <Tooltip>
@@ -350,10 +410,13 @@ export function NoteEditor({
                     <Button
                       onClick={handleSave}
                       disabled={saving}
-                      className="flex items-center gap-1.5"
+                      className="flex items-center gap-1.5 shadow-sm"
                     >
                       <Save className="h-4 w-4" />
-                      {saving ? "Saving..." : "Save Note"}
+                      <span className="hidden sm:inline">
+                        {saving ? "Saving..." : "Save Note"}
+                      </span>
+                      <span className="sm:hidden">Save</span>
                     </Button>
                   </TooltipTrigger>
                   <TooltipContent>
@@ -368,12 +431,12 @@ export function NoteEditor({
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder={isCreating ? "Untitled Note" : "Note title"}
-                className="!text-3xl font-bold border-none px-3 h-auto focus-visible:ring-0 focus-visible:ring-offset-0"
+                className="!text-xl sm:!text-3xl font-bold border-none px-3 h-auto focus-visible:ring-0 focus-visible:ring-offset-0"
               />
             </div>
 
             {selectedTagIds.length > 0 && (
-              <div className="flex flex-wrap gap-2 mb-4 mt-2">
+              <div className="flex flex-wrap gap-1 sm:gap-2 mb-2 sm:mb-4 mt-2">
                 {selectedTagIds.map((tagId) => {
                   const tag = tags.find((t) => t.id === tagId);
                   if (!tag) return null;
@@ -382,7 +445,7 @@ export function NoteEditor({
                     <Badge
                       key={tagId}
                       variant="outline"
-                      className="flex items-center gap-1 pl-3 bg-secondary/50"
+                      className="flex items-center gap-1 pl-2 sm:pl-3 py-0.5 text-xs bg-secondary/50 hover:bg-secondary transition-colors"
                     >
                       {tag.name}
                       <button
@@ -397,14 +460,45 @@ export function NoteEditor({
               </div>
             )}
           </div>
-          <div className="border-b border-t bg-card/50" />
+          <div className="border-b border-t bg-card/30" />
         </div>
 
         <div className="flex-1 overflow-auto">
-          <div className="max-w-5xl px-4 py-4">
+          <div className="max-w-5xl mx-auto px-4 py-4">
+            {showTips && isCreating && (
+              <div className="mb-6 rounded-lg bg-secondary/40 border border-secondary p-4 relative">
+                <button
+                  onClick={() => setShowTips(false)}
+                  className="absolute right-2 top-2 text-muted-foreground hover:text-foreground"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+                <div className="flex gap-2 items-start">
+                  <Lightbulb className="h-5 w-5 text-amber-500 mt-0.5 flex-shrink-0" />
+                  <div>
+                    <h3 className="font-medium text-sm mb-1">Quick Tips</h3>
+                    <ul className="text-xs text-muted-foreground space-y-1 list-disc list-inside">
+                      <li>
+                        Use <strong>AI generation</strong> to create titles from
+                        your content
+                      </li>
+                      <li>
+                        Organize with <strong>tags</strong> to easily find
+                        related notes
+                      </li>
+                      <li>
+                        Format text with the toolbar below to structure your
+                        notes
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            )}
+
             <div
               className={cn(
-                "bg-card rounded-lg border shadow-sm overflow-hidden",
+                "bg-card rounded-lg border shadow-sm overflow-hidden transition-all duration-200",
                 isCreating && "relative"
               )}
             >
@@ -428,6 +522,16 @@ export function NoteEditor({
                   </div>
                 </div>
               )}
+            </div>
+
+            {/* Help section at the bottom */}
+            <div className="mt-8 mb-4 pt-6 border-t text-center">
+              <div className="flex justify-center items-center gap-2 text-xs text-muted-foreground">
+                <HelpCircle className="h-3.5 w-3.5" />
+                <span>
+                  Need help? Try using AI features to enhance your notes.
+                </span>
+              </div>
             </div>
           </div>
         </div>

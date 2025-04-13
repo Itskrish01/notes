@@ -2779,6 +2779,7 @@ export namespace Prisma {
     title: string | null
     content: string | null
     isArchived: boolean | null
+    isFavorite: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
     userId: string | null
@@ -2789,6 +2790,7 @@ export namespace Prisma {
     title: string | null
     content: string | null
     isArchived: boolean | null
+    isFavorite: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
     userId: string | null
@@ -2799,6 +2801,7 @@ export namespace Prisma {
     title: number
     content: number
     isArchived: number
+    isFavorite: number
     createdAt: number
     updatedAt: number
     userId: number
@@ -2811,6 +2814,7 @@ export namespace Prisma {
     title?: true
     content?: true
     isArchived?: true
+    isFavorite?: true
     createdAt?: true
     updatedAt?: true
     userId?: true
@@ -2821,6 +2825,7 @@ export namespace Prisma {
     title?: true
     content?: true
     isArchived?: true
+    isFavorite?: true
     createdAt?: true
     updatedAt?: true
     userId?: true
@@ -2831,6 +2836,7 @@ export namespace Prisma {
     title?: true
     content?: true
     isArchived?: true
+    isFavorite?: true
     createdAt?: true
     updatedAt?: true
     userId?: true
@@ -2914,6 +2920,7 @@ export namespace Prisma {
     title: string
     content: string
     isArchived: boolean
+    isFavorite: boolean
     createdAt: Date
     updatedAt: Date
     userId: string
@@ -2941,6 +2948,7 @@ export namespace Prisma {
     title?: boolean
     content?: boolean
     isArchived?: boolean
+    isFavorite?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     userId?: boolean
@@ -2954,6 +2962,7 @@ export namespace Prisma {
     title?: boolean
     content?: boolean
     isArchived?: boolean
+    isFavorite?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     userId?: boolean
@@ -2965,6 +2974,7 @@ export namespace Prisma {
     title?: boolean
     content?: boolean
     isArchived?: boolean
+    isFavorite?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     userId?: boolean
@@ -2976,12 +2986,13 @@ export namespace Prisma {
     title?: boolean
     content?: boolean
     isArchived?: boolean
+    isFavorite?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     userId?: boolean
   }
 
-  export type NoteOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "content" | "isArchived" | "createdAt" | "updatedAt" | "userId", ExtArgs["result"]["note"]>
+  export type NoteOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "content" | "isArchived" | "isFavorite" | "createdAt" | "updatedAt" | "userId", ExtArgs["result"]["note"]>
   export type NoteInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
     tags?: boolean | Note$tagsArgs<ExtArgs>
@@ -3005,6 +3016,7 @@ export namespace Prisma {
       title: string
       content: string
       isArchived: boolean
+      isFavorite: boolean
       createdAt: Date
       updatedAt: Date
       userId: string
@@ -3437,6 +3449,7 @@ export namespace Prisma {
     readonly title: FieldRef<"Note", 'String'>
     readonly content: FieldRef<"Note", 'String'>
     readonly isArchived: FieldRef<"Note", 'Boolean'>
+    readonly isFavorite: FieldRef<"Note", 'Boolean'>
     readonly createdAt: FieldRef<"Note", 'DateTime'>
     readonly updatedAt: FieldRef<"Note", 'DateTime'>
     readonly userId: FieldRef<"Note", 'String'>
@@ -9275,6 +9288,7 @@ export namespace Prisma {
     title: 'title',
     content: 'content',
     isArchived: 'isArchived',
+    isFavorite: 'isFavorite',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt',
     userId: 'userId'
@@ -9526,6 +9540,7 @@ export namespace Prisma {
     title?: StringFilter<"Note"> | string
     content?: StringFilter<"Note"> | string
     isArchived?: BoolFilter<"Note"> | boolean
+    isFavorite?: BoolFilter<"Note"> | boolean
     createdAt?: DateTimeFilter<"Note"> | Date | string
     updatedAt?: DateTimeFilter<"Note"> | Date | string
     userId?: StringFilter<"Note"> | string
@@ -9538,6 +9553,7 @@ export namespace Prisma {
     title?: SortOrder
     content?: SortOrder
     isArchived?: SortOrder
+    isFavorite?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     userId?: SortOrder
@@ -9553,6 +9569,7 @@ export namespace Prisma {
     title?: StringFilter<"Note"> | string
     content?: StringFilter<"Note"> | string
     isArchived?: BoolFilter<"Note"> | boolean
+    isFavorite?: BoolFilter<"Note"> | boolean
     createdAt?: DateTimeFilter<"Note"> | Date | string
     updatedAt?: DateTimeFilter<"Note"> | Date | string
     userId?: StringFilter<"Note"> | string
@@ -9565,6 +9582,7 @@ export namespace Prisma {
     title?: SortOrder
     content?: SortOrder
     isArchived?: SortOrder
+    isFavorite?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     userId?: SortOrder
@@ -9581,6 +9599,7 @@ export namespace Prisma {
     title?: StringWithAggregatesFilter<"Note"> | string
     content?: StringWithAggregatesFilter<"Note"> | string
     isArchived?: BoolWithAggregatesFilter<"Note"> | boolean
+    isFavorite?: BoolWithAggregatesFilter<"Note"> | boolean
     createdAt?: DateTimeWithAggregatesFilter<"Note"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Note"> | Date | string
     userId?: StringWithAggregatesFilter<"Note"> | string
@@ -9984,6 +10003,7 @@ export namespace Prisma {
     title: string
     content: string
     isArchived?: boolean
+    isFavorite?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutNotesInput
@@ -9995,6 +10015,7 @@ export namespace Prisma {
     title: string
     content: string
     isArchived?: boolean
+    isFavorite?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     userId: string
@@ -10006,6 +10027,7 @@ export namespace Prisma {
     title?: StringFieldUpdateOperationsInput | string
     content?: StringFieldUpdateOperationsInput | string
     isArchived?: BoolFieldUpdateOperationsInput | boolean
+    isFavorite?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutNotesNestedInput
@@ -10017,6 +10039,7 @@ export namespace Prisma {
     title?: StringFieldUpdateOperationsInput | string
     content?: StringFieldUpdateOperationsInput | string
     isArchived?: BoolFieldUpdateOperationsInput | boolean
+    isFavorite?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     userId?: StringFieldUpdateOperationsInput | string
@@ -10028,6 +10051,7 @@ export namespace Prisma {
     title: string
     content: string
     isArchived?: boolean
+    isFavorite?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     userId: string
@@ -10038,6 +10062,7 @@ export namespace Prisma {
     title?: StringFieldUpdateOperationsInput | string
     content?: StringFieldUpdateOperationsInput | string
     isArchived?: BoolFieldUpdateOperationsInput | boolean
+    isFavorite?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -10047,6 +10072,7 @@ export namespace Prisma {
     title?: StringFieldUpdateOperationsInput | string
     content?: StringFieldUpdateOperationsInput | string
     isArchived?: BoolFieldUpdateOperationsInput | boolean
+    isFavorite?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     userId?: StringFieldUpdateOperationsInput | string
@@ -10572,6 +10598,7 @@ export namespace Prisma {
     title?: SortOrder
     content?: SortOrder
     isArchived?: SortOrder
+    isFavorite?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     userId?: SortOrder
@@ -10582,6 +10609,7 @@ export namespace Prisma {
     title?: SortOrder
     content?: SortOrder
     isArchived?: SortOrder
+    isFavorite?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     userId?: SortOrder
@@ -10592,6 +10620,7 @@ export namespace Prisma {
     title?: SortOrder
     content?: SortOrder
     isArchived?: SortOrder
+    isFavorite?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     userId?: SortOrder
@@ -11476,6 +11505,7 @@ export namespace Prisma {
     title: string
     content: string
     isArchived?: boolean
+    isFavorite?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     tags?: TagCreateNestedManyWithoutNotesInput
@@ -11486,6 +11516,7 @@ export namespace Prisma {
     title: string
     content: string
     isArchived?: boolean
+    isFavorite?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     tags?: TagUncheckedCreateNestedManyWithoutNotesInput
@@ -11631,6 +11662,7 @@ export namespace Prisma {
     title?: StringFilter<"Note"> | string
     content?: StringFilter<"Note"> | string
     isArchived?: BoolFilter<"Note"> | boolean
+    isFavorite?: BoolFilter<"Note"> | boolean
     createdAt?: DateTimeFilter<"Note"> | Date | string
     updatedAt?: DateTimeFilter<"Note"> | Date | string
     userId?: StringFilter<"Note"> | string
@@ -11836,6 +11868,7 @@ export namespace Prisma {
     title: string
     content: string
     isArchived?: boolean
+    isFavorite?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutNotesInput
@@ -11846,6 +11879,7 @@ export namespace Prisma {
     title: string
     content: string
     isArchived?: boolean
+    isFavorite?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     userId: string
@@ -12168,6 +12202,7 @@ export namespace Prisma {
     title: string
     content: string
     isArchived?: boolean
+    isFavorite?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -12254,6 +12289,7 @@ export namespace Prisma {
     title?: StringFieldUpdateOperationsInput | string
     content?: StringFieldUpdateOperationsInput | string
     isArchived?: BoolFieldUpdateOperationsInput | boolean
+    isFavorite?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     tags?: TagUpdateManyWithoutNotesNestedInput
@@ -12264,6 +12300,7 @@ export namespace Prisma {
     title?: StringFieldUpdateOperationsInput | string
     content?: StringFieldUpdateOperationsInput | string
     isArchived?: BoolFieldUpdateOperationsInput | boolean
+    isFavorite?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     tags?: TagUncheckedUpdateManyWithoutNotesNestedInput
@@ -12274,6 +12311,7 @@ export namespace Prisma {
     title?: StringFieldUpdateOperationsInput | string
     content?: StringFieldUpdateOperationsInput | string
     isArchived?: BoolFieldUpdateOperationsInput | boolean
+    isFavorite?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -12336,6 +12374,7 @@ export namespace Prisma {
     title?: StringFieldUpdateOperationsInput | string
     content?: StringFieldUpdateOperationsInput | string
     isArchived?: BoolFieldUpdateOperationsInput | boolean
+    isFavorite?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutNotesNestedInput
@@ -12346,6 +12385,7 @@ export namespace Prisma {
     title?: StringFieldUpdateOperationsInput | string
     content?: StringFieldUpdateOperationsInput | string
     isArchived?: BoolFieldUpdateOperationsInput | boolean
+    isFavorite?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     userId?: StringFieldUpdateOperationsInput | string
@@ -12356,6 +12396,7 @@ export namespace Prisma {
     title?: StringFieldUpdateOperationsInput | string
     content?: StringFieldUpdateOperationsInput | string
     isArchived?: BoolFieldUpdateOperationsInput | boolean
+    isFavorite?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     userId?: StringFieldUpdateOperationsInput | string
