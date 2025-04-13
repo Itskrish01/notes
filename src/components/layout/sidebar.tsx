@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { usePathname } from "next/navigation";
-import { File, Archive, Menu, X } from "lucide-react";
+import { File, Archive, Menu, X, Star } from "lucide-react";
 import TagsList from "../tags/tags-list";
 import { useState, useEffect } from "react";
 
@@ -19,6 +19,11 @@ const navItems: NavItem[] = [
     title: "All Notes",
     href: "/dashboard",
     icon: <File className="h-5 w-5" />,
+  },
+  {
+    title: "Favorites",
+    href: "/dashboard/favorites",
+    icon: <Star className="h-5 w-5" />,
   },
   {
     title: "Archived Notes",

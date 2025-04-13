@@ -2,16 +2,14 @@ import { getCurrentUser } from "@/lib/session";
 import { prisma } from "@/lib/prisma";
 import { NextRequest, NextResponse } from "next/server";
 
-interface RouteParams {
-  params: {
-    id: string;
-  };
-}
-
 // Archive or unarchive a note
-export async function PATCH(request: NextRequest, { params }: RouteParams) {
+export async function PATCH(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
   try {
     const user = await getCurrentUser();
+    const { id } = await params;
 
     if (!user) {
       return NextResponse.json({ error: "Not authenticated" }, { status: 401 });
@@ -22,7 +20,7 @@ export async function PATCH(request: NextRequest, { params }: RouteParams) {
     // Verify note belongs to user
     const existingNote = await prisma.note.findUnique({
       where: {
-        id: params.id,
+        id,
         userId: user.id,
       },
     });
@@ -33,7 +31,7 @@ export async function PATCH(request: NextRequest, { params }: RouteParams) {
 
     const note = await prisma.note.update({
       where: {
-        id: params.id,
+        id,
       },
       data: {
         isArchived,

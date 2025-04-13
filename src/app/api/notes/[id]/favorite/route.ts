@@ -9,16 +9,20 @@ interface RouteParams {
 }
 
 // Toggle favorite status
-export async function PATCH(request: NextRequest, { params }: RouteParams) {
+export async function PATCH(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
   try {
     const user = await getCurrentUser();
+    const { id } = await params;
 
     if (!user) {
       return NextResponse.json({ error: "Not authenticated" }, { status: 401 });
     }
 
     // Safely access params after all async operations
-    const noteId = params.id;
+    const noteId = id;
 
     // Get the request body
     const { isFavorite } = await request.json();
