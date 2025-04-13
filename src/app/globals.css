@@ -651,3 +651,26 @@
     box-shadow: 0 0 0 15px rgba(255, 255, 255, 0);
   }
 }
+
+/* Add styles for sidebar transitions */
+.sidebar-container {
+  transition: all 0.2s ease-in-out;
+}
+
+.note-content-container {
+  transition: all 0.2s ease-in-out;
+}
+
+/* Customize sidebar hover effect */
+.sidebar-container.md\:-translate-x-\[calc\(100\%-5px\)\]:hover {
+  transform: translateX(calc(-80%)) !important;
+  opacity: 1 !important;
+}
+
+/* Add media query for desktop sidebar narrow state */
+@media (min-width: 768px) {
+  .sidebar-container.md\:w-5 {
+    width: 5px !important;
+    overflow: hidden;
+  }
+}

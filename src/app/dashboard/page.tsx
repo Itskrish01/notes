@@ -34,20 +34,19 @@ import { redirect } from "next/navigation";
 export default async function DashboardPage({
   searchParams,
 }: {
-  searchParams: { [key: string]: string | undefined };
+  searchParams: Promise<{ [key: string]: string | undefined }>;
 }) {
   const user = await getCurrentUser();
   if (!user) {
     redirect("/login");
   }
 
-  const tab = searchParams?.tab || "all";
-  const tagId = searchParams?.tag;
+  const { tab = "all", tag } = await searchParams;
 
   try {
     const notes = await getNotes({
       tab: tab as "all" | "favorites" | "recent",
-      tagId,
+      tagId: tag,
     });
     const tags = await getTags();
     const noteCount = await getNoteCount();
@@ -82,26 +81,24 @@ export default async function DashboardPage({
               <TagIcon className="h-4 w-4 mr-1.5 text-muted-foreground" />
               <span className="text-sm font-medium">Filter by:</span>
             </div>
-            {tags.map((tag) => (
+            {tags.map((item) => (
               <Link
-                key={tag.id}
-                href={`/dashboard?tag=${tag.id}`}
+                key={item.id}
+                href={`/dashboard?tag=${item.id}`}
                 shallow={true}
               >
                 <Badge
-                  variant={searchParams?.tag === tag.id ? "default" : "outline"}
+                  variant={tag === item.id ? "default" : "outline"}
                   className={cn(
                     "cursor-pointer hover:bg-secondary/80",
-                    searchParams?.tag === tag.id
-                      ? "bg-primary hover:bg-primary/90"
-                      : ""
+                    tag === item.id ? "bg-primary hover:bg-primary/90" : ""
                   )}
                 >
-                  {tag.name}
+                  {item.name}
                 </Badge>
               </Link>
             ))}
-            {searchParams?.tag && (
+            {tag && (
               <Link href="/dashboard">
                 <Button variant="ghost" size="sm" className="h-6 text-xs px-2">
                   Clear filter
@@ -119,7 +116,7 @@ export default async function DashboardPage({
               return (
                 <Card className="col-span-full flex flex-col items-center justify-center py-8 sm:py-16 px-4 border-dashed border-2 bg-muted/30">
                   <div className="flex flex-col items-center justify-center space-y-4 sm:space-y-6 p-4 text-center max-w-md">
-                    {searchParams?.tag ? (
+                    {tag ? (
                       <>
                         <div className="rounded-full bg-muted p-4 sm:p-5">
                           <Search className="h-8 w-8 sm:h-10 sm:w-10 text-muted-foreground" />
