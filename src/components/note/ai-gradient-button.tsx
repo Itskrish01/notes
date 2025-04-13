@@ -2,6 +2,7 @@ import React from "react";
 import { cn } from "@/lib/utils";
 import { Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { BorderBeam } from "../magicui/border-beam";
 
 interface AIGradientButtonProps {
   loading: boolean;
@@ -10,6 +11,8 @@ interface AIGradientButtonProps {
   icon?: React.ReactNode;
   className?: string;
   disabled?: boolean;
+  gradient?: "blue-purple" | "green-blue" | "pink-orange" | "default";
+  size?: "xs" | "sm" | "md" | "lg";
 }
 
 export function AIGradientButton({
@@ -19,11 +22,12 @@ export function AIGradientButton({
   icon = <Sparkles className="h-4 w-4" />,
   className,
   disabled = false,
+  gradient = "default",
+  size = "sm",
 }: AIGradientButtonProps) {
   return (
     <Button
       variant="outline"
-      size="sm"
       onClick={onClick}
       disabled={disabled || loading}
       className={cn(
@@ -32,28 +36,32 @@ export function AIGradientButton({
         className
       )}
     >
-      <div className="relative z-10 flex items-center gap-1.5">
+      {loading && (
+        <BorderBeam
+          size={40}
+          initialOffset={20}
+          className="from-transparent via-yellow-500 to-transparent"
+          transition={{
+            type: "spring",
+            stiffness: 60,
+            damping: 20,
+          }}
+        />
+      )}
+      <div className={cn("relative z-10 flex items-center gap-1.5")}>
         {icon}
         <span>{label}</span>
       </div>
 
-      {/* Apple Intelligence-style gradient background */}
+      {/* Advanced gradient background */}
       <div
         className={cn(
-          "absolute inset-0 opacity-0 bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400",
+          "absolute inset-0 opacity-0 bg-gradient-to-r",
           loading
-            ? "animate-shimmer opacity-100"
-            : "group-hover:opacity-10 transition-opacity"
+            ? "opacity-100 gradient-pulse"
+            : "group-hover:opacity-10 ai-button-shine transition-opacity"
         )}
-        style={{
-          backgroundSize: loading ? "200% 100%" : "100% 100%",
-        }}
       />
-
-      {/* Overlay for non-loading hover state */}
-      {!loading && (
-        <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity" />
-      )}
     </Button>
   );
 }

@@ -15,7 +15,8 @@ export async function POST(req: Request) {
       return new NextResponse("Unauthorized", { status: 401 });
     }
 
-    const { action, content } = await req.json();
+    const requestData = await req.json();
+    const { action, content } = requestData;
 
     if (!action || !content) {
       return new NextResponse("Missing required fields", { status: 400 });
@@ -33,33 +34,121 @@ export async function POST(req: Request) {
     });
 
     let prompt = "";
+    let result;
 
-    if (action === "generateTitle") {
-      prompt = `Generate a concise, engaging title for the following content. 
-      Make it descriptive and catchy, between 3-8 words.
-      Respond with ONLY the title, nothing else.
-      
-      CONTENT:
-      ${content}`;
+    switch (action) {
+      case "generateTitle":
+        prompt = `Generate a concise, engaging title for the following content. 
+        Make it descriptive and catchy, between 3-8 words.
+        Respond with ONLY the title, nothing else.
+        
+        CONTENT:
+        ${content}`;
 
-      const generateResult = await model.generateContent(prompt);
-      const titleText = generateResult.response.text().trim();
-      return NextResponse.json({ result: titleText });
-    } else if (action === "rephraseContent") {
-      prompt = `Rephrase the following content in a clear, professional manner while preserving all HTML formatting.
-      Maintain the same structure, meaning, and tone but use different wording.
-      Preserve ALL HTML tags exactly as they appear in the original.
-      If there are lists, headings, or formatted elements, keep them intact.
-      Your response should ONLY include the rephrased content with HTML tags preserved.
-      
-      CONTENT:
-      ${content}`;
+        result = await model.generateContent(prompt);
+        return NextResponse.json({ result: result.response.text().trim() });
 
-      const generateResult = await model.generateContent(prompt);
-      const rephrasedText = generateResult.response.text().trim();
-      return NextResponse.json({ result: rephrasedText });
-    } else {
-      return new NextResponse("Invalid action", { status: 400 });
+      case "rephraseContent":
+        prompt = `Rephrase the following content in a clear, professional manner while preserving all HTML formatting.
+        Maintain the same structure, meaning, and tone but use different wording.
+        Preserve ALL HTML tags exactly as they appear in the original.
+        If there are lists, headings, or formatted elements, keep them intact.
+        Your response should ONLY include the rephrased content with HTML tags preserved.
+        
+        CONTENT:
+        ${content}`;
+
+        result = await model.generateContent(prompt);
+        return NextResponse.json({ result: result.response.text().trim() });
+
+      case "summarizeContent":
+        prompt = `Summarize the following content into a concise version that captures the main points.
+        Keep the summary to about 1/3 of the original length.
+        Preserve any HTML formatting if present.
+        Focus on the most important information and key takeaways.
+        
+        CONTENT:
+        ${content}`;
+
+        result = await model.generateContent(prompt);
+        return NextResponse.json({ result: result.response.text().trim() });
+
+      case "expandContent":
+        prompt = `Expand and enrich the following content with additional relevant details, examples, or context.
+        Make the content approximately twice as long while maintaining the original tone and style.
+        Keep the same focus and intent of the original content.
+        Preserve any HTML formatting if present.
+        
+        CONTENT:
+        ${content}`;
+
+        result = await model.generateContent(prompt);
+        return NextResponse.json({ result: result.response.text().trim() });
+
+      case "translateContent":
+        const { targetLanguage } = requestData;
+        if (!targetLanguage) {
+          return new NextResponse("Target language is required", {
+            status: 400,
+          });
+        }
+
+        prompt = `Translate the following content into ${targetLanguage} while preserving all HTML formatting.
+        Maintain the same tone and style as much as possible.
+        Preserve ALL HTML tags exactly as they appear in the original.
+        
+        CONTENT:
+        ${content}`;
+
+        result = await model.generateContent(prompt);
+        return NextResponse.json({ result: result.response.text().trim() });
+
+      case "analyzeSentiment":
+        prompt = `Analyze the sentiment of the following content.
+        Provide a brief analysis including:
+        - Overall sentiment (positive, negative, or neutral)
+        - Emotional tone (e.g., enthusiastic, angry, professional, etc.)
+        - Key emotional indicators from the text
+        Format the response as JSON with the following structure:
+        {
+          "sentiment": "positive|negative|neutral",
+          "tone": "description of tone",
+          "indicators": ["key phrase 1", "key phrase 2"],
+          "summary": "brief one-sentence summary of sentiment analysis"
+        }
+        
+        CONTENT:
+        ${content}`;
+
+        result = await model.generateContent(prompt);
+        return NextResponse.json({ result: result.response.text().trim() });
+
+      case "extractKeyPoints":
+        prompt = `Extract the most important key points from the following content.
+        Format the response as a bulleted list of 3-7 key points.
+        Keep each point concise and focused on the core ideas.
+        Use HTML formatting for the list (<ul> and <li> tags).
+        
+        CONTENT:
+        ${content}`;
+
+        result = await model.generateContent(prompt);
+        return NextResponse.json({ result: result.response.text().trim() });
+
+      case "fixGrammarAndSpelling":
+        prompt = `Fix any grammar, spelling, and punctuation errors in the following content.
+        Preserve the original meaning, style, and formatting completely.
+        Only make corrections to errors - do not rewrite or rephrase the content otherwise.
+        Preserve ALL HTML formatting if present.
+        
+        CONTENT:
+        ${content}`;
+
+        result = await model.generateContent(prompt);
+        return NextResponse.json({ result: result.response.text().trim() });
+
+      default:
+        return new NextResponse("Invalid action", { status: 400 });
     }
   } catch (error) {
     console.error("[AI_ERROR]", error);
