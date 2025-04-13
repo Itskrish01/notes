@@ -51,17 +51,6 @@ export default async function RegisterPage() {
           </div>
         </CardFooter>
       </Card>
-
-      <p className="text-xs text-muted-foreground mt-8">
-        By creating an account, you agree to our{" "}
-        <Link href="#" className="underline underline-offset-4">
-          Terms of Service
-        </Link>{" "}
-        and{" "}
-        <Link href="#" className="underline underline-offset-4">
-          Privacy Policy
-        </Link>
-      </p>
     </div>
   );
 }
