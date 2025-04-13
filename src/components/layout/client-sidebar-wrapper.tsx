@@ -75,7 +75,7 @@ export function ClientSidebarWrapper({
       {/* Sidebar */}
       <div
         className={cn(
-          "fixed inset-y-0 left-0  h-full w-64 transform border-r bg-background transition-transform duration-200 ease-in-out flex flex-col",
+          "fixed inset-y-0 left-0  h-full w-64 transform z-[120] border-r bg-background transition-transform duration-200 ease-in-out flex flex-col",
           isMobile && !isOpen && "-translate-x-full",
           isMobile && isOpen && "translate-x-0",
           !isMobile && "relative w-full translate-x-0"
@@ -87,7 +87,7 @@ export function ClientSidebarWrapper({
       {/* Backdrop for mobile */}
       {isMobile && isOpen && (
         <div
-          className="fixed inset-0 z-30 bg-black/50 backdrop-blur-sm"
+          className="fixed inset-0 z-[110] bg-black/50 backdrop-blur-sm"
           onClick={toggleSidebar}
           aria-hidden="true"
         />
