@@ -1,4 +1,85 @@
+"use server";
 
+import { prisma } from "@/lib/prisma";
+import { getCurrentUser } from "@/lib/session";
 
+/**
+ * Get notes with filtering options
+ */
+export async function getNotes({
+  tab = "all",
+  tagId,
+}: {
+  tab?: "all" | "favorites" | "recent";
+  tagId?: string;
+}) {
+  const user = await getCurrentUser();
 
+  if (!user) {
+    throw new Error("Not authenticated");
+  }
 
+  const notes = await prisma.note.findMany({
+    where: {
+      isArchived: false,
+      userId: user.id,
+      ...(tab === "favorites" && { isFavorite: true }),
+      ...(tagId && {
+        tags: {
+          some: {
+            id: tagId,
+          },
+        },
+      }),
+    },
+    include: {
+      tags: true,
+    },
+    orderBy: {
+      updatedAt: "desc",
+    },
+    ...(tab === "recent" && { take: 5 }),
+  });
+
+  // Format dates for serialization
+  return notes.map((note) => ({
+    ...note,
+    createdAt: note.createdAt.toISOString(),
+    updatedAt: note.updatedAt.toISOString(),
+  }));
+}
+
+/**
+ * Get all tags
+ */
+export async function getTags() {
+  const user = await getCurrentUser();
+
+  if (!user) {
+    throw new Error("Not authenticated");
+  }
+
+  return prisma.tag.findMany({
+    where: {
+      userId: user.id,
+    },
+  });
+}
+
+/**
+ * Get note count
+ */
+export async function getNoteCount() {
+  const user = await getCurrentUser();
+
+  if (!user) {
+    throw new Error("Not authenticated");
+  }
+
+  return prisma.note.count({
+    where: {
+      isArchived: false,
+      userId: user.id,
+    },
+  });
+}
