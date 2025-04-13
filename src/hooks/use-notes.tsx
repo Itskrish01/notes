@@ -14,6 +14,7 @@ interface Note {
   title: string;
   content: string;
   isArchived: boolean;
+  isFavorite: boolean;
   createdAt: string;
   updatedAt: string;
   userId: string;
@@ -220,6 +221,55 @@ export function useNotes() {
     [selectedNote, router]
   );
 
+  // Toggle favorite status of a note
+  const toggleFavoriteNote = useCallback(
+    async (id: string, isFavorite: boolean) => {
+      try {
+        setLoading(true);
+        const response = await fetch(`/api/notes/${id}/favorite`, {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ isFavorite }),
+        });
+
+        if (!response.ok) {
+          throw new Error(
+            `Failed to ${isFavorite ? "favorite" : "unfavorite"} note`
+          );
+        }
+
+        const updatedNote = await response.json();
+
+        setNotes((prev) =>
+          prev.map((note) => (note.id === id ? updatedNote : note))
+        );
+
+        if (selectedNote?.id === id) {
+          setSelectedNote(updatedNote);
+        }
+
+        toast.success(
+          `Note ${
+            isFavorite ? "added to" : "removed from"
+          } favorites successfully`
+        );
+        return updatedNote;
+      } catch (error) {
+        console.error(
+          `Error ${isFavorite ? "favoriting" : "unfavoriting"} note:`,
+          error
+        );
+        toast.error(`Failed to ${isFavorite ? "favorite" : "unfavorite"} note`);
+        return null;
+      } finally {
+        setLoading(false);
+      }
+    },
+    [selectedNote]
+  );
+
   // Initialize new note creation
   const startNewNote = useCallback(() => {
     setSelectedNote(null);
@@ -248,6 +298,7 @@ export function useNotes() {
     updateNote,
     deleteNote,
     toggleArchiveNote,
+    toggleFavoriteNote,
     startNewNote,
     cancelNewNote,
   };

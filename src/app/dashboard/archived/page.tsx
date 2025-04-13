@@ -93,18 +93,20 @@ export default function ArchivedNotesPage() {
   };
 
   return (
-    <div className="space-y-4 p-4">
+    <div className="space-y-4 p-4 md:p-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold">Archived Notes</h1>
+        <h1 className="text-xl md:text-2xl font-bold">Archived Notes</h1>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {/* Empty state */}
         {!loading && notes.length === 0 && (
           <Card className="col-span-full flex h-60 flex-col items-center justify-center">
             <div className="flex flex-col items-center justify-center space-y-3 p-4 text-center">
-              <Archive className="h-10 w-10 text-muted-foreground" />
-              <CardTitle className="text-xl">No archived notes</CardTitle>
+              <Archive className="h-8 w-8 md:h-10 md:w-10 text-muted-foreground" />
+              <CardTitle className="text-lg md:text-xl">
+                No archived notes
+              </CardTitle>
               <CardDescription>
                 Your archived notes will appear here
               </CardDescription>
@@ -116,13 +118,15 @@ export default function ArchivedNotesPage() {
         {notes.map((note) => (
           <Card
             key={note.id}
-            className="cursor-pointer transition-all hover:shadow-md opacity-75"
+            className="cursor-pointer transition-all hover:shadow-md opacity-75 flex flex-col h-full"
             onClick={() => handleViewNote(note.id)}
           >
             <CardHeader className="pb-2">
-              <CardTitle className="text-lg">{note.title}</CardTitle>
+              <CardTitle className="text-base md:text-lg line-clamp-1">
+                {note.title}
+              </CardTitle>
               {note.tags.length > 0 && (
-                <div className="flex flex-wrap gap-1">
+                <div className="flex flex-wrap gap-1 mt-1">
                   {note.tags.map((tag) => (
                     <Badge key={tag.id} variant="secondary" className="text-xs">
                       {tag.name}
@@ -131,7 +135,7 @@ export default function ArchivedNotesPage() {
                 </div>
               )}
             </CardHeader>
-            <CardContent className="pb-2 pt-0">
+            <CardContent className="pb-2 pt-0 flex-grow">
               <p className="line-clamp-3 text-sm text-muted-foreground">
                 {note.content ? (
                   <span
@@ -150,9 +154,8 @@ export default function ArchivedNotesPage() {
                 )}
               </p>
             </CardContent>
-            <CardFooter className="flex items-center justify-between pt-1">
+            <CardFooter className="flex items-center justify-between pt-1 mt-auto">
               <p className="text-xs text-muted-foreground">
-                Archived:{" "}
                 {formatDistanceToNow(new Date(note.updatedAt), {
                   addSuffix: true,
                 })}
