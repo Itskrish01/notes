@@ -11,5 +11,9 @@ export default function NotePage() {
     return <div>Invalid note ID</div>;
   }
 
-  return <NoteView noteId={noteId} />;
+  return (
+    <div className="p-4">
+      <NoteView noteId={noteId} />
+    </div>
+  );
 }

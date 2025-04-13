@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { usePathname } from "next/navigation";
 import { File, Archive, Tag, Settings } from "lucide-react";
+import TagsList from "../tags/tags-list";
 
 interface NavItem {
   title: string;
@@ -22,16 +23,6 @@ const navItems: NavItem[] = [
     title: "Archived Notes",
     href: "/dashboard/archived",
     icon: <Archive className="h-5 w-5" />,
-  },
-  {
-    title: "Tags",
-    href: "/dashboard/tags",
-    icon: <Tag className="h-5 w-5" />,
-  },
-  {
-    title: "Settings",
-    href: "/dashboard/settings",
-    icon: <Settings className="h-5 w-5" />,
   },
 ];
 
@@ -66,6 +57,12 @@ export function Sidebar() {
             </Button>
           ))}
         </nav>
+      </div>
+      <div className="h-14 border-t px-5">
+        <div className="flex items-center opacity-50 gap-2 mt-3">
+          <span>Tags</span>
+        </div>
+        <TagsList />
       </div>
     </div>
   );
