@@ -50,6 +50,38 @@ export async function getNotes({
 }
 
 /**
+ * Get a specific note by ID
+ */
+export async function getNote(id: string) {
+  const user = await getCurrentUser();
+
+  if (!user) {
+    throw new Error("Not authenticated");
+  }
+
+  const note = await prisma.note.findUnique({
+    where: {
+      id,
+      userId: user.id,
+    },
+    include: {
+      tags: true,
+    },
+  });
+
+  if (!note) {
+    return null;
+  }
+
+  // Format dates for serialization
+  return {
+    ...note,
+    createdAt: note.createdAt.toISOString(),
+    updatedAt: note.updatedAt.toISOString(),
+  };
+}
+
+/**
  * Get all tags
  */
 export async function getTags() {

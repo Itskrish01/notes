@@ -17,7 +17,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { cn } from "@/lib/utils";
 
 export default async function LandingPage() {
   const user = await getCurrentUser();
@@ -394,11 +393,3 @@ export default async function LandingPage() {
     </div>
   );
 }
-
-// Add this to your global CSS or as a style component
-// .bg-grid-pattern {
-//   background-size: 50px 50px;
-//   background-image:
-//     linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
-//     linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
-// }
