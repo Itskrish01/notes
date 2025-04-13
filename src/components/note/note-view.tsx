@@ -14,8 +14,6 @@ import {
   Calendar,
   Tag as TagIcon,
   Clock,
-  Share,
-  Bookmark,
   AlertTriangle,
   Star,
 } from "lucide-react";
@@ -135,7 +133,7 @@ export function NoteView({ noteId }: NoteViewProps) {
           This note might have been deleted or archived. If you believe this is
           an error, please try again or return to your dashboard.
         </p>
-        <Button onClick={handleBack} size="lg" className="gap-2">
+        <Button onClick={handleBack} size="lg" className="gap-2 hidden md:flex">
           <ArrowLeft className="h-4 w-4" />
           Back to dashboard
         </Button>
@@ -149,35 +147,20 @@ export function NoteView({ noteId }: NoteViewProps) {
 
   return (
     <TooltipProvider>
-      <div className="max-w-4xl mx-auto space-y-6">
+      <div className="max-w-6xl mx-auto space-y-6">
         {/* Header section with actions */}
         <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-4 sm:mb-8">
           <Button
             variant="ghost"
             size="sm"
             onClick={handleBack}
-            className="self-start group"
+            className="self-start group hidden md:flex"
           >
-            <ArrowLeft className="h-4 w-4 mr-2 group-hover:-translate-x-0.5 transition-transform" />
+            <ArrowLeft className="h-4 w-4 mr-2 group-hover:-translate-x-0.5 transition-transform " />
             Back
           </Button>
 
           <div className="flex flex-wrap items-center gap-2 sm:ml-auto">
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="flex items-center gap-1"
-                  onClick={handleShare}
-                >
-                  <Share className="h-4 w-4" />
-                  <span className="hidden sm:inline">Share</span>
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent>Share this note</TooltipContent>
-            </Tooltip>
-
             <Tooltip>
               <TooltipTrigger asChild>
                 <Button
@@ -263,9 +246,9 @@ export function NoteView({ noteId }: NoteViewProps) {
         </div>
 
         {/* Main content panel */}
-        <div className="bg-card border rounded-lg shadow-sm overflow-hidden">
+        <div className="overflow-hidden">
           {/* Note header */}
-          <div className="p-6 sm:p-8 border-b">
+          <div className="py-2 px-2 sm:py-8 border-b">
             <div className="space-y-4">
               <h1 className="text-2xl sm:text-3xl font-bold break-words">
                 {note.title}
@@ -312,7 +295,7 @@ export function NoteView({ noteId }: NoteViewProps) {
           </div>
 
           {/* Note content */}
-          <div className="p-6 sm:p-8">
+          <div className="py-2 px-2 sm:py-8">
             <div className="prose dark:prose-invert max-w-none prose-sm sm:prose-base overflow-x-auto prose-img:rounded-md prose-pre:bg-muted prose-pre:text-muted-foreground prose-headings:font-semibold">
               <div dangerouslySetInnerHTML={{ __html: note.content }} />
             </div>

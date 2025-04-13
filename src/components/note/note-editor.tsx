@@ -463,7 +463,7 @@ export function NoteEditor({
           <div className="border-b border-t bg-card/30" />
         </div>
 
-        <div className="flex-1 overflow-auto">
+        <div className="flex-1 overflow-auto no-scrollbar">
           <div className="max-w-5xl mx-auto px-4 py-4">
             {showTips && isCreating && (
               <div className="mb-6 rounded-lg bg-secondary/40 border border-secondary p-4 relative">
