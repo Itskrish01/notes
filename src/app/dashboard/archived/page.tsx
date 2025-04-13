@@ -93,7 +93,7 @@ export default function ArchivedNotesPage() {
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 p-4">
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold">Archived Notes</h1>
       </div>

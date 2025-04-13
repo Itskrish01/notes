@@ -22,10 +22,14 @@ import {
   Link as LinkIcon,
   Heading1,
   Heading2,
+  Heading3,
+  Image,
+  Check,
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import debounce from "lodash/debounce";
+import { Separator } from "@/components/ui/separator";
 
 interface TiptapEditorProps {
   content: string;
@@ -64,7 +68,8 @@ export function TiptapEditor({
       Link.configure({
         openOnClick: false,
         HTMLAttributes: {
-          class: "text-primary underline",
+          class:
+            "text-primary underline decoration-primary/30 hover:decoration-primary",
         },
       }),
       Placeholder.configure({
@@ -77,7 +82,7 @@ export function TiptapEditor({
     editorProps: {
       attributes: {
         class:
-          "prose dark:prose-invert focus:outline-none max-w-none h-[calc(100vh-350px)] overflow-y-auto p-4",
+          "prose dark:prose-invert prose-headings:font-medium prose-p:text-base prose-headings:text-foreground focus:outline-none max-w-none min-h-[400px] py-4 px-5",
       },
     },
     onUpdate: ({ editor }) => {
@@ -110,161 +115,165 @@ export function TiptapEditor({
     setShowLinkInput(true);
   }, []);
 
+  const MenuButton = ({
+    isActive = false,
+    onClick,
+    disabled = false,
+    icon,
+    tooltip,
+  }: {
+    isActive?: boolean;
+    onClick: () => void;
+    disabled?: boolean;
+    icon: React.ReactNode;
+    tooltip: string;
+  }) => (
+    <Toggle
+      size="sm"
+      pressed={isActive}
+      onPressedChange={onClick}
+      disabled={disabled}
+      aria-label={tooltip}
+      className="h-8 w-8 p-0 data-[state=on]:bg-primary data-[state=on]:text-primary-foreground"
+    >
+      {icon}
+    </Toggle>
+  );
+
   if (!editor) {
     return <div>Loading editor...</div>;
   }
 
   return (
     <div className="flex flex-col h-full">
-      <Input
-        value={title}
-        onChange={(e) => onTitleChange(e.target.value)}
-        placeholder="Note title"
-        className="text-xl font-bold mb-2 border-none focus-visible:ring-0 focus-visible:ring-offset-0"
-      />
-      <div className="border rounded-md">
-        <div className="flex flex-wrap items-center gap-1 p-1 border-b">
-          <Toggle
-            size="sm"
-            pressed={editor.isActive("bold")}
-            onPressedChange={() => editor.chain().focus().toggleBold().run()}
-            aria-label="Bold"
-          >
-            <Bold className="h-4 w-4" />
-          </Toggle>
-          <Toggle
-            size="sm"
-            pressed={editor.isActive("italic")}
-            onPressedChange={() => editor.chain().focus().toggleItalic().run()}
-            aria-label="Italic"
-          >
-            <Italic className="h-4 w-4" />
-          </Toggle>
-          <Toggle
-            size="sm"
-            pressed={editor.isActive("underline")}
-            onPressedChange={() =>
-              editor.chain().focus().toggleUnderline().run()
-            }
-            aria-label="Underline"
-          >
-            <UnderlineIcon className="h-4 w-4" />
-          </Toggle>
-          <Toggle
-            size="sm"
-            pressed={editor.isActive("code")}
-            onPressedChange={() => editor.chain().focus().toggleCode().run()}
-            aria-label="Code"
-          >
-            <Code className="h-4 w-4" />
-          </Toggle>
-          <span className="w-[1px] h-6 bg-border mx-1" />
-          <Toggle
-            size="sm"
-            pressed={editor.isActive("heading", { level: 1 })}
-            onPressedChange={() =>
-              editor.chain().focus().toggleHeading({ level: 1 }).run()
-            }
-            aria-label="Heading 1"
-          >
-            <Heading1 className="h-4 w-4" />
-          </Toggle>
-          <Toggle
-            size="sm"
-            pressed={editor.isActive("heading", { level: 2 })}
-            onPressedChange={() =>
-              editor.chain().focus().toggleHeading({ level: 2 }).run()
-            }
-            aria-label="Heading 2"
-          >
-            <Heading2 className="h-4 w-4" />
-          </Toggle>
-          <span className="w-[1px] h-6 bg-border mx-1" />
-          <Toggle
-            size="sm"
-            pressed={editor.isActive("bulletList")}
-            onPressedChange={() =>
-              editor.chain().focus().toggleBulletList().run()
-            }
-            aria-label="Bullet List"
-          >
-            <List className="h-4 w-4" />
-          </Toggle>
-          <Toggle
-            size="sm"
-            pressed={editor.isActive("orderedList")}
-            onPressedChange={() =>
-              editor.chain().focus().toggleOrderedList().run()
-            }
-            aria-label="Ordered List"
-          >
-            <ListOrdered className="h-4 w-4" />
-          </Toggle>
-          <Toggle
-            size="sm"
-            pressed={editor.isActive("blockquote")}
-            onPressedChange={() =>
-              editor.chain().focus().toggleBlockquote().run()
-            }
-            aria-label="Blockquote"
-          >
-            <Quote className="h-4 w-4" />
-          </Toggle>
-          <Toggle
-            size="sm"
-            pressed={editor.isActive("link")}
-            onPressedChange={addLink}
-            aria-label="Link"
-          >
-            <LinkIcon className="h-4 w-4" />
-          </Toggle>
-          <span className="w-[1px] h-6 bg-border mx-1" />
-          <Toggle
-            size="sm"
-            onPressedChange={() => editor.chain().focus().undo().run()}
-            disabled={!editor.can().undo()}
-            aria-label="Undo"
-          >
-            <Undo className="h-4 w-4" />
-          </Toggle>
-          <Toggle
-            size="sm"
-            onPressedChange={() => editor.chain().focus().redo().run()}
-            disabled={!editor.can().redo()}
-            aria-label="Redo"
-          >
-            <Redo className="h-4 w-4" />
-          </Toggle>
-          <div className="ml-auto">
-            <Button size="sm" onClick={onSave} disabled={saving}>
-              {saving ? "Saving..." : "Save"}
-            </Button>
-          </div>
-        </div>
-        {showLinkInput && (
-          <div className="flex items-center p-2 border-b">
-            <Input
-              type="url"
-              placeholder="Enter URL"
-              value={linkUrl}
-              onChange={(e) => setLinkUrl(e.target.value)}
-              className="h-8"
-            />
-            <Button size="sm" onClick={handleLinkSubmit} className="ml-2">
-              Add
-            </Button>
-            <Button
-              size="sm"
-              variant="ghost"
-              onClick={() => setShowLinkInput(false)}
-              className="ml-1"
-            >
-              Cancel
-            </Button>
-          </div>
-        )}
-        <EditorContent editor={editor} />
+      <div className="flex flex-wrap items-center gap-0.5 p-1.5 px-2.5 bg-muted/30">
+        <MenuButton
+          isActive={editor.isActive("bold")}
+          onClick={() => editor.chain().focus().toggleBold().run()}
+          icon={<Bold className="h-4 w-4" />}
+          tooltip="Bold"
+        />
+        <MenuButton
+          isActive={editor.isActive("italic")}
+          onClick={() => editor.chain().focus().toggleItalic().run()}
+          icon={<Italic className="h-4 w-4" />}
+          tooltip="Italic"
+        />
+        <MenuButton
+          isActive={editor.isActive("underline")}
+          onClick={() => editor.chain().focus().toggleUnderline().run()}
+          icon={<UnderlineIcon className="h-4 w-4" />}
+          tooltip="Underline"
+        />
+        <MenuButton
+          isActive={editor.isActive("code")}
+          onClick={() => editor.chain().focus().toggleCode().run()}
+          icon={<Code className="h-4 w-4" />}
+          tooltip="Code"
+        />
+
+        <Separator orientation="vertical" className="mx-1 h-6" />
+
+        <MenuButton
+          isActive={editor.isActive("heading", { level: 1 })}
+          onClick={() =>
+            editor.chain().focus().toggleHeading({ level: 1 }).run()
+          }
+          icon={<Heading1 className="h-4 w-4" />}
+          tooltip="Heading 1"
+        />
+        <MenuButton
+          isActive={editor.isActive("heading", { level: 2 })}
+          onClick={() =>
+            editor.chain().focus().toggleHeading({ level: 2 }).run()
+          }
+          icon={<Heading2 className="h-4 w-4" />}
+          tooltip="Heading 2"
+        />
+        <MenuButton
+          isActive={editor.isActive("heading", { level: 3 })}
+          onClick={() =>
+            editor.chain().focus().toggleHeading({ level: 3 }).run()
+          }
+          icon={<Heading3 className="h-4 w-4" />}
+          tooltip="Heading 3"
+        />
+
+        <Separator orientation="vertical" className="mx-1 h-6" />
+
+        <MenuButton
+          isActive={editor.isActive("bulletList")}
+          onClick={() => editor.chain().focus().toggleBulletList().run()}
+          icon={<List className="h-4 w-4" />}
+          tooltip="Bullet List"
+        />
+        <MenuButton
+          isActive={editor.isActive("orderedList")}
+          onClick={() => editor.chain().focus().toggleOrderedList().run()}
+          icon={<ListOrdered className="h-4 w-4" />}
+          tooltip="Ordered List"
+        />
+        <MenuButton
+          isActive={editor.isActive("blockquote")}
+          onClick={() => editor.chain().focus().toggleBlockquote().run()}
+          icon={<Quote className="h-4 w-4" />}
+          tooltip="Blockquote"
+        />
+        <MenuButton
+          isActive={editor.isActive("link")}
+          onClick={addLink}
+          icon={<LinkIcon className="h-4 w-4" />}
+          tooltip="Link"
+        />
+
+        <Separator orientation="vertical" className="mx-1 h-6" />
+
+        <MenuButton
+          isActive={false}
+          onClick={() => editor.chain().focus().undo().run()}
+          disabled={!editor.can().undo()}
+          icon={<Undo className="h-4 w-4" />}
+          tooltip="Undo"
+        />
+        <MenuButton
+          isActive={false}
+          onClick={() => editor.chain().focus().redo().run()}
+          disabled={!editor.can().redo()}
+          icon={<Redo className="h-4 w-4" />}
+          tooltip="Redo"
+        />
       </div>
+
+      {showLinkInput && (
+        <div className="flex items-center p-2 bg-card border-y">
+          <Input
+            type="url"
+            placeholder="Enter URL"
+            value={linkUrl}
+            onChange={(e) => setLinkUrl(e.target.value)}
+            className="flex-1 h-8 text-sm"
+            autoFocus
+          />
+          <Button
+            size="sm"
+            onClick={handleLinkSubmit}
+            className="ml-2 h-8"
+            variant="outline"
+          >
+            <Check className="h-4 w-4 mr-1" /> Apply
+          </Button>
+          <Button
+            size="sm"
+            onClick={() => setShowLinkInput(false)}
+            variant="ghost"
+            className="ml-1 h-8"
+          >
+            Cancel
+          </Button>
+        </div>
+      )}
+
+      <EditorContent editor={editor} className="flex-1" />
     </div>
   );
 }

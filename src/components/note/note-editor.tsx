@@ -12,11 +12,29 @@ import {
   DialogTrigger,
   DialogClose,
 } from "@/components/ui/dialog";
-import { ArrowLeft, Check, Plus, Tag as TagIcon, X } from "lucide-react";
+import {
+  ArrowLeft,
+  Check,
+  Plus,
+  Tag as TagIcon,
+  X,
+  Save,
+  Sparkles,
+  Info,
+} from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useNotes } from "@/hooks/use-notes";
 import { useTags } from "@/hooks/use-tags";
 import { toast } from "sonner";
+import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
+import { format } from "date-fns";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 interface NoteEditorProps {
   noteId?: string;
@@ -41,6 +59,7 @@ export function NoteEditor({
   const [saving, setSaving] = useState(false);
   const [tagDialogOpen, setTagDialogOpen] = useState(false);
   const [newTagName, setNewTagName] = useState("");
+  const [note, setNote] = useState<any>(null);
 
   const router = useRouter();
   const { fetchNote, createNote, updateNote } = useNotes();
@@ -52,6 +71,7 @@ export function NoteEditor({
       const loadNote = async () => {
         const note = await fetchNote(noteId);
         if (note) {
+          setNote(note);
           setTitle(note.title);
           setContent(note.content);
           setSelectedTagIds(note.tags.map((tag: { id: string }) => tag.id));
@@ -135,124 +155,212 @@ export function NoteEditor({
     }
   };
 
+  // Handle key press for creating a new tag
+  const handleKeyPress = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter" && newTagName.trim()) {
+      handleCreateTag();
+    }
+  };
+
   return (
-    <div className="flex flex-col h-full max-w-5xl mx-auto">
-      <div className="mb-4 flex items-center">
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={handleCancel}
-          className="mr-2"
-        >
-          <ArrowLeft className="h-4 w-4 mr-2" />
-          Back
-        </Button>
-        <h1 className="text-2xl font-bold">
-          {isCreating ? "Create New Note" : "Edit Note"}
-        </h1>
-        <div className="ml-auto flex gap-2">
-          <Dialog open={tagDialogOpen} onOpenChange={setTagDialogOpen}>
-            <DialogTrigger asChild>
+    <div className="flex flex-col min-h-[calc(100vh-120px)]">
+      <TooltipProvider>
+        <div className="sticky top-0 z-10 bg-background/95 backdrop-blur-sm">
+          <div className="max-w-5xl mx-auto w-full px-4 pt-6 pb-2">
+            <div className="flex items-center justify-between gap-2 mb-4">
               <Button
-                variant="outline"
+                variant="ghost"
                 size="sm"
-                className="flex items-center gap-1"
+                onClick={handleCancel}
+                className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground"
               >
-                <TagIcon className="h-4 w-4" />
-                <span>Manage Tags</span>
+                <ArrowLeft className="h-4 w-4" />
+                <span>Back</span>
               </Button>
-            </DialogTrigger>
-            <DialogContent>
-              <DialogHeader>
-                <DialogTitle>Manage Tags</DialogTitle>
-              </DialogHeader>
-              <div className="mt-4 space-y-4">
-                <div className="flex gap-2">
-                  <input
-                    type="text"
-                    value={newTagName}
-                    onChange={(e) => setNewTagName(e.target.value)}
-                    className="flex-1 rounded-md border px-3 py-2 text-sm"
-                    placeholder="New tag name"
-                  />
-                  <Button size="sm" onClick={handleCreateTag}>
-                    <Plus className="h-4 w-4 mr-1" /> Add
-                  </Button>
-                </div>
-                <div className="grid grid-cols-1 gap-2 max-h-[300px] overflow-y-auto">
-                  {tags.map((tag) => (
-                    <div
-                      key={tag.id}
-                      className="flex items-center justify-between rounded-md p-2 hover:bg-secondary"
+
+              <div className="flex items-center gap-2">
+                {note && !isCreating && (
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <div className="flex items-center text-xs text-muted-foreground mr-2">
+                        <Info className="h-3.5 w-3.5 mr-1 opacity-70" />
+                        <span>
+                          Last edited:{" "}
+                          {format(new Date(note.updatedAt), "MMM d, yyyy")}
+                        </span>
+                      </div>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      <p>
+                        Created on{" "}
+                        {format(new Date(note.createdAt), "MMM d, yyyy")}
+                      </p>
+                    </TooltipContent>
+                  </Tooltip>
+                )}
+
+                <Dialog open={tagDialogOpen} onOpenChange={setTagDialogOpen}>
+                  <DialogTrigger asChild>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="flex items-center gap-1.5"
                     >
-                      <span>{tag.name}</span>
-                      <Button
-                        variant={
-                          selectedTagIds.includes(tag.id)
-                            ? "default"
-                            : "outline"
-                        }
-                        size="sm"
-                        onClick={() => handleTagSelect(tag.id)}
-                      >
-                        {selectedTagIds.includes(tag.id) ? (
-                          <>
-                            <Check className="h-4 w-4 mr-1" /> Selected
-                          </>
+                      <TagIcon className="h-4 w-4" />
+                      <span>Tags</span>
+                    </Button>
+                  </DialogTrigger>
+                  <DialogContent>
+                    <DialogHeader>
+                      <DialogTitle>Manage Tags</DialogTitle>
+                    </DialogHeader>
+                    <div className="mt-4 space-y-4">
+                      <div className="flex gap-2">
+                        <Input
+                          type="text"
+                          value={newTagName}
+                          onChange={(e) => setNewTagName(e.target.value)}
+                          placeholder="New tag name"
+                          className="flex-1"
+                          onKeyDown={handleKeyPress}
+                        />
+                        <Button size="sm" onClick={handleCreateTag}>
+                          <Plus className="h-4 w-4 mr-1" /> Add
+                        </Button>
+                      </div>
+                      <div className="grid grid-cols-1 gap-2 max-h-[300px] overflow-y-auto">
+                        {tags.length === 0 ? (
+                          <div className="flex flex-col items-center justify-center py-8 text-muted-foreground">
+                            <TagIcon className="h-8 w-8 mb-2 opacity-50" />
+                            <p className="text-sm">No tags available</p>
+                            <p className="text-xs">
+                              Create your first tag above
+                            </p>
+                          </div>
                         ) : (
-                          "Select"
+                          tags.map((tag) => (
+                            <div
+                              key={tag.id}
+                              className="flex items-center justify-between rounded-md p-2 hover:bg-secondary"
+                            >
+                              <span>{tag.name}</span>
+                              <Button
+                                variant={
+                                  selectedTagIds.includes(tag.id)
+                                    ? "default"
+                                    : "outline"
+                                }
+                                size="sm"
+                                onClick={() => handleTagSelect(tag.id)}
+                              >
+                                {selectedTagIds.includes(tag.id) ? (
+                                  <>
+                                    <Check className="h-4 w-4 mr-1" /> Selected
+                                  </>
+                                ) : (
+                                  "Select"
+                                )}
+                              </Button>
+                            </div>
+                          ))
                         )}
-                      </Button>
+                      </div>
+                      <div className="flex justify-end mt-4">
+                        <DialogClose asChild>
+                          <Button variant="outline">Done</Button>
+                        </DialogClose>
+                      </div>
                     </div>
-                  ))}
-                </div>
-                <div className="flex justify-end mt-4">
-                  <DialogClose asChild>
-                    <Button variant="outline">Done</Button>
-                  </DialogClose>
-                </div>
+                  </DialogContent>
+                </Dialog>
+
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button
+                      onClick={handleSave}
+                      disabled={saving}
+                      className="flex items-center gap-1.5"
+                    >
+                      <Save className="h-4 w-4" />
+                      {saving ? "Saving..." : "Save Note"}
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <p>Save your changes</p>
+                  </TooltipContent>
+                </Tooltip>
               </div>
-            </DialogContent>
-          </Dialog>
+            </div>
+
+            <div className="mb-1">
+              <Input
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                placeholder={isCreating ? "Untitled Note" : "Note title"}
+                className="!text-3xl font-bold border-none px-3 h-auto focus-visible:ring-0 focus-visible:ring-offset-0"
+              />
+            </div>
+
+            {selectedTagIds.length > 0 && (
+              <div className="flex flex-wrap gap-2 mb-4 mt-2">
+                {selectedTagIds.map((tagId) => {
+                  const tag = tags.find((t) => t.id === tagId);
+                  if (!tag) return null;
+
+                  return (
+                    <Badge
+                      key={tagId}
+                      variant="outline"
+                      className="flex items-center gap-1 pl-3 bg-secondary/50"
+                    >
+                      {tag.name}
+                      <button
+                        onClick={() => handleTagSelect(tagId)}
+                        className="text-muted-foreground hover:text-foreground ml-1 rounded-full hover:bg-muted p-0.5"
+                      >
+                        <X className="h-3 w-3" />
+                      </button>
+                    </Badge>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+          <div className="border-b border-t bg-card/50" />
         </div>
-      </div>
 
-      {selectedTagIds.length > 0 && (
-        <div className="flex flex-wrap gap-2 mb-4">
-          {selectedTagIds.map((tagId) => {
-            const tag = tags.find((t) => t.id === tagId);
-            if (!tag) return null;
+        <div className="flex-1 overflow-auto">
+          <div className="max-w-5xl mx-auto px-4 py-4">
+            <div
+              className={cn(
+                "bg-card rounded-lg border shadow-sm overflow-hidden",
+                isCreating && "relative"
+              )}
+            >
+              <TiptapEditor
+                content={content}
+                onChange={setContent}
+                title={title}
+                onTitleChange={setTitle}
+                onSave={handleSave}
+                saving={saving}
+                autofocus={isCreating}
+              />
 
-            return (
-              <Badge
-                key={tagId}
-                variant="secondary"
-                className="flex items-center gap-1"
-              >
-                {tag.name}
-                <button
-                  onClick={() => handleTagSelect(tagId)}
-                  className="text-muted-foreground hover:text-foreground ml-1"
-                >
-                  <X className="h-3 w-3" />
-                </button>
-              </Badge>
-            );
-          })}
+              {isCreating && content.length === 0 && (
+                <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-10">
+                  <div className="text-center">
+                    <Sparkles className="h-12 w-12 mx-auto mb-4" />
+                    <p className="text-xl font-medium">
+                      Start writing your thoughts...
+                    </p>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
         </div>
-      )}
-
-      <div className="flex-1 overflow-auto bg-card border rounded-lg shadow-sm">
-        <TiptapEditor
-          content={content}
-          onChange={setContent}
-          title={title}
-          onTitleChange={setTitle}
-          onSave={handleSave}
-          saving={saving}
-          autofocus={isCreating}
-        />
-      </div>
+      </TooltipProvider>
     </div>
   );
 }

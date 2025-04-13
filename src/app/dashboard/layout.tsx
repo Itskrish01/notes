@@ -22,7 +22,7 @@ export default async function DashboardLayout({
       </aside>
       <div className="flex flex-1 flex-col">
         <TopBar user={user} />
-        <main className="flex-1 overflow-auto p-4">{children}</main>
+        <main className="flex-1 overflow-auto">{children}</main>
       </div>
       <Toaster position="top-right" />
     </div>

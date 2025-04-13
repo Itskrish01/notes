@@ -31,7 +31,7 @@ export default function DashboardPage() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 p-4">
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold">My Notes</h1>
         <Button className="flex items-center gap-2" onClick={handleNewNote}>

@@ -19,28 +19,49 @@ export default async function RegisterPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center px-4 py-12">
-      <Card className="w-full max-w-md">
-        <CardHeader className="space-y-1">
-          <CardTitle className="text-2xl font-bold">
-            Create an account
-          </CardTitle>
+    <div className="min-h-screen flex flex-col items-center justify-center bg-muted/40 px-4 py-8">
+      <div className="text-center mb-8">
+        <h1 className="text-3xl font-bold tracking-tight">Create an account</h1>
+        <p className="text-muted-foreground mt-2">
+          Join thousands of users to start organizing your notes
+        </p>
+      </div>
+
+      <Card className="w-full max-w-md shadow-lg border-muted">
+        <CardHeader className="space-y-1 pb-6">
+          <CardTitle className="text-2xl font-bold">Sign up</CardTitle>
           <CardDescription>
-            Enter your information to create an account
+            Enter your information to create your account
           </CardDescription>
         </CardHeader>
+
         <CardContent>
           <RegisterForm />
         </CardContent>
-        <CardFooter className="flex flex-col space-y-4">
-          <div className="text-sm text-center">
+
+        <CardFooter className="flex flex-col space-y-4 pt-0 border-t-0">
+          <div className="text-sm text-center text-muted-foreground">
             Already have an account?{" "}
-            <Link href="/login" className="underline">
+            <Link
+              href="/login"
+              className="font-medium text-primary underline underline-offset-4 hover:text-primary/90"
+            >
               Sign in
             </Link>
           </div>
         </CardFooter>
       </Card>
+
+      <p className="text-xs text-muted-foreground mt-8">
+        By creating an account, you agree to our{" "}
+        <Link href="#" className="underline underline-offset-4">
+          Terms of Service
+        </Link>{" "}
+        and{" "}
+        <Link href="#" className="underline underline-offset-4">
+          Privacy Policy
+        </Link>
+      </p>
     </div>
   );
 }

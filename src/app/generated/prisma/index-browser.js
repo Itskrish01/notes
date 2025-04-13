@@ -121,7 +121,9 @@ exports.Prisma.UserScalarFieldEnum = {
   id: 'id',
   email: 'email',
   name: 'name',
+  emailVerified: 'emailVerified',
   password: 'password',
+  image: 'image',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -149,6 +151,38 @@ exports.Prisma.AIUsageScalarFieldEnum = {
   lastUpdated: 'lastUpdated'
 };
 
+exports.Prisma.AccountScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  providerType: 'providerType',
+  providerId: 'providerId',
+  providerAccountId: 'providerAccountId',
+  refreshToken: 'refreshToken',
+  accessToken: 'accessToken',
+  accessTokenExpires: 'accessTokenExpires',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.SessionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  expires: 'expires',
+  sessionToken: 'sessionToken',
+  accessToken: 'accessToken',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.VerificationRequestScalarFieldEnum = {
+  id: 'id',
+  identifier: 'identifier',
+  token: 'token',
+  expires: 'expires',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -169,7 +203,10 @@ exports.Prisma.ModelName = {
   User: 'User',
   Note: 'Note',
   Tag: 'Tag',
-  AIUsage: 'AIUsage'
+  AIUsage: 'AIUsage',
+  Account: 'Account',
+  Session: 'Session',
+  VerificationRequest: 'VerificationRequest'
 };
 
 /**
