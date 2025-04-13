@@ -2,14 +2,11 @@ import { getCurrentUser } from "@/lib/session";
 import { prisma } from "@/lib/prisma";
 import { NextRequest, NextResponse } from "next/server";
 
-interface RouteParams {
-  params: {
-    id: string;
-  };
-}
-
 // Get a specific note
-export async function GET(request: NextRequest, { params }: RouteParams) {
+export async function GET(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
   try {
     const user = await getCurrentUser();
 
@@ -18,7 +15,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
     }
 
     // Safely access params after all async operations
-    const noteId = params.id;
+    const noteId = (await params).id;
 
     const note = await prisma.note.findUnique({
       where: {
@@ -45,7 +42,10 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
 }
 
 // Update a note
-export async function PATCH(request: NextRequest, { params }: RouteParams) {
+export async function PATCH(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
   try {
     const user = await getCurrentUser();
 
@@ -54,7 +54,7 @@ export async function PATCH(request: NextRequest, { params }: RouteParams) {
     }
 
     // Safely access params after all async operations
-    const noteId = params.id;
+    const noteId = (await params).id;
 
     const { title, content, tagIds } = await request.json();
 
@@ -142,7 +142,10 @@ export async function PATCH(request: NextRequest, { params }: RouteParams) {
 }
 
 // Delete a note
-export async function DELETE(request: NextRequest, { params }: RouteParams) {
+export async function DELETE(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
   try {
     const user = await getCurrentUser();
 
@@ -151,7 +154,7 @@ export async function DELETE(request: NextRequest, { params }: RouteParams) {
     }
 
     // Safely access params after all async operations
-    const noteId = params.id;
+    const noteId = (await params).id;
 
     // Verify note belongs to user
     const existingNote = await prisma.note.findUnique({

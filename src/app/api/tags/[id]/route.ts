@@ -2,16 +2,14 @@ import { getCurrentUser } from "@/lib/session";
 import { prisma } from "@/lib/prisma";
 import { NextRequest, NextResponse } from "next/server";
 
-interface RouteParams {
-  params: {
-    id: string;
-  };
-}
-
 // Update a tag
-export async function PATCH(request: NextRequest, { params }: RouteParams) {
+export async function PATCH(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
   try {
     const user = await getCurrentUser();
+    const { id } = await params;
 
     if (!user) {
       return NextResponse.json({ error: "Not authenticated" }, { status: 401 });
@@ -26,7 +24,7 @@ export async function PATCH(request: NextRequest, { params }: RouteParams) {
     // Verify tag belongs to user
     const existingTag = await prisma.tag.findUnique({
       where: {
-        id: params.id,
+        id,
         userId: user.id,
       },
     });
@@ -41,7 +39,7 @@ export async function PATCH(request: NextRequest, { params }: RouteParams) {
         name,
         userId: user.id,
         id: {
-          not: params.id,
+          not: id,
         },
       },
     });
@@ -55,7 +53,7 @@ export async function PATCH(request: NextRequest, { params }: RouteParams) {
 
     const tag = await prisma.tag.update({
       where: {
-        id: params.id,
+        id,
       },
       data: {
         name,
@@ -73,9 +71,13 @@ export async function PATCH(request: NextRequest, { params }: RouteParams) {
 }
 
 // Delete a tag
-export async function DELETE(request: NextRequest, { params }: RouteParams) {
+export async function DELETE(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
   try {
     const user = await getCurrentUser();
+    const { id } = await params;
 
     if (!user) {
       return NextResponse.json({ error: "Not authenticated" }, { status: 401 });
@@ -84,7 +86,7 @@ export async function DELETE(request: NextRequest, { params }: RouteParams) {
     // Verify tag belongs to user
     const existingTag = await prisma.tag.findUnique({
       where: {
-        id: params.id,
+        id,
         userId: user.id,
       },
     });
@@ -95,7 +97,7 @@ export async function DELETE(request: NextRequest, { params }: RouteParams) {
 
     await prisma.tag.delete({
       where: {
-        id: params.id,
+        id,
       },
     });
 
