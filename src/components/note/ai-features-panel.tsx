@@ -210,7 +210,7 @@ export function AIFeaturesPanel({
             : 200,
         }}
         className={cn(
-          "items-center justify-between overflow-hidden relative rounded-2xl bg-card/80 p-2 text-foreground shadow-lg border",
+          "items-center justify-between overflow-hidden relative rounded-xl bg-card/80 p-2 text-foreground shadow-lg",
           !isOpen && "hover:bg-card"
         )}
         transition={{
@@ -218,7 +218,10 @@ export function AIFeaturesPanel({
           duration: 0.6,
         }}
       >
-        <ShineBorder shineColor={["#A07CFE", "#FE8FB5", "#FFBE7B"]} />
+        <ShineBorder
+          borderWidth={2}
+          shineColor={["#A07CFE", "#FE8FB5", "#FFBE7B"]}
+        />
         <div className="h-full">
           <div
             className={cn(
