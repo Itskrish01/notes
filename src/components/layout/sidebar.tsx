@@ -38,7 +38,7 @@ export function Sidebar() {
         </Link>
       </div>
       <div className="flex-1 overflow-auto py-2">
-        <nav className="grid items-start px-2 text-sm font-medium">
+        <nav className="grid items-start px-2 text-sm font-medium gap-2">
           {navItems.map((item, index) => (
             <Button
               key={index}
