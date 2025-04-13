@@ -15,6 +15,7 @@ import { Search, LogOut, User, X } from "lucide-react";
 import { signOut } from "next-auth/react";
 import { ModeToggle } from "../theme/theme-toggle";
 import { useState, useEffect, useRef } from "react";
+import Link from "next/link";
 
 interface TopBarProps {
   user: {
@@ -100,9 +101,14 @@ export function TopBar({ user }: TopBarProps) {
               {user.name || user.email || "User"}
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
-            <DropdownMenuItem className="flex items-center gap-2 cursor-pointer">
-              <User className="h-4 w-4" />
-              <span>Profile</span>
+            <DropdownMenuItem
+              asChild
+              className="flex items-center gap-2 cursor-pointer"
+            >
+              <Link href="/dashboard/settings">
+                <User className="h-4 w-4" />
+                <span>Settings</span>
+              </Link>
             </DropdownMenuItem>
             <DropdownMenuItem
               onClick={handleSignOut}
