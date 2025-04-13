@@ -24,7 +24,7 @@ export default async function DashboardLayout({
       </div>
 
       <div className="flex flex-col w-full h-screen overflow-hidden relative">
-        <div className="md:hidden absolute z-40">
+        <div className="md:hidden absolute z-[120]">
           <ClientSidebarWrapper>
             <ServerSidebar />
           </ClientSidebarWrapper>
