@@ -299,14 +299,14 @@ async function NoteContent({ tab, tag }: { tab: string; tag?: string }) {
 export default async function DashboardPage({
   searchParams,
 }: {
-  searchParams: { [key: string]: string | string[] | undefined };
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   const user = await getCurrentUser();
   if (!user) {
     redirect("/login");
   }
 
-  const { tab = "all", tag } = searchParams;
+  const { tab = "all", tag } = await searchParams;
 
   return (
     <div className="p-3 sm:p-6">
