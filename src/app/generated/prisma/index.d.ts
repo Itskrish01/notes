@@ -44,10 +44,10 @@ export type Account = $Result.DefaultSelection<Prisma.$AccountPayload>
  */
 export type Session = $Result.DefaultSelection<Prisma.$SessionPayload>
 /**
- * Model VerificationRequest
+ * Model VerificationToken
  * 
  */
-export type VerificationRequest = $Result.DefaultSelection<Prisma.$VerificationRequestPayload>
+export type VerificationToken = $Result.DefaultSelection<Prisma.$VerificationTokenPayload>
 
 /**
  * ##  Prisma Client ʲˢ
@@ -235,14 +235,14 @@ export class PrismaClient<
   get session(): Prisma.SessionDelegate<ExtArgs, ClientOptions>;
 
   /**
-   * `prisma.verificationRequest`: Exposes CRUD operations for the **VerificationRequest** model.
+   * `prisma.verificationToken`: Exposes CRUD operations for the **VerificationToken** model.
     * Example usage:
     * ```ts
-    * // Fetch zero or more VerificationRequests
-    * const verificationRequests = await prisma.verificationRequest.findMany()
+    * // Fetch zero or more VerificationTokens
+    * const verificationTokens = await prisma.verificationToken.findMany()
     * ```
     */
-  get verificationRequest(): Prisma.VerificationRequestDelegate<ExtArgs, ClientOptions>;
+  get verificationToken(): Prisma.VerificationTokenDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -689,7 +689,7 @@ export namespace Prisma {
     AIUsage: 'AIUsage',
     Account: 'Account',
     Session: 'Session',
-    VerificationRequest: 'VerificationRequest'
+    VerificationToken: 'VerificationToken'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -708,7 +708,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "note" | "tag" | "aIUsage" | "account" | "session" | "verificationRequest"
+      modelProps: "user" | "note" | "tag" | "aIUsage" | "account" | "session" | "verificationToken"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1156,77 +1156,77 @@ export namespace Prisma {
           }
         }
       }
-      VerificationRequest: {
-        payload: Prisma.$VerificationRequestPayload<ExtArgs>
-        fields: Prisma.VerificationRequestFieldRefs
+      VerificationToken: {
+        payload: Prisma.$VerificationTokenPayload<ExtArgs>
+        fields: Prisma.VerificationTokenFieldRefs
         operations: {
           findUnique: {
-            args: Prisma.VerificationRequestFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$VerificationRequestPayload> | null
+            args: Prisma.VerificationTokenFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationTokenPayload> | null
           }
           findUniqueOrThrow: {
-            args: Prisma.VerificationRequestFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$VerificationRequestPayload>
+            args: Prisma.VerificationTokenFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationTokenPayload>
           }
           findFirst: {
-            args: Prisma.VerificationRequestFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$VerificationRequestPayload> | null
+            args: Prisma.VerificationTokenFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationTokenPayload> | null
           }
           findFirstOrThrow: {
-            args: Prisma.VerificationRequestFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$VerificationRequestPayload>
+            args: Prisma.VerificationTokenFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationTokenPayload>
           }
           findMany: {
-            args: Prisma.VerificationRequestFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$VerificationRequestPayload>[]
+            args: Prisma.VerificationTokenFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationTokenPayload>[]
           }
           create: {
-            args: Prisma.VerificationRequestCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$VerificationRequestPayload>
+            args: Prisma.VerificationTokenCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationTokenPayload>
           }
           createMany: {
-            args: Prisma.VerificationRequestCreateManyArgs<ExtArgs>
+            args: Prisma.VerificationTokenCreateManyArgs<ExtArgs>
             result: BatchPayload
           }
           createManyAndReturn: {
-            args: Prisma.VerificationRequestCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$VerificationRequestPayload>[]
+            args: Prisma.VerificationTokenCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationTokenPayload>[]
           }
           delete: {
-            args: Prisma.VerificationRequestDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$VerificationRequestPayload>
+            args: Prisma.VerificationTokenDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationTokenPayload>
           }
           update: {
-            args: Prisma.VerificationRequestUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$VerificationRequestPayload>
+            args: Prisma.VerificationTokenUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationTokenPayload>
           }
           deleteMany: {
-            args: Prisma.VerificationRequestDeleteManyArgs<ExtArgs>
+            args: Prisma.VerificationTokenDeleteManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateMany: {
-            args: Prisma.VerificationRequestUpdateManyArgs<ExtArgs>
+            args: Prisma.VerificationTokenUpdateManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateManyAndReturn: {
-            args: Prisma.VerificationRequestUpdateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$VerificationRequestPayload>[]
+            args: Prisma.VerificationTokenUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationTokenPayload>[]
           }
           upsert: {
-            args: Prisma.VerificationRequestUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$VerificationRequestPayload>
+            args: Prisma.VerificationTokenUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationTokenPayload>
           }
           aggregate: {
-            args: Prisma.VerificationRequestAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregateVerificationRequest>
+            args: Prisma.VerificationTokenAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateVerificationToken>
           }
           groupBy: {
-            args: Prisma.VerificationRequestGroupByArgs<ExtArgs>
-            result: $Utils.Optional<VerificationRequestGroupByOutputType>[]
+            args: Prisma.VerificationTokenGroupByArgs<ExtArgs>
+            result: $Utils.Optional<VerificationTokenGroupByOutputType>[]
           }
           count: {
-            args: Prisma.VerificationRequestCountArgs<ExtArgs>
-            result: $Utils.Optional<VerificationRequestCountAggregateOutputType> | number
+            args: Prisma.VerificationTokenCountArgs<ExtArgs>
+            result: $Utils.Optional<VerificationTokenCountAggregateOutputType> | number
           }
         }
       }
@@ -1320,7 +1320,7 @@ export namespace Prisma {
     aIUsage?: AIUsageOmit
     account?: AccountOmit
     session?: SessionOmit
-    verificationRequest?: VerificationRequestOmit
+    verificationToken?: VerificationTokenOmit
   }
 
   /* Types for Logging */
@@ -6025,86 +6025,122 @@ export namespace Prisma {
 
   export type AggregateAccount = {
     _count: AccountCountAggregateOutputType | null
+    _avg: AccountAvgAggregateOutputType | null
+    _sum: AccountSumAggregateOutputType | null
     _min: AccountMinAggregateOutputType | null
     _max: AccountMaxAggregateOutputType | null
   }
 
+  export type AccountAvgAggregateOutputType = {
+    expires_at: number | null
+  }
+
+  export type AccountSumAggregateOutputType = {
+    expires_at: number | null
+  }
+
   export type AccountMinAggregateOutputType = {
-    id: string | null
     userId: string | null
-    providerType: string | null
-    providerId: string | null
+    type: string | null
+    provider: string | null
     providerAccountId: string | null
-    refreshToken: string | null
-    accessToken: string | null
-    accessTokenExpires: Date | null
+    refresh_token: string | null
+    access_token: string | null
+    expires_at: number | null
+    token_type: string | null
+    scope: string | null
+    id_token: string | null
+    session_state: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
 
   export type AccountMaxAggregateOutputType = {
-    id: string | null
     userId: string | null
-    providerType: string | null
-    providerId: string | null
+    type: string | null
+    provider: string | null
     providerAccountId: string | null
-    refreshToken: string | null
-    accessToken: string | null
-    accessTokenExpires: Date | null
+    refresh_token: string | null
+    access_token: string | null
+    expires_at: number | null
+    token_type: string | null
+    scope: string | null
+    id_token: string | null
+    session_state: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
 
   export type AccountCountAggregateOutputType = {
-    id: number
     userId: number
-    providerType: number
-    providerId: number
+    type: number
+    provider: number
     providerAccountId: number
-    refreshToken: number
-    accessToken: number
-    accessTokenExpires: number
+    refresh_token: number
+    access_token: number
+    expires_at: number
+    token_type: number
+    scope: number
+    id_token: number
+    session_state: number
     createdAt: number
     updatedAt: number
     _all: number
   }
 
 
+  export type AccountAvgAggregateInputType = {
+    expires_at?: true
+  }
+
+  export type AccountSumAggregateInputType = {
+    expires_at?: true
+  }
+
   export type AccountMinAggregateInputType = {
-    id?: true
     userId?: true
-    providerType?: true
-    providerId?: true
+    type?: true
+    provider?: true
     providerAccountId?: true
-    refreshToken?: true
-    accessToken?: true
-    accessTokenExpires?: true
+    refresh_token?: true
+    access_token?: true
+    expires_at?: true
+    token_type?: true
+    scope?: true
+    id_token?: true
+    session_state?: true
     createdAt?: true
     updatedAt?: true
   }
 
   export type AccountMaxAggregateInputType = {
-    id?: true
     userId?: true
-    providerType?: true
-    providerId?: true
+    type?: true
+    provider?: true
     providerAccountId?: true
-    refreshToken?: true
-    accessToken?: true
-    accessTokenExpires?: true
+    refresh_token?: true
+    access_token?: true
+    expires_at?: true
+    token_type?: true
+    scope?: true
+    id_token?: true
+    session_state?: true
     createdAt?: true
     updatedAt?: true
   }
 
   export type AccountCountAggregateInputType = {
-    id?: true
     userId?: true
-    providerType?: true
-    providerId?: true
+    type?: true
+    provider?: true
     providerAccountId?: true
-    refreshToken?: true
-    accessToken?: true
-    accessTokenExpires?: true
+    refresh_token?: true
+    access_token?: true
+    expires_at?: true
+    token_type?: true
+    scope?: true
+    id_token?: true
+    session_state?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -6148,6 +6184,18 @@ export namespace Prisma {
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
+     * Select which fields to average
+    **/
+    _avg?: AccountAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: AccountSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: AccountMinAggregateInputType
@@ -6178,22 +6226,29 @@ export namespace Prisma {
     take?: number
     skip?: number
     _count?: AccountCountAggregateInputType | true
+    _avg?: AccountAvgAggregateInputType
+    _sum?: AccountSumAggregateInputType
     _min?: AccountMinAggregateInputType
     _max?: AccountMaxAggregateInputType
   }
 
   export type AccountGroupByOutputType = {
-    id: string
     userId: string
-    providerType: string
-    providerId: string
+    type: string
+    provider: string
     providerAccountId: string
-    refreshToken: string | null
-    accessToken: string | null
-    accessTokenExpires: Date | null
+    refresh_token: string | null
+    access_token: string | null
+    expires_at: number | null
+    token_type: string | null
+    scope: string | null
+    id_token: string | null
+    session_state: string | null
     createdAt: Date
     updatedAt: Date
     _count: AccountCountAggregateOutputType | null
+    _avg: AccountAvgAggregateOutputType | null
+    _sum: AccountSumAggregateOutputType | null
     _min: AccountMinAggregateOutputType | null
     _max: AccountMaxAggregateOutputType | null
   }
@@ -6213,61 +6268,73 @@ export namespace Prisma {
 
 
   export type AccountSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
     userId?: boolean
-    providerType?: boolean
-    providerId?: boolean
+    type?: boolean
+    provider?: boolean
     providerAccountId?: boolean
-    refreshToken?: boolean
-    accessToken?: boolean
-    accessTokenExpires?: boolean
+    refresh_token?: boolean
+    access_token?: boolean
+    expires_at?: boolean
+    token_type?: boolean
+    scope?: boolean
+    id_token?: boolean
+    session_state?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["account"]>
 
   export type AccountSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
     userId?: boolean
-    providerType?: boolean
-    providerId?: boolean
+    type?: boolean
+    provider?: boolean
     providerAccountId?: boolean
-    refreshToken?: boolean
-    accessToken?: boolean
-    accessTokenExpires?: boolean
+    refresh_token?: boolean
+    access_token?: boolean
+    expires_at?: boolean
+    token_type?: boolean
+    scope?: boolean
+    id_token?: boolean
+    session_state?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["account"]>
 
   export type AccountSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
     userId?: boolean
-    providerType?: boolean
-    providerId?: boolean
+    type?: boolean
+    provider?: boolean
     providerAccountId?: boolean
-    refreshToken?: boolean
-    accessToken?: boolean
-    accessTokenExpires?: boolean
+    refresh_token?: boolean
+    access_token?: boolean
+    expires_at?: boolean
+    token_type?: boolean
+    scope?: boolean
+    id_token?: boolean
+    session_state?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["account"]>
 
   export type AccountSelectScalar = {
-    id?: boolean
     userId?: boolean
-    providerType?: boolean
-    providerId?: boolean
+    type?: boolean
+    provider?: boolean
     providerAccountId?: boolean
-    refreshToken?: boolean
-    accessToken?: boolean
-    accessTokenExpires?: boolean
+    refresh_token?: boolean
+    access_token?: boolean
+    expires_at?: boolean
+    token_type?: boolean
+    scope?: boolean
+    id_token?: boolean
+    session_state?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type AccountOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "providerType" | "providerId" | "providerAccountId" | "refreshToken" | "accessToken" | "accessTokenExpires" | "createdAt" | "updatedAt", ExtArgs["result"]["account"]>
+  export type AccountOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"userId" | "type" | "provider" | "providerAccountId" | "refresh_token" | "access_token" | "expires_at" | "token_type" | "scope" | "id_token" | "session_state" | "createdAt" | "updatedAt", ExtArgs["result"]["account"]>
   export type AccountInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
   }
@@ -6284,14 +6351,17 @@ export namespace Prisma {
       user: Prisma.$UserPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
-      id: string
       userId: string
-      providerType: string
-      providerId: string
+      type: string
+      provider: string
       providerAccountId: string
-      refreshToken: string | null
-      accessToken: string | null
-      accessTokenExpires: Date | null
+      refresh_token: string | null
+      access_token: string | null
+      expires_at: number | null
+      token_type: string | null
+      scope: string | null
+      id_token: string | null
+      session_state: string | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["account"]>
@@ -6377,8 +6447,8 @@ export namespace Prisma {
      * // Get first 10 Accounts
      * const accounts = await prisma.account.findMany({ take: 10 })
      * 
-     * // Only select the `id`
-     * const accountWithIdOnly = await prisma.account.findMany({ select: { id: true } })
+     * // Only select the `userId`
+     * const accountWithUserIdOnly = await prisma.account.findMany({ select: { userId: true } })
      * 
      */
     findMany<T extends AccountFindManyArgs>(args?: SelectSubset<T, AccountFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -6422,9 +6492,9 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Create many Accounts and only return the `id`
-     * const accountWithIdOnly = await prisma.account.createManyAndReturn({
-     *   select: { id: true },
+     * // Create many Accounts and only return the `userId`
+     * const accountWithUserIdOnly = await prisma.account.createManyAndReturn({
+     *   select: { userId: true },
      *   data: [
      *     // ... provide data here
      *   ]
@@ -6513,9 +6583,9 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Update zero or more Accounts and only return the `id`
-     * const accountWithIdOnly = await prisma.account.updateManyAndReturn({
-     *   select: { id: true },
+     * // Update zero or more Accounts and only return the `userId`
+     * const accountWithUserIdOnly = await prisma.account.updateManyAndReturn({
+     *   select: { userId: true },
      *   where: {
      *     // ... provide filter here
      *   },
@@ -6718,14 +6788,17 @@ export namespace Prisma {
    * Fields of the Account model
    */
   interface AccountFieldRefs {
-    readonly id: FieldRef<"Account", 'String'>
     readonly userId: FieldRef<"Account", 'String'>
-    readonly providerType: FieldRef<"Account", 'String'>
-    readonly providerId: FieldRef<"Account", 'String'>
+    readonly type: FieldRef<"Account", 'String'>
+    readonly provider: FieldRef<"Account", 'String'>
     readonly providerAccountId: FieldRef<"Account", 'String'>
-    readonly refreshToken: FieldRef<"Account", 'String'>
-    readonly accessToken: FieldRef<"Account", 'String'>
-    readonly accessTokenExpires: FieldRef<"Account", 'DateTime'>
+    readonly refresh_token: FieldRef<"Account", 'String'>
+    readonly access_token: FieldRef<"Account", 'String'>
+    readonly expires_at: FieldRef<"Account", 'Int'>
+    readonly token_type: FieldRef<"Account", 'String'>
+    readonly scope: FieldRef<"Account", 'String'>
+    readonly id_token: FieldRef<"Account", 'String'>
+    readonly session_state: FieldRef<"Account", 'String'>
     readonly createdAt: FieldRef<"Account", 'DateTime'>
     readonly updatedAt: FieldRef<"Account", 'DateTime'>
   }
@@ -7153,31 +7226,25 @@ export namespace Prisma {
   }
 
   export type SessionMinAggregateOutputType = {
-    id: string | null
+    sessionToken: string | null
     userId: string | null
     expires: Date | null
-    sessionToken: string | null
-    accessToken: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
 
   export type SessionMaxAggregateOutputType = {
-    id: string | null
+    sessionToken: string | null
     userId: string | null
     expires: Date | null
-    sessionToken: string | null
-    accessToken: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
 
   export type SessionCountAggregateOutputType = {
-    id: number
+    sessionToken: number
     userId: number
     expires: number
-    sessionToken: number
-    accessToken: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -7185,31 +7252,25 @@ export namespace Prisma {
 
 
   export type SessionMinAggregateInputType = {
-    id?: true
+    sessionToken?: true
     userId?: true
     expires?: true
-    sessionToken?: true
-    accessToken?: true
     createdAt?: true
     updatedAt?: true
   }
 
   export type SessionMaxAggregateInputType = {
-    id?: true
+    sessionToken?: true
     userId?: true
     expires?: true
-    sessionToken?: true
-    accessToken?: true
     createdAt?: true
     updatedAt?: true
   }
 
   export type SessionCountAggregateInputType = {
-    id?: true
+    sessionToken?: true
     userId?: true
     expires?: true
-    sessionToken?: true
-    accessToken?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -7288,11 +7349,9 @@ export namespace Prisma {
   }
 
   export type SessionGroupByOutputType = {
-    id: string
+    sessionToken: string
     userId: string
     expires: Date
-    sessionToken: string
-    accessToken: string
     createdAt: Date
     updatedAt: Date
     _count: SessionCountAggregateOutputType | null
@@ -7315,49 +7374,41 @@ export namespace Prisma {
 
 
   export type SessionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
+    sessionToken?: boolean
     userId?: boolean
     expires?: boolean
-    sessionToken?: boolean
-    accessToken?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["session"]>
 
   export type SessionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
+    sessionToken?: boolean
     userId?: boolean
     expires?: boolean
-    sessionToken?: boolean
-    accessToken?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["session"]>
 
   export type SessionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
+    sessionToken?: boolean
     userId?: boolean
     expires?: boolean
-    sessionToken?: boolean
-    accessToken?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["session"]>
 
   export type SessionSelectScalar = {
-    id?: boolean
+    sessionToken?: boolean
     userId?: boolean
     expires?: boolean
-    sessionToken?: boolean
-    accessToken?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type SessionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "expires" | "sessionToken" | "accessToken" | "createdAt" | "updatedAt", ExtArgs["result"]["session"]>
+  export type SessionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"sessionToken" | "userId" | "expires" | "createdAt" | "updatedAt", ExtArgs["result"]["session"]>
   export type SessionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
   }
@@ -7374,11 +7425,9 @@ export namespace Prisma {
       user: Prisma.$UserPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
-      id: string
+      sessionToken: string
       userId: string
       expires: Date
-      sessionToken: string
-      accessToken: string
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["session"]>
@@ -7464,8 +7513,8 @@ export namespace Prisma {
      * // Get first 10 Sessions
      * const sessions = await prisma.session.findMany({ take: 10 })
      * 
-     * // Only select the `id`
-     * const sessionWithIdOnly = await prisma.session.findMany({ select: { id: true } })
+     * // Only select the `sessionToken`
+     * const sessionWithSessionTokenOnly = await prisma.session.findMany({ select: { sessionToken: true } })
      * 
      */
     findMany<T extends SessionFindManyArgs>(args?: SelectSubset<T, SessionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -7509,9 +7558,9 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Create many Sessions and only return the `id`
-     * const sessionWithIdOnly = await prisma.session.createManyAndReturn({
-     *   select: { id: true },
+     * // Create many Sessions and only return the `sessionToken`
+     * const sessionWithSessionTokenOnly = await prisma.session.createManyAndReturn({
+     *   select: { sessionToken: true },
      *   data: [
      *     // ... provide data here
      *   ]
@@ -7600,9 +7649,9 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Update zero or more Sessions and only return the `id`
-     * const sessionWithIdOnly = await prisma.session.updateManyAndReturn({
-     *   select: { id: true },
+     * // Update zero or more Sessions and only return the `sessionToken`
+     * const sessionWithSessionTokenOnly = await prisma.session.updateManyAndReturn({
+     *   select: { sessionToken: true },
      *   where: {
      *     // ... provide filter here
      *   },
@@ -7805,11 +7854,9 @@ export namespace Prisma {
    * Fields of the Session model
    */
   interface SessionFieldRefs {
-    readonly id: FieldRef<"Session", 'String'>
+    readonly sessionToken: FieldRef<"Session", 'String'>
     readonly userId: FieldRef<"Session", 'String'>
     readonly expires: FieldRef<"Session", 'DateTime'>
-    readonly sessionToken: FieldRef<"Session", 'String'>
-    readonly accessToken: FieldRef<"Session", 'String'>
     readonly createdAt: FieldRef<"Session", 'DateTime'>
     readonly updatedAt: FieldRef<"Session", 'DateTime'>
   }
@@ -8227,349 +8274,313 @@ export namespace Prisma {
 
 
   /**
-   * Model VerificationRequest
+   * Model VerificationToken
    */
 
-  export type AggregateVerificationRequest = {
-    _count: VerificationRequestCountAggregateOutputType | null
-    _min: VerificationRequestMinAggregateOutputType | null
-    _max: VerificationRequestMaxAggregateOutputType | null
+  export type AggregateVerificationToken = {
+    _count: VerificationTokenCountAggregateOutputType | null
+    _min: VerificationTokenMinAggregateOutputType | null
+    _max: VerificationTokenMaxAggregateOutputType | null
   }
 
-  export type VerificationRequestMinAggregateOutputType = {
-    id: string | null
+  export type VerificationTokenMinAggregateOutputType = {
     identifier: string | null
     token: string | null
     expires: Date | null
-    createdAt: Date | null
-    updatedAt: Date | null
   }
 
-  export type VerificationRequestMaxAggregateOutputType = {
-    id: string | null
+  export type VerificationTokenMaxAggregateOutputType = {
     identifier: string | null
     token: string | null
     expires: Date | null
-    createdAt: Date | null
-    updatedAt: Date | null
   }
 
-  export type VerificationRequestCountAggregateOutputType = {
-    id: number
+  export type VerificationTokenCountAggregateOutputType = {
     identifier: number
     token: number
     expires: number
-    createdAt: number
-    updatedAt: number
     _all: number
   }
 
 
-  export type VerificationRequestMinAggregateInputType = {
-    id?: true
+  export type VerificationTokenMinAggregateInputType = {
     identifier?: true
     token?: true
     expires?: true
-    createdAt?: true
-    updatedAt?: true
   }
 
-  export type VerificationRequestMaxAggregateInputType = {
-    id?: true
+  export type VerificationTokenMaxAggregateInputType = {
     identifier?: true
     token?: true
     expires?: true
-    createdAt?: true
-    updatedAt?: true
   }
 
-  export type VerificationRequestCountAggregateInputType = {
-    id?: true
+  export type VerificationTokenCountAggregateInputType = {
     identifier?: true
     token?: true
     expires?: true
-    createdAt?: true
-    updatedAt?: true
     _all?: true
   }
 
-  export type VerificationRequestAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type VerificationTokenAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which VerificationRequest to aggregate.
+     * Filter which VerificationToken to aggregate.
      */
-    where?: VerificationRequestWhereInput
+    where?: VerificationTokenWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of VerificationRequests to fetch.
+     * Determine the order of VerificationTokens to fetch.
      */
-    orderBy?: VerificationRequestOrderByWithRelationInput | VerificationRequestOrderByWithRelationInput[]
+    orderBy?: VerificationTokenOrderByWithRelationInput | VerificationTokenOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
      * Sets the start position
      */
-    cursor?: VerificationRequestWhereUniqueInput
+    cursor?: VerificationTokenWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` VerificationRequests from the position of the cursor.
+     * Take `±n` VerificationTokens from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` VerificationRequests.
+     * Skip the first `n` VerificationTokens.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
-     * Count returned VerificationRequests
+     * Count returned VerificationTokens
     **/
-    _count?: true | VerificationRequestCountAggregateInputType
+    _count?: true | VerificationTokenCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the minimum value
     **/
-    _min?: VerificationRequestMinAggregateInputType
+    _min?: VerificationTokenMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the maximum value
     **/
-    _max?: VerificationRequestMaxAggregateInputType
+    _max?: VerificationTokenMaxAggregateInputType
   }
 
-  export type GetVerificationRequestAggregateType<T extends VerificationRequestAggregateArgs> = {
-        [P in keyof T & keyof AggregateVerificationRequest]: P extends '_count' | 'count'
+  export type GetVerificationTokenAggregateType<T extends VerificationTokenAggregateArgs> = {
+        [P in keyof T & keyof AggregateVerificationToken]: P extends '_count' | 'count'
       ? T[P] extends true
         ? number
-        : GetScalarType<T[P], AggregateVerificationRequest[P]>
-      : GetScalarType<T[P], AggregateVerificationRequest[P]>
+        : GetScalarType<T[P], AggregateVerificationToken[P]>
+      : GetScalarType<T[P], AggregateVerificationToken[P]>
   }
 
 
 
 
-  export type VerificationRequestGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: VerificationRequestWhereInput
-    orderBy?: VerificationRequestOrderByWithAggregationInput | VerificationRequestOrderByWithAggregationInput[]
-    by: VerificationRequestScalarFieldEnum[] | VerificationRequestScalarFieldEnum
-    having?: VerificationRequestScalarWhereWithAggregatesInput
+  export type VerificationTokenGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: VerificationTokenWhereInput
+    orderBy?: VerificationTokenOrderByWithAggregationInput | VerificationTokenOrderByWithAggregationInput[]
+    by: VerificationTokenScalarFieldEnum[] | VerificationTokenScalarFieldEnum
+    having?: VerificationTokenScalarWhereWithAggregatesInput
     take?: number
     skip?: number
-    _count?: VerificationRequestCountAggregateInputType | true
-    _min?: VerificationRequestMinAggregateInputType
-    _max?: VerificationRequestMaxAggregateInputType
+    _count?: VerificationTokenCountAggregateInputType | true
+    _min?: VerificationTokenMinAggregateInputType
+    _max?: VerificationTokenMaxAggregateInputType
   }
 
-  export type VerificationRequestGroupByOutputType = {
-    id: string
+  export type VerificationTokenGroupByOutputType = {
     identifier: string
     token: string
     expires: Date
-    createdAt: Date
-    updatedAt: Date
-    _count: VerificationRequestCountAggregateOutputType | null
-    _min: VerificationRequestMinAggregateOutputType | null
-    _max: VerificationRequestMaxAggregateOutputType | null
+    _count: VerificationTokenCountAggregateOutputType | null
+    _min: VerificationTokenMinAggregateOutputType | null
+    _max: VerificationTokenMaxAggregateOutputType | null
   }
 
-  type GetVerificationRequestGroupByPayload<T extends VerificationRequestGroupByArgs> = Prisma.PrismaPromise<
+  type GetVerificationTokenGroupByPayload<T extends VerificationTokenGroupByArgs> = Prisma.PrismaPromise<
     Array<
-      PickEnumerable<VerificationRequestGroupByOutputType, T['by']> &
+      PickEnumerable<VerificationTokenGroupByOutputType, T['by']> &
         {
-          [P in ((keyof T) & (keyof VerificationRequestGroupByOutputType))]: P extends '_count'
+          [P in ((keyof T) & (keyof VerificationTokenGroupByOutputType))]: P extends '_count'
             ? T[P] extends boolean
               ? number
-              : GetScalarType<T[P], VerificationRequestGroupByOutputType[P]>
-            : GetScalarType<T[P], VerificationRequestGroupByOutputType[P]>
+              : GetScalarType<T[P], VerificationTokenGroupByOutputType[P]>
+            : GetScalarType<T[P], VerificationTokenGroupByOutputType[P]>
         }
       >
     >
 
 
-  export type VerificationRequestSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
+  export type VerificationTokenSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     identifier?: boolean
     token?: boolean
     expires?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
-  }, ExtArgs["result"]["verificationRequest"]>
+  }, ExtArgs["result"]["verificationToken"]>
 
-  export type VerificationRequestSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
+  export type VerificationTokenSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     identifier?: boolean
     token?: boolean
     expires?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
-  }, ExtArgs["result"]["verificationRequest"]>
+  }, ExtArgs["result"]["verificationToken"]>
 
-  export type VerificationRequestSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
+  export type VerificationTokenSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     identifier?: boolean
     token?: boolean
     expires?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
-  }, ExtArgs["result"]["verificationRequest"]>
+  }, ExtArgs["result"]["verificationToken"]>
 
-  export type VerificationRequestSelectScalar = {
-    id?: boolean
+  export type VerificationTokenSelectScalar = {
     identifier?: boolean
     token?: boolean
     expires?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
   }
 
-  export type VerificationRequestOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "identifier" | "token" | "expires" | "createdAt" | "updatedAt", ExtArgs["result"]["verificationRequest"]>
+  export type VerificationTokenOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"identifier" | "token" | "expires", ExtArgs["result"]["verificationToken"]>
 
-  export type $VerificationRequestPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "VerificationRequest"
+  export type $VerificationTokenPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "VerificationToken"
     objects: {}
     scalars: $Extensions.GetPayloadResult<{
-      id: string
       identifier: string
       token: string
       expires: Date
-      createdAt: Date
-      updatedAt: Date
-    }, ExtArgs["result"]["verificationRequest"]>
+    }, ExtArgs["result"]["verificationToken"]>
     composites: {}
   }
 
-  type VerificationRequestGetPayload<S extends boolean | null | undefined | VerificationRequestDefaultArgs> = $Result.GetResult<Prisma.$VerificationRequestPayload, S>
+  type VerificationTokenGetPayload<S extends boolean | null | undefined | VerificationTokenDefaultArgs> = $Result.GetResult<Prisma.$VerificationTokenPayload, S>
 
-  type VerificationRequestCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
-    Omit<VerificationRequestFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
-      select?: VerificationRequestCountAggregateInputType | true
+  type VerificationTokenCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<VerificationTokenFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: VerificationTokenCountAggregateInputType | true
     }
 
-  export interface VerificationRequestDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['VerificationRequest'], meta: { name: 'VerificationRequest' } }
+  export interface VerificationTokenDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['VerificationToken'], meta: { name: 'VerificationToken' } }
     /**
-     * Find zero or one VerificationRequest that matches the filter.
-     * @param {VerificationRequestFindUniqueArgs} args - Arguments to find a VerificationRequest
+     * Find zero or one VerificationToken that matches the filter.
+     * @param {VerificationTokenFindUniqueArgs} args - Arguments to find a VerificationToken
      * @example
-     * // Get one VerificationRequest
-     * const verificationRequest = await prisma.verificationRequest.findUnique({
+     * // Get one VerificationToken
+     * const verificationToken = await prisma.verificationToken.findUnique({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUnique<T extends VerificationRequestFindUniqueArgs>(args: SelectSubset<T, VerificationRequestFindUniqueArgs<ExtArgs>>): Prisma__VerificationRequestClient<$Result.GetResult<Prisma.$VerificationRequestPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    findUnique<T extends VerificationTokenFindUniqueArgs>(args: SelectSubset<T, VerificationTokenFindUniqueArgs<ExtArgs>>): Prisma__VerificationTokenClient<$Result.GetResult<Prisma.$VerificationTokenPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one VerificationRequest that matches the filter or throw an error with `error.code='P2025'`
+     * Find one VerificationToken that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
-     * @param {VerificationRequestFindUniqueOrThrowArgs} args - Arguments to find a VerificationRequest
+     * @param {VerificationTokenFindUniqueOrThrowArgs} args - Arguments to find a VerificationToken
      * @example
-     * // Get one VerificationRequest
-     * const verificationRequest = await prisma.verificationRequest.findUniqueOrThrow({
+     * // Get one VerificationToken
+     * const verificationToken = await prisma.verificationToken.findUniqueOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUniqueOrThrow<T extends VerificationRequestFindUniqueOrThrowArgs>(args: SelectSubset<T, VerificationRequestFindUniqueOrThrowArgs<ExtArgs>>): Prisma__VerificationRequestClient<$Result.GetResult<Prisma.$VerificationRequestPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    findUniqueOrThrow<T extends VerificationTokenFindUniqueOrThrowArgs>(args: SelectSubset<T, VerificationTokenFindUniqueOrThrowArgs<ExtArgs>>): Prisma__VerificationTokenClient<$Result.GetResult<Prisma.$VerificationTokenPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find the first VerificationRequest that matches the filter.
+     * Find the first VerificationToken that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {VerificationRequestFindFirstArgs} args - Arguments to find a VerificationRequest
+     * @param {VerificationTokenFindFirstArgs} args - Arguments to find a VerificationToken
      * @example
-     * // Get one VerificationRequest
-     * const verificationRequest = await prisma.verificationRequest.findFirst({
+     * // Get one VerificationToken
+     * const verificationToken = await prisma.verificationToken.findFirst({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirst<T extends VerificationRequestFindFirstArgs>(args?: SelectSubset<T, VerificationRequestFindFirstArgs<ExtArgs>>): Prisma__VerificationRequestClient<$Result.GetResult<Prisma.$VerificationRequestPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    findFirst<T extends VerificationTokenFindFirstArgs>(args?: SelectSubset<T, VerificationTokenFindFirstArgs<ExtArgs>>): Prisma__VerificationTokenClient<$Result.GetResult<Prisma.$VerificationTokenPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find the first VerificationRequest that matches the filter or
+     * Find the first VerificationToken that matches the filter or
      * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {VerificationRequestFindFirstOrThrowArgs} args - Arguments to find a VerificationRequest
+     * @param {VerificationTokenFindFirstOrThrowArgs} args - Arguments to find a VerificationToken
      * @example
-     * // Get one VerificationRequest
-     * const verificationRequest = await prisma.verificationRequest.findFirstOrThrow({
+     * // Get one VerificationToken
+     * const verificationToken = await prisma.verificationToken.findFirstOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirstOrThrow<T extends VerificationRequestFindFirstOrThrowArgs>(args?: SelectSubset<T, VerificationRequestFindFirstOrThrowArgs<ExtArgs>>): Prisma__VerificationRequestClient<$Result.GetResult<Prisma.$VerificationRequestPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    findFirstOrThrow<T extends VerificationTokenFindFirstOrThrowArgs>(args?: SelectSubset<T, VerificationTokenFindFirstOrThrowArgs<ExtArgs>>): Prisma__VerificationTokenClient<$Result.GetResult<Prisma.$VerificationTokenPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find zero or more VerificationRequests that matches the filter.
+     * Find zero or more VerificationTokens that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {VerificationRequestFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @param {VerificationTokenFindManyArgs} args - Arguments to filter and select certain fields only.
      * @example
-     * // Get all VerificationRequests
-     * const verificationRequests = await prisma.verificationRequest.findMany()
+     * // Get all VerificationTokens
+     * const verificationTokens = await prisma.verificationToken.findMany()
      * 
-     * // Get first 10 VerificationRequests
-     * const verificationRequests = await prisma.verificationRequest.findMany({ take: 10 })
+     * // Get first 10 VerificationTokens
+     * const verificationTokens = await prisma.verificationToken.findMany({ take: 10 })
      * 
-     * // Only select the `id`
-     * const verificationRequestWithIdOnly = await prisma.verificationRequest.findMany({ select: { id: true } })
+     * // Only select the `identifier`
+     * const verificationTokenWithIdentifierOnly = await prisma.verificationToken.findMany({ select: { identifier: true } })
      * 
      */
-    findMany<T extends VerificationRequestFindManyArgs>(args?: SelectSubset<T, VerificationRequestFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VerificationRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+    findMany<T extends VerificationTokenFindManyArgs>(args?: SelectSubset<T, VerificationTokenFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VerificationTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
-     * Create a VerificationRequest.
-     * @param {VerificationRequestCreateArgs} args - Arguments to create a VerificationRequest.
+     * Create a VerificationToken.
+     * @param {VerificationTokenCreateArgs} args - Arguments to create a VerificationToken.
      * @example
-     * // Create one VerificationRequest
-     * const VerificationRequest = await prisma.verificationRequest.create({
+     * // Create one VerificationToken
+     * const VerificationToken = await prisma.verificationToken.create({
      *   data: {
-     *     // ... data to create a VerificationRequest
+     *     // ... data to create a VerificationToken
      *   }
      * })
      * 
      */
-    create<T extends VerificationRequestCreateArgs>(args: SelectSubset<T, VerificationRequestCreateArgs<ExtArgs>>): Prisma__VerificationRequestClient<$Result.GetResult<Prisma.$VerificationRequestPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    create<T extends VerificationTokenCreateArgs>(args: SelectSubset<T, VerificationTokenCreateArgs<ExtArgs>>): Prisma__VerificationTokenClient<$Result.GetResult<Prisma.$VerificationTokenPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Create many VerificationRequests.
-     * @param {VerificationRequestCreateManyArgs} args - Arguments to create many VerificationRequests.
+     * Create many VerificationTokens.
+     * @param {VerificationTokenCreateManyArgs} args - Arguments to create many VerificationTokens.
      * @example
-     * // Create many VerificationRequests
-     * const verificationRequest = await prisma.verificationRequest.createMany({
+     * // Create many VerificationTokens
+     * const verificationToken = await prisma.verificationToken.createMany({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      *     
      */
-    createMany<T extends VerificationRequestCreateManyArgs>(args?: SelectSubset<T, VerificationRequestCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    createMany<T extends VerificationTokenCreateManyArgs>(args?: SelectSubset<T, VerificationTokenCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Create many VerificationRequests and returns the data saved in the database.
-     * @param {VerificationRequestCreateManyAndReturnArgs} args - Arguments to create many VerificationRequests.
+     * Create many VerificationTokens and returns the data saved in the database.
+     * @param {VerificationTokenCreateManyAndReturnArgs} args - Arguments to create many VerificationTokens.
      * @example
-     * // Create many VerificationRequests
-     * const verificationRequest = await prisma.verificationRequest.createManyAndReturn({
+     * // Create many VerificationTokens
+     * const verificationToken = await prisma.verificationToken.createManyAndReturn({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      * 
-     * // Create many VerificationRequests and only return the `id`
-     * const verificationRequestWithIdOnly = await prisma.verificationRequest.createManyAndReturn({
-     *   select: { id: true },
+     * // Create many VerificationTokens and only return the `identifier`
+     * const verificationTokenWithIdentifierOnly = await prisma.verificationToken.createManyAndReturn({
+     *   select: { identifier: true },
      *   data: [
      *     // ... provide data here
      *   ]
@@ -8578,28 +8589,28 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
-    createManyAndReturn<T extends VerificationRequestCreateManyAndReturnArgs>(args?: SelectSubset<T, VerificationRequestCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VerificationRequestPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+    createManyAndReturn<T extends VerificationTokenCreateManyAndReturnArgs>(args?: SelectSubset<T, VerificationTokenCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VerificationTokenPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
     /**
-     * Delete a VerificationRequest.
-     * @param {VerificationRequestDeleteArgs} args - Arguments to delete one VerificationRequest.
+     * Delete a VerificationToken.
+     * @param {VerificationTokenDeleteArgs} args - Arguments to delete one VerificationToken.
      * @example
-     * // Delete one VerificationRequest
-     * const VerificationRequest = await prisma.verificationRequest.delete({
+     * // Delete one VerificationToken
+     * const VerificationToken = await prisma.verificationToken.delete({
      *   where: {
-     *     // ... filter to delete one VerificationRequest
+     *     // ... filter to delete one VerificationToken
      *   }
      * })
      * 
      */
-    delete<T extends VerificationRequestDeleteArgs>(args: SelectSubset<T, VerificationRequestDeleteArgs<ExtArgs>>): Prisma__VerificationRequestClient<$Result.GetResult<Prisma.$VerificationRequestPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    delete<T extends VerificationTokenDeleteArgs>(args: SelectSubset<T, VerificationTokenDeleteArgs<ExtArgs>>): Prisma__VerificationTokenClient<$Result.GetResult<Prisma.$VerificationTokenPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Update one VerificationRequest.
-     * @param {VerificationRequestUpdateArgs} args - Arguments to update one VerificationRequest.
+     * Update one VerificationToken.
+     * @param {VerificationTokenUpdateArgs} args - Arguments to update one VerificationToken.
      * @example
-     * // Update one VerificationRequest
-     * const verificationRequest = await prisma.verificationRequest.update({
+     * // Update one VerificationToken
+     * const verificationToken = await prisma.verificationToken.update({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -8609,30 +8620,30 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends VerificationRequestUpdateArgs>(args: SelectSubset<T, VerificationRequestUpdateArgs<ExtArgs>>): Prisma__VerificationRequestClient<$Result.GetResult<Prisma.$VerificationRequestPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    update<T extends VerificationTokenUpdateArgs>(args: SelectSubset<T, VerificationTokenUpdateArgs<ExtArgs>>): Prisma__VerificationTokenClient<$Result.GetResult<Prisma.$VerificationTokenPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Delete zero or more VerificationRequests.
-     * @param {VerificationRequestDeleteManyArgs} args - Arguments to filter VerificationRequests to delete.
+     * Delete zero or more VerificationTokens.
+     * @param {VerificationTokenDeleteManyArgs} args - Arguments to filter VerificationTokens to delete.
      * @example
-     * // Delete a few VerificationRequests
-     * const { count } = await prisma.verificationRequest.deleteMany({
+     * // Delete a few VerificationTokens
+     * const { count } = await prisma.verificationToken.deleteMany({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      * 
      */
-    deleteMany<T extends VerificationRequestDeleteManyArgs>(args?: SelectSubset<T, VerificationRequestDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    deleteMany<T extends VerificationTokenDeleteManyArgs>(args?: SelectSubset<T, VerificationTokenDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Update zero or more VerificationRequests.
+     * Update zero or more VerificationTokens.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {VerificationRequestUpdateManyArgs} args - Arguments to update one or more rows.
+     * @param {VerificationTokenUpdateManyArgs} args - Arguments to update one or more rows.
      * @example
-     * // Update many VerificationRequests
-     * const verificationRequest = await prisma.verificationRequest.updateMany({
+     * // Update many VerificationTokens
+     * const verificationToken = await prisma.verificationToken.updateMany({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -8642,14 +8653,14 @@ export namespace Prisma {
      * })
      * 
      */
-    updateMany<T extends VerificationRequestUpdateManyArgs>(args: SelectSubset<T, VerificationRequestUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    updateMany<T extends VerificationTokenUpdateManyArgs>(args: SelectSubset<T, VerificationTokenUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Update zero or more VerificationRequests and returns the data updated in the database.
-     * @param {VerificationRequestUpdateManyAndReturnArgs} args - Arguments to update many VerificationRequests.
+     * Update zero or more VerificationTokens and returns the data updated in the database.
+     * @param {VerificationTokenUpdateManyAndReturnArgs} args - Arguments to update many VerificationTokens.
      * @example
-     * // Update many VerificationRequests
-     * const verificationRequest = await prisma.verificationRequest.updateManyAndReturn({
+     * // Update many VerificationTokens
+     * const verificationToken = await prisma.verificationToken.updateManyAndReturn({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -8658,9 +8669,9 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Update zero or more VerificationRequests and only return the `id`
-     * const verificationRequestWithIdOnly = await prisma.verificationRequest.updateManyAndReturn({
-     *   select: { id: true },
+     * // Update zero or more VerificationTokens and only return the `identifier`
+     * const verificationTokenWithIdentifierOnly = await prisma.verificationToken.updateManyAndReturn({
+     *   select: { identifier: true },
      *   where: {
      *     // ... provide filter here
      *   },
@@ -8672,56 +8683,56 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
-    updateManyAndReturn<T extends VerificationRequestUpdateManyAndReturnArgs>(args: SelectSubset<T, VerificationRequestUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VerificationRequestPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+    updateManyAndReturn<T extends VerificationTokenUpdateManyAndReturnArgs>(args: SelectSubset<T, VerificationTokenUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VerificationTokenPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
     /**
-     * Create or update one VerificationRequest.
-     * @param {VerificationRequestUpsertArgs} args - Arguments to update or create a VerificationRequest.
+     * Create or update one VerificationToken.
+     * @param {VerificationTokenUpsertArgs} args - Arguments to update or create a VerificationToken.
      * @example
-     * // Update or create a VerificationRequest
-     * const verificationRequest = await prisma.verificationRequest.upsert({
+     * // Update or create a VerificationToken
+     * const verificationToken = await prisma.verificationToken.upsert({
      *   create: {
-     *     // ... data to create a VerificationRequest
+     *     // ... data to create a VerificationToken
      *   },
      *   update: {
      *     // ... in case it already exists, update
      *   },
      *   where: {
-     *     // ... the filter for the VerificationRequest we want to update
+     *     // ... the filter for the VerificationToken we want to update
      *   }
      * })
      */
-    upsert<T extends VerificationRequestUpsertArgs>(args: SelectSubset<T, VerificationRequestUpsertArgs<ExtArgs>>): Prisma__VerificationRequestClient<$Result.GetResult<Prisma.$VerificationRequestPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    upsert<T extends VerificationTokenUpsertArgs>(args: SelectSubset<T, VerificationTokenUpsertArgs<ExtArgs>>): Prisma__VerificationTokenClient<$Result.GetResult<Prisma.$VerificationTokenPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
-     * Count the number of VerificationRequests.
+     * Count the number of VerificationTokens.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {VerificationRequestCountArgs} args - Arguments to filter VerificationRequests to count.
+     * @param {VerificationTokenCountArgs} args - Arguments to filter VerificationTokens to count.
      * @example
-     * // Count the number of VerificationRequests
-     * const count = await prisma.verificationRequest.count({
+     * // Count the number of VerificationTokens
+     * const count = await prisma.verificationToken.count({
      *   where: {
-     *     // ... the filter for the VerificationRequests we want to count
+     *     // ... the filter for the VerificationTokens we want to count
      *   }
      * })
     **/
-    count<T extends VerificationRequestCountArgs>(
-      args?: Subset<T, VerificationRequestCountArgs>,
+    count<T extends VerificationTokenCountArgs>(
+      args?: Subset<T, VerificationTokenCountArgs>,
     ): Prisma.PrismaPromise<
       T extends $Utils.Record<'select', any>
         ? T['select'] extends true
           ? number
-          : GetScalarType<T['select'], VerificationRequestCountAggregateOutputType>
+          : GetScalarType<T['select'], VerificationTokenCountAggregateOutputType>
         : number
     >
 
     /**
-     * Allows you to perform aggregations operations on a VerificationRequest.
+     * Allows you to perform aggregations operations on a VerificationToken.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {VerificationRequestAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @param {VerificationTokenAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
      * @example
      * // Ordered by age ascending
      * // Where email contains prisma.io
@@ -8741,13 +8752,13 @@ export namespace Prisma {
      *   take: 10,
      * })
     **/
-    aggregate<T extends VerificationRequestAggregateArgs>(args: Subset<T, VerificationRequestAggregateArgs>): Prisma.PrismaPromise<GetVerificationRequestAggregateType<T>>
+    aggregate<T extends VerificationTokenAggregateArgs>(args: Subset<T, VerificationTokenAggregateArgs>): Prisma.PrismaPromise<GetVerificationTokenAggregateType<T>>
 
     /**
-     * Group by VerificationRequest.
+     * Group by VerificationToken.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {VerificationRequestGroupByArgs} args - Group by arguments.
+     * @param {VerificationTokenGroupByArgs} args - Group by arguments.
      * @example
      * // Group by city, order by createdAt, get count
      * const result = await prisma.user.groupBy({
@@ -8762,14 +8773,14 @@ export namespace Prisma {
      * 
     **/
     groupBy<
-      T extends VerificationRequestGroupByArgs,
+      T extends VerificationTokenGroupByArgs,
       HasSelectOrTake extends Or<
         Extends<'skip', Keys<T>>,
         Extends<'take', Keys<T>>
       >,
       OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: VerificationRequestGroupByArgs['orderBy'] }
-        : { orderBy?: VerificationRequestGroupByArgs['orderBy'] },
+        ? { orderBy: VerificationTokenGroupByArgs['orderBy'] }
+        : { orderBy?: VerificationTokenGroupByArgs['orderBy'] },
       OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
       ByFields extends MaybeTupleToUnion<T['by']>,
       ByValid extends Has<ByFields, OrderFields>,
@@ -8818,20 +8829,20 @@ export namespace Prisma {
             ? never
             : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
         }[OrderFields]
-    >(args: SubsetIntersection<T, VerificationRequestGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetVerificationRequestGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+    >(args: SubsetIntersection<T, VerificationTokenGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetVerificationTokenGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
   /**
-   * Fields of the VerificationRequest model
+   * Fields of the VerificationToken model
    */
-  readonly fields: VerificationRequestFieldRefs;
+  readonly fields: VerificationTokenFieldRefs;
   }
 
   /**
-   * The delegate class that acts as a "Promise-like" for VerificationRequest.
+   * The delegate class that acts as a "Promise-like" for VerificationToken.
    * Why is this prefixed with `Prisma__`?
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__VerificationRequestClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__VerificationTokenClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -8859,378 +8870,375 @@ export namespace Prisma {
 
 
   /**
-   * Fields of the VerificationRequest model
+   * Fields of the VerificationToken model
    */
-  interface VerificationRequestFieldRefs {
-    readonly id: FieldRef<"VerificationRequest", 'String'>
-    readonly identifier: FieldRef<"VerificationRequest", 'String'>
-    readonly token: FieldRef<"VerificationRequest", 'String'>
-    readonly expires: FieldRef<"VerificationRequest", 'DateTime'>
-    readonly createdAt: FieldRef<"VerificationRequest", 'DateTime'>
-    readonly updatedAt: FieldRef<"VerificationRequest", 'DateTime'>
+  interface VerificationTokenFieldRefs {
+    readonly identifier: FieldRef<"VerificationToken", 'String'>
+    readonly token: FieldRef<"VerificationToken", 'String'>
+    readonly expires: FieldRef<"VerificationToken", 'DateTime'>
   }
     
 
   // Custom InputTypes
   /**
-   * VerificationRequest findUnique
+   * VerificationToken findUnique
    */
-  export type VerificationRequestFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type VerificationTokenFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the VerificationRequest
+     * Select specific fields to fetch from the VerificationToken
      */
-    select?: VerificationRequestSelect<ExtArgs> | null
+    select?: VerificationTokenSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the VerificationRequest
+     * Omit specific fields from the VerificationToken
      */
-    omit?: VerificationRequestOmit<ExtArgs> | null
+    omit?: VerificationTokenOmit<ExtArgs> | null
     /**
-     * Filter, which VerificationRequest to fetch.
+     * Filter, which VerificationToken to fetch.
      */
-    where: VerificationRequestWhereUniqueInput
+    where: VerificationTokenWhereUniqueInput
   }
 
   /**
-   * VerificationRequest findUniqueOrThrow
+   * VerificationToken findUniqueOrThrow
    */
-  export type VerificationRequestFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type VerificationTokenFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the VerificationRequest
+     * Select specific fields to fetch from the VerificationToken
      */
-    select?: VerificationRequestSelect<ExtArgs> | null
+    select?: VerificationTokenSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the VerificationRequest
+     * Omit specific fields from the VerificationToken
      */
-    omit?: VerificationRequestOmit<ExtArgs> | null
+    omit?: VerificationTokenOmit<ExtArgs> | null
     /**
-     * Filter, which VerificationRequest to fetch.
+     * Filter, which VerificationToken to fetch.
      */
-    where: VerificationRequestWhereUniqueInput
+    where: VerificationTokenWhereUniqueInput
   }
 
   /**
-   * VerificationRequest findFirst
+   * VerificationToken findFirst
    */
-  export type VerificationRequestFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type VerificationTokenFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the VerificationRequest
+     * Select specific fields to fetch from the VerificationToken
      */
-    select?: VerificationRequestSelect<ExtArgs> | null
+    select?: VerificationTokenSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the VerificationRequest
+     * Omit specific fields from the VerificationToken
      */
-    omit?: VerificationRequestOmit<ExtArgs> | null
+    omit?: VerificationTokenOmit<ExtArgs> | null
     /**
-     * Filter, which VerificationRequest to fetch.
+     * Filter, which VerificationToken to fetch.
      */
-    where?: VerificationRequestWhereInput
+    where?: VerificationTokenWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of VerificationRequests to fetch.
+     * Determine the order of VerificationTokens to fetch.
      */
-    orderBy?: VerificationRequestOrderByWithRelationInput | VerificationRequestOrderByWithRelationInput[]
+    orderBy?: VerificationTokenOrderByWithRelationInput | VerificationTokenOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for VerificationRequests.
+     * Sets the position for searching for VerificationTokens.
      */
-    cursor?: VerificationRequestWhereUniqueInput
+    cursor?: VerificationTokenWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` VerificationRequests from the position of the cursor.
+     * Take `±n` VerificationTokens from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` VerificationRequests.
+     * Skip the first `n` VerificationTokens.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of VerificationRequests.
+     * Filter by unique combinations of VerificationTokens.
      */
-    distinct?: VerificationRequestScalarFieldEnum | VerificationRequestScalarFieldEnum[]
+    distinct?: VerificationTokenScalarFieldEnum | VerificationTokenScalarFieldEnum[]
   }
 
   /**
-   * VerificationRequest findFirstOrThrow
+   * VerificationToken findFirstOrThrow
    */
-  export type VerificationRequestFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type VerificationTokenFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the VerificationRequest
+     * Select specific fields to fetch from the VerificationToken
      */
-    select?: VerificationRequestSelect<ExtArgs> | null
+    select?: VerificationTokenSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the VerificationRequest
+     * Omit specific fields from the VerificationToken
      */
-    omit?: VerificationRequestOmit<ExtArgs> | null
+    omit?: VerificationTokenOmit<ExtArgs> | null
     /**
-     * Filter, which VerificationRequest to fetch.
+     * Filter, which VerificationToken to fetch.
      */
-    where?: VerificationRequestWhereInput
+    where?: VerificationTokenWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of VerificationRequests to fetch.
+     * Determine the order of VerificationTokens to fetch.
      */
-    orderBy?: VerificationRequestOrderByWithRelationInput | VerificationRequestOrderByWithRelationInput[]
+    orderBy?: VerificationTokenOrderByWithRelationInput | VerificationTokenOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for VerificationRequests.
+     * Sets the position for searching for VerificationTokens.
      */
-    cursor?: VerificationRequestWhereUniqueInput
+    cursor?: VerificationTokenWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` VerificationRequests from the position of the cursor.
+     * Take `±n` VerificationTokens from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` VerificationRequests.
+     * Skip the first `n` VerificationTokens.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of VerificationRequests.
+     * Filter by unique combinations of VerificationTokens.
      */
-    distinct?: VerificationRequestScalarFieldEnum | VerificationRequestScalarFieldEnum[]
+    distinct?: VerificationTokenScalarFieldEnum | VerificationTokenScalarFieldEnum[]
   }
 
   /**
-   * VerificationRequest findMany
+   * VerificationToken findMany
    */
-  export type VerificationRequestFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type VerificationTokenFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the VerificationRequest
+     * Select specific fields to fetch from the VerificationToken
      */
-    select?: VerificationRequestSelect<ExtArgs> | null
+    select?: VerificationTokenSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the VerificationRequest
+     * Omit specific fields from the VerificationToken
      */
-    omit?: VerificationRequestOmit<ExtArgs> | null
+    omit?: VerificationTokenOmit<ExtArgs> | null
     /**
-     * Filter, which VerificationRequests to fetch.
+     * Filter, which VerificationTokens to fetch.
      */
-    where?: VerificationRequestWhereInput
+    where?: VerificationTokenWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of VerificationRequests to fetch.
+     * Determine the order of VerificationTokens to fetch.
      */
-    orderBy?: VerificationRequestOrderByWithRelationInput | VerificationRequestOrderByWithRelationInput[]
+    orderBy?: VerificationTokenOrderByWithRelationInput | VerificationTokenOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for listing VerificationRequests.
+     * Sets the position for listing VerificationTokens.
      */
-    cursor?: VerificationRequestWhereUniqueInput
+    cursor?: VerificationTokenWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` VerificationRequests from the position of the cursor.
+     * Take `±n` VerificationTokens from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` VerificationRequests.
+     * Skip the first `n` VerificationTokens.
      */
     skip?: number
-    distinct?: VerificationRequestScalarFieldEnum | VerificationRequestScalarFieldEnum[]
+    distinct?: VerificationTokenScalarFieldEnum | VerificationTokenScalarFieldEnum[]
   }
 
   /**
-   * VerificationRequest create
+   * VerificationToken create
    */
-  export type VerificationRequestCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type VerificationTokenCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the VerificationRequest
+     * Select specific fields to fetch from the VerificationToken
      */
-    select?: VerificationRequestSelect<ExtArgs> | null
+    select?: VerificationTokenSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the VerificationRequest
+     * Omit specific fields from the VerificationToken
      */
-    omit?: VerificationRequestOmit<ExtArgs> | null
+    omit?: VerificationTokenOmit<ExtArgs> | null
     /**
-     * The data needed to create a VerificationRequest.
+     * The data needed to create a VerificationToken.
      */
-    data: XOR<VerificationRequestCreateInput, VerificationRequestUncheckedCreateInput>
+    data: XOR<VerificationTokenCreateInput, VerificationTokenUncheckedCreateInput>
   }
 
   /**
-   * VerificationRequest createMany
+   * VerificationToken createMany
    */
-  export type VerificationRequestCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type VerificationTokenCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to create many VerificationRequests.
+     * The data used to create many VerificationTokens.
      */
-    data: VerificationRequestCreateManyInput | VerificationRequestCreateManyInput[]
+    data: VerificationTokenCreateManyInput | VerificationTokenCreateManyInput[]
     skipDuplicates?: boolean
   }
 
   /**
-   * VerificationRequest createManyAndReturn
+   * VerificationToken createManyAndReturn
    */
-  export type VerificationRequestCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type VerificationTokenCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the VerificationRequest
+     * Select specific fields to fetch from the VerificationToken
      */
-    select?: VerificationRequestSelectCreateManyAndReturn<ExtArgs> | null
+    select?: VerificationTokenSelectCreateManyAndReturn<ExtArgs> | null
     /**
-     * Omit specific fields from the VerificationRequest
+     * Omit specific fields from the VerificationToken
      */
-    omit?: VerificationRequestOmit<ExtArgs> | null
+    omit?: VerificationTokenOmit<ExtArgs> | null
     /**
-     * The data used to create many VerificationRequests.
+     * The data used to create many VerificationTokens.
      */
-    data: VerificationRequestCreateManyInput | VerificationRequestCreateManyInput[]
+    data: VerificationTokenCreateManyInput | VerificationTokenCreateManyInput[]
     skipDuplicates?: boolean
   }
 
   /**
-   * VerificationRequest update
+   * VerificationToken update
    */
-  export type VerificationRequestUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type VerificationTokenUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the VerificationRequest
+     * Select specific fields to fetch from the VerificationToken
      */
-    select?: VerificationRequestSelect<ExtArgs> | null
+    select?: VerificationTokenSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the VerificationRequest
+     * Omit specific fields from the VerificationToken
      */
-    omit?: VerificationRequestOmit<ExtArgs> | null
+    omit?: VerificationTokenOmit<ExtArgs> | null
     /**
-     * The data needed to update a VerificationRequest.
+     * The data needed to update a VerificationToken.
      */
-    data: XOR<VerificationRequestUpdateInput, VerificationRequestUncheckedUpdateInput>
+    data: XOR<VerificationTokenUpdateInput, VerificationTokenUncheckedUpdateInput>
     /**
-     * Choose, which VerificationRequest to update.
+     * Choose, which VerificationToken to update.
      */
-    where: VerificationRequestWhereUniqueInput
+    where: VerificationTokenWhereUniqueInput
   }
 
   /**
-   * VerificationRequest updateMany
+   * VerificationToken updateMany
    */
-  export type VerificationRequestUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type VerificationTokenUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to update VerificationRequests.
+     * The data used to update VerificationTokens.
      */
-    data: XOR<VerificationRequestUpdateManyMutationInput, VerificationRequestUncheckedUpdateManyInput>
+    data: XOR<VerificationTokenUpdateManyMutationInput, VerificationTokenUncheckedUpdateManyInput>
     /**
-     * Filter which VerificationRequests to update
+     * Filter which VerificationTokens to update
      */
-    where?: VerificationRequestWhereInput
+    where?: VerificationTokenWhereInput
     /**
-     * Limit how many VerificationRequests to update.
+     * Limit how many VerificationTokens to update.
      */
     limit?: number
   }
 
   /**
-   * VerificationRequest updateManyAndReturn
+   * VerificationToken updateManyAndReturn
    */
-  export type VerificationRequestUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type VerificationTokenUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the VerificationRequest
+     * Select specific fields to fetch from the VerificationToken
      */
-    select?: VerificationRequestSelectUpdateManyAndReturn<ExtArgs> | null
+    select?: VerificationTokenSelectUpdateManyAndReturn<ExtArgs> | null
     /**
-     * Omit specific fields from the VerificationRequest
+     * Omit specific fields from the VerificationToken
      */
-    omit?: VerificationRequestOmit<ExtArgs> | null
+    omit?: VerificationTokenOmit<ExtArgs> | null
     /**
-     * The data used to update VerificationRequests.
+     * The data used to update VerificationTokens.
      */
-    data: XOR<VerificationRequestUpdateManyMutationInput, VerificationRequestUncheckedUpdateManyInput>
+    data: XOR<VerificationTokenUpdateManyMutationInput, VerificationTokenUncheckedUpdateManyInput>
     /**
-     * Filter which VerificationRequests to update
+     * Filter which VerificationTokens to update
      */
-    where?: VerificationRequestWhereInput
+    where?: VerificationTokenWhereInput
     /**
-     * Limit how many VerificationRequests to update.
+     * Limit how many VerificationTokens to update.
      */
     limit?: number
   }
 
   /**
-   * VerificationRequest upsert
+   * VerificationToken upsert
    */
-  export type VerificationRequestUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type VerificationTokenUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the VerificationRequest
+     * Select specific fields to fetch from the VerificationToken
      */
-    select?: VerificationRequestSelect<ExtArgs> | null
+    select?: VerificationTokenSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the VerificationRequest
+     * Omit specific fields from the VerificationToken
      */
-    omit?: VerificationRequestOmit<ExtArgs> | null
+    omit?: VerificationTokenOmit<ExtArgs> | null
     /**
-     * The filter to search for the VerificationRequest to update in case it exists.
+     * The filter to search for the VerificationToken to update in case it exists.
      */
-    where: VerificationRequestWhereUniqueInput
+    where: VerificationTokenWhereUniqueInput
     /**
-     * In case the VerificationRequest found by the `where` argument doesn't exist, create a new VerificationRequest with this data.
+     * In case the VerificationToken found by the `where` argument doesn't exist, create a new VerificationToken with this data.
      */
-    create: XOR<VerificationRequestCreateInput, VerificationRequestUncheckedCreateInput>
+    create: XOR<VerificationTokenCreateInput, VerificationTokenUncheckedCreateInput>
     /**
-     * In case the VerificationRequest was found with the provided `where` argument, update it with this data.
+     * In case the VerificationToken was found with the provided `where` argument, update it with this data.
      */
-    update: XOR<VerificationRequestUpdateInput, VerificationRequestUncheckedUpdateInput>
+    update: XOR<VerificationTokenUpdateInput, VerificationTokenUncheckedUpdateInput>
   }
 
   /**
-   * VerificationRequest delete
+   * VerificationToken delete
    */
-  export type VerificationRequestDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type VerificationTokenDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the VerificationRequest
+     * Select specific fields to fetch from the VerificationToken
      */
-    select?: VerificationRequestSelect<ExtArgs> | null
+    select?: VerificationTokenSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the VerificationRequest
+     * Omit specific fields from the VerificationToken
      */
-    omit?: VerificationRequestOmit<ExtArgs> | null
+    omit?: VerificationTokenOmit<ExtArgs> | null
     /**
-     * Filter which VerificationRequest to delete.
+     * Filter which VerificationToken to delete.
      */
-    where: VerificationRequestWhereUniqueInput
+    where: VerificationTokenWhereUniqueInput
   }
 
   /**
-   * VerificationRequest deleteMany
+   * VerificationToken deleteMany
    */
-  export type VerificationRequestDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type VerificationTokenDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which VerificationRequests to delete
+     * Filter which VerificationTokens to delete
      */
-    where?: VerificationRequestWhereInput
+    where?: VerificationTokenWhereInput
     /**
-     * Limit how many VerificationRequests to delete.
+     * Limit how many VerificationTokens to delete.
      */
     limit?: number
   }
 
   /**
-   * VerificationRequest without action
+   * VerificationToken without action
    */
-  export type VerificationRequestDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type VerificationTokenDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the VerificationRequest
+     * Select specific fields to fetch from the VerificationToken
      */
-    select?: VerificationRequestSelect<ExtArgs> | null
+    select?: VerificationTokenSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the VerificationRequest
+     * Omit specific fields from the VerificationToken
      */
-    omit?: VerificationRequestOmit<ExtArgs> | null
+    omit?: VerificationTokenOmit<ExtArgs> | null
   }
 
 
@@ -9295,14 +9303,17 @@ export namespace Prisma {
 
 
   export const AccountScalarFieldEnum: {
-    id: 'id',
     userId: 'userId',
-    providerType: 'providerType',
-    providerId: 'providerId',
+    type: 'type',
+    provider: 'provider',
     providerAccountId: 'providerAccountId',
-    refreshToken: 'refreshToken',
-    accessToken: 'accessToken',
-    accessTokenExpires: 'accessTokenExpires',
+    refresh_token: 'refresh_token',
+    access_token: 'access_token',
+    expires_at: 'expires_at',
+    token_type: 'token_type',
+    scope: 'scope',
+    id_token: 'id_token',
+    session_state: 'session_state',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -9311,11 +9322,9 @@ export namespace Prisma {
 
 
   export const SessionScalarFieldEnum: {
-    id: 'id',
+    sessionToken: 'sessionToken',
     userId: 'userId',
     expires: 'expires',
-    sessionToken: 'sessionToken',
-    accessToken: 'accessToken',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -9323,16 +9332,13 @@ export namespace Prisma {
   export type SessionScalarFieldEnum = (typeof SessionScalarFieldEnum)[keyof typeof SessionScalarFieldEnum]
 
 
-  export const VerificationRequestScalarFieldEnum: {
-    id: 'id',
+  export const VerificationTokenScalarFieldEnum: {
     identifier: 'identifier',
     token: 'token',
-    expires: 'expires',
-    createdAt: 'createdAt',
-    updatedAt: 'updatedAt'
+    expires: 'expires'
   };
 
-  export type VerificationRequestScalarFieldEnum = (typeof VerificationRequestScalarFieldEnum)[keyof typeof VerificationRequestScalarFieldEnum]
+  export type VerificationTokenScalarFieldEnum = (typeof VerificationTokenScalarFieldEnum)[keyof typeof VerificationTokenScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -9684,79 +9690,96 @@ export namespace Prisma {
     AND?: AccountWhereInput | AccountWhereInput[]
     OR?: AccountWhereInput[]
     NOT?: AccountWhereInput | AccountWhereInput[]
-    id?: StringFilter<"Account"> | string
     userId?: StringFilter<"Account"> | string
-    providerType?: StringFilter<"Account"> | string
-    providerId?: StringFilter<"Account"> | string
+    type?: StringFilter<"Account"> | string
+    provider?: StringFilter<"Account"> | string
     providerAccountId?: StringFilter<"Account"> | string
-    refreshToken?: StringNullableFilter<"Account"> | string | null
-    accessToken?: StringNullableFilter<"Account"> | string | null
-    accessTokenExpires?: DateTimeNullableFilter<"Account"> | Date | string | null
+    refresh_token?: StringNullableFilter<"Account"> | string | null
+    access_token?: StringNullableFilter<"Account"> | string | null
+    expires_at?: IntNullableFilter<"Account"> | number | null
+    token_type?: StringNullableFilter<"Account"> | string | null
+    scope?: StringNullableFilter<"Account"> | string | null
+    id_token?: StringNullableFilter<"Account"> | string | null
+    session_state?: StringNullableFilter<"Account"> | string | null
     createdAt?: DateTimeFilter<"Account"> | Date | string
     updatedAt?: DateTimeFilter<"Account"> | Date | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
   }
 
   export type AccountOrderByWithRelationInput = {
-    id?: SortOrder
     userId?: SortOrder
-    providerType?: SortOrder
-    providerId?: SortOrder
+    type?: SortOrder
+    provider?: SortOrder
     providerAccountId?: SortOrder
-    refreshToken?: SortOrderInput | SortOrder
-    accessToken?: SortOrderInput | SortOrder
-    accessTokenExpires?: SortOrderInput | SortOrder
+    refresh_token?: SortOrderInput | SortOrder
+    access_token?: SortOrderInput | SortOrder
+    expires_at?: SortOrderInput | SortOrder
+    token_type?: SortOrderInput | SortOrder
+    scope?: SortOrderInput | SortOrder
+    id_token?: SortOrderInput | SortOrder
+    session_state?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     user?: UserOrderByWithRelationInput
   }
 
   export type AccountWhereUniqueInput = Prisma.AtLeast<{
-    id?: string
-    providerId_providerAccountId?: AccountProviderIdProviderAccountIdCompoundUniqueInput
+    provider_providerAccountId?: AccountProviderProviderAccountIdCompoundUniqueInput
     AND?: AccountWhereInput | AccountWhereInput[]
     OR?: AccountWhereInput[]
     NOT?: AccountWhereInput | AccountWhereInput[]
     userId?: StringFilter<"Account"> | string
-    providerType?: StringFilter<"Account"> | string
-    providerId?: StringFilter<"Account"> | string
+    type?: StringFilter<"Account"> | string
+    provider?: StringFilter<"Account"> | string
     providerAccountId?: StringFilter<"Account"> | string
-    refreshToken?: StringNullableFilter<"Account"> | string | null
-    accessToken?: StringNullableFilter<"Account"> | string | null
-    accessTokenExpires?: DateTimeNullableFilter<"Account"> | Date | string | null
+    refresh_token?: StringNullableFilter<"Account"> | string | null
+    access_token?: StringNullableFilter<"Account"> | string | null
+    expires_at?: IntNullableFilter<"Account"> | number | null
+    token_type?: StringNullableFilter<"Account"> | string | null
+    scope?: StringNullableFilter<"Account"> | string | null
+    id_token?: StringNullableFilter<"Account"> | string | null
+    session_state?: StringNullableFilter<"Account"> | string | null
     createdAt?: DateTimeFilter<"Account"> | Date | string
     updatedAt?: DateTimeFilter<"Account"> | Date | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
-  }, "id" | "providerId_providerAccountId">
+  }, "provider_providerAccountId">
 
   export type AccountOrderByWithAggregationInput = {
-    id?: SortOrder
     userId?: SortOrder
-    providerType?: SortOrder
-    providerId?: SortOrder
+    type?: SortOrder
+    provider?: SortOrder
     providerAccountId?: SortOrder
-    refreshToken?: SortOrderInput | SortOrder
-    accessToken?: SortOrderInput | SortOrder
-    accessTokenExpires?: SortOrderInput | SortOrder
+    refresh_token?: SortOrderInput | SortOrder
+    access_token?: SortOrderInput | SortOrder
+    expires_at?: SortOrderInput | SortOrder
+    token_type?: SortOrderInput | SortOrder
+    scope?: SortOrderInput | SortOrder
+    id_token?: SortOrderInput | SortOrder
+    session_state?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: AccountCountOrderByAggregateInput
+    _avg?: AccountAvgOrderByAggregateInput
     _max?: AccountMaxOrderByAggregateInput
     _min?: AccountMinOrderByAggregateInput
+    _sum?: AccountSumOrderByAggregateInput
   }
 
   export type AccountScalarWhereWithAggregatesInput = {
     AND?: AccountScalarWhereWithAggregatesInput | AccountScalarWhereWithAggregatesInput[]
     OR?: AccountScalarWhereWithAggregatesInput[]
     NOT?: AccountScalarWhereWithAggregatesInput | AccountScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"Account"> | string
     userId?: StringWithAggregatesFilter<"Account"> | string
-    providerType?: StringWithAggregatesFilter<"Account"> | string
-    providerId?: StringWithAggregatesFilter<"Account"> | string
+    type?: StringWithAggregatesFilter<"Account"> | string
+    provider?: StringWithAggregatesFilter<"Account"> | string
     providerAccountId?: StringWithAggregatesFilter<"Account"> | string
-    refreshToken?: StringNullableWithAggregatesFilter<"Account"> | string | null
-    accessToken?: StringNullableWithAggregatesFilter<"Account"> | string | null
-    accessTokenExpires?: DateTimeNullableWithAggregatesFilter<"Account"> | Date | string | null
+    refresh_token?: StringNullableWithAggregatesFilter<"Account"> | string | null
+    access_token?: StringNullableWithAggregatesFilter<"Account"> | string | null
+    expires_at?: IntNullableWithAggregatesFilter<"Account"> | number | null
+    token_type?: StringNullableWithAggregatesFilter<"Account"> | string | null
+    scope?: StringNullableWithAggregatesFilter<"Account"> | string | null
+    id_token?: StringNullableWithAggregatesFilter<"Account"> | string | null
+    session_state?: StringNullableWithAggregatesFilter<"Account"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Account"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Account"> | Date | string
   }
@@ -9765,31 +9788,25 @@ export namespace Prisma {
     AND?: SessionWhereInput | SessionWhereInput[]
     OR?: SessionWhereInput[]
     NOT?: SessionWhereInput | SessionWhereInput[]
-    id?: StringFilter<"Session"> | string
+    sessionToken?: StringFilter<"Session"> | string
     userId?: StringFilter<"Session"> | string
     expires?: DateTimeFilter<"Session"> | Date | string
-    sessionToken?: StringFilter<"Session"> | string
-    accessToken?: StringFilter<"Session"> | string
     createdAt?: DateTimeFilter<"Session"> | Date | string
     updatedAt?: DateTimeFilter<"Session"> | Date | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
   }
 
   export type SessionOrderByWithRelationInput = {
-    id?: SortOrder
+    sessionToken?: SortOrder
     userId?: SortOrder
     expires?: SortOrder
-    sessionToken?: SortOrder
-    accessToken?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     user?: UserOrderByWithRelationInput
   }
 
   export type SessionWhereUniqueInput = Prisma.AtLeast<{
-    id?: string
     sessionToken?: string
-    accessToken?: string
     AND?: SessionWhereInput | SessionWhereInput[]
     OR?: SessionWhereInput[]
     NOT?: SessionWhereInput | SessionWhereInput[]
@@ -9798,14 +9815,12 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"Session"> | Date | string
     updatedAt?: DateTimeFilter<"Session"> | Date | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
-  }, "id" | "sessionToken" | "accessToken">
+  }, "sessionToken">
 
   export type SessionOrderByWithAggregationInput = {
-    id?: SortOrder
+    sessionToken?: SortOrder
     userId?: SortOrder
     expires?: SortOrder
-    sessionToken?: SortOrder
-    accessToken?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: SessionCountOrderByAggregateInput
@@ -9817,71 +9832,54 @@ export namespace Prisma {
     AND?: SessionScalarWhereWithAggregatesInput | SessionScalarWhereWithAggregatesInput[]
     OR?: SessionScalarWhereWithAggregatesInput[]
     NOT?: SessionScalarWhereWithAggregatesInput | SessionScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"Session"> | string
+    sessionToken?: StringWithAggregatesFilter<"Session"> | string
     userId?: StringWithAggregatesFilter<"Session"> | string
     expires?: DateTimeWithAggregatesFilter<"Session"> | Date | string
-    sessionToken?: StringWithAggregatesFilter<"Session"> | string
-    accessToken?: StringWithAggregatesFilter<"Session"> | string
     createdAt?: DateTimeWithAggregatesFilter<"Session"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Session"> | Date | string
   }
 
-  export type VerificationRequestWhereInput = {
-    AND?: VerificationRequestWhereInput | VerificationRequestWhereInput[]
-    OR?: VerificationRequestWhereInput[]
-    NOT?: VerificationRequestWhereInput | VerificationRequestWhereInput[]
-    id?: StringFilter<"VerificationRequest"> | string
-    identifier?: StringFilter<"VerificationRequest"> | string
-    token?: StringFilter<"VerificationRequest"> | string
-    expires?: DateTimeFilter<"VerificationRequest"> | Date | string
-    createdAt?: DateTimeFilter<"VerificationRequest"> | Date | string
-    updatedAt?: DateTimeFilter<"VerificationRequest"> | Date | string
+  export type VerificationTokenWhereInput = {
+    AND?: VerificationTokenWhereInput | VerificationTokenWhereInput[]
+    OR?: VerificationTokenWhereInput[]
+    NOT?: VerificationTokenWhereInput | VerificationTokenWhereInput[]
+    identifier?: StringFilter<"VerificationToken"> | string
+    token?: StringFilter<"VerificationToken"> | string
+    expires?: DateTimeFilter<"VerificationToken"> | Date | string
   }
 
-  export type VerificationRequestOrderByWithRelationInput = {
-    id?: SortOrder
+  export type VerificationTokenOrderByWithRelationInput = {
     identifier?: SortOrder
     token?: SortOrder
     expires?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
   }
 
-  export type VerificationRequestWhereUniqueInput = Prisma.AtLeast<{
-    id?: string
-    token?: string
-    identifier_token?: VerificationRequestIdentifierTokenCompoundUniqueInput
-    AND?: VerificationRequestWhereInput | VerificationRequestWhereInput[]
-    OR?: VerificationRequestWhereInput[]
-    NOT?: VerificationRequestWhereInput | VerificationRequestWhereInput[]
-    identifier?: StringFilter<"VerificationRequest"> | string
-    expires?: DateTimeFilter<"VerificationRequest"> | Date | string
-    createdAt?: DateTimeFilter<"VerificationRequest"> | Date | string
-    updatedAt?: DateTimeFilter<"VerificationRequest"> | Date | string
-  }, "id" | "token" | "identifier_token">
+  export type VerificationTokenWhereUniqueInput = Prisma.AtLeast<{
+    identifier_token?: VerificationTokenIdentifierTokenCompoundUniqueInput
+    AND?: VerificationTokenWhereInput | VerificationTokenWhereInput[]
+    OR?: VerificationTokenWhereInput[]
+    NOT?: VerificationTokenWhereInput | VerificationTokenWhereInput[]
+    identifier?: StringFilter<"VerificationToken"> | string
+    token?: StringFilter<"VerificationToken"> | string
+    expires?: DateTimeFilter<"VerificationToken"> | Date | string
+  }, "identifier_token">
 
-  export type VerificationRequestOrderByWithAggregationInput = {
-    id?: SortOrder
+  export type VerificationTokenOrderByWithAggregationInput = {
     identifier?: SortOrder
     token?: SortOrder
     expires?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-    _count?: VerificationRequestCountOrderByAggregateInput
-    _max?: VerificationRequestMaxOrderByAggregateInput
-    _min?: VerificationRequestMinOrderByAggregateInput
+    _count?: VerificationTokenCountOrderByAggregateInput
+    _max?: VerificationTokenMaxOrderByAggregateInput
+    _min?: VerificationTokenMinOrderByAggregateInput
   }
 
-  export type VerificationRequestScalarWhereWithAggregatesInput = {
-    AND?: VerificationRequestScalarWhereWithAggregatesInput | VerificationRequestScalarWhereWithAggregatesInput[]
-    OR?: VerificationRequestScalarWhereWithAggregatesInput[]
-    NOT?: VerificationRequestScalarWhereWithAggregatesInput | VerificationRequestScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"VerificationRequest"> | string
-    identifier?: StringWithAggregatesFilter<"VerificationRequest"> | string
-    token?: StringWithAggregatesFilter<"VerificationRequest"> | string
-    expires?: DateTimeWithAggregatesFilter<"VerificationRequest"> | Date | string
-    createdAt?: DateTimeWithAggregatesFilter<"VerificationRequest"> | Date | string
-    updatedAt?: DateTimeWithAggregatesFilter<"VerificationRequest"> | Date | string
+  export type VerificationTokenScalarWhereWithAggregatesInput = {
+    AND?: VerificationTokenScalarWhereWithAggregatesInput | VerificationTokenScalarWhereWithAggregatesInput[]
+    OR?: VerificationTokenScalarWhereWithAggregatesInput[]
+    NOT?: VerificationTokenScalarWhereWithAggregatesInput | VerificationTokenScalarWhereWithAggregatesInput[]
+    identifier?: StringWithAggregatesFilter<"VerificationToken"> | string
+    token?: StringWithAggregatesFilter<"VerificationToken"> | string
+    expires?: DateTimeWithAggregatesFilter<"VerificationToken"> | Date | string
   }
 
   export type UserCreateInput = {
@@ -10148,225 +10146,211 @@ export namespace Prisma {
   }
 
   export type AccountCreateInput = {
-    id?: string
-    providerType: string
-    providerId: string
+    type: string
+    provider: string
     providerAccountId: string
-    refreshToken?: string | null
-    accessToken?: string | null
-    accessTokenExpires?: Date | string | null
+    refresh_token?: string | null
+    access_token?: string | null
+    expires_at?: number | null
+    token_type?: string | null
+    scope?: string | null
+    id_token?: string | null
+    session_state?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutAccountsInput
   }
 
   export type AccountUncheckedCreateInput = {
-    id?: string
     userId: string
-    providerType: string
-    providerId: string
+    type: string
+    provider: string
     providerAccountId: string
-    refreshToken?: string | null
-    accessToken?: string | null
-    accessTokenExpires?: Date | string | null
+    refresh_token?: string | null
+    access_token?: string | null
+    expires_at?: number | null
+    token_type?: string | null
+    scope?: string | null
+    id_token?: string | null
+    session_state?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
 
   export type AccountUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    providerType?: StringFieldUpdateOperationsInput | string
-    providerId?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    provider?: StringFieldUpdateOperationsInput | string
     providerAccountId?: StringFieldUpdateOperationsInput | string
-    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
-    accessToken?: NullableStringFieldUpdateOperationsInput | string | null
-    accessTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    refresh_token?: NullableStringFieldUpdateOperationsInput | string | null
+    access_token?: NullableStringFieldUpdateOperationsInput | string | null
+    expires_at?: NullableIntFieldUpdateOperationsInput | number | null
+    token_type?: NullableStringFieldUpdateOperationsInput | string | null
+    scope?: NullableStringFieldUpdateOperationsInput | string | null
+    id_token?: NullableStringFieldUpdateOperationsInput | string | null
+    session_state?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutAccountsNestedInput
   }
 
   export type AccountUncheckedUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
     userId?: StringFieldUpdateOperationsInput | string
-    providerType?: StringFieldUpdateOperationsInput | string
-    providerId?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    provider?: StringFieldUpdateOperationsInput | string
     providerAccountId?: StringFieldUpdateOperationsInput | string
-    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
-    accessToken?: NullableStringFieldUpdateOperationsInput | string | null
-    accessTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    refresh_token?: NullableStringFieldUpdateOperationsInput | string | null
+    access_token?: NullableStringFieldUpdateOperationsInput | string | null
+    expires_at?: NullableIntFieldUpdateOperationsInput | number | null
+    token_type?: NullableStringFieldUpdateOperationsInput | string | null
+    scope?: NullableStringFieldUpdateOperationsInput | string | null
+    id_token?: NullableStringFieldUpdateOperationsInput | string | null
+    session_state?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AccountCreateManyInput = {
-    id?: string
     userId: string
-    providerType: string
-    providerId: string
+    type: string
+    provider: string
     providerAccountId: string
-    refreshToken?: string | null
-    accessToken?: string | null
-    accessTokenExpires?: Date | string | null
+    refresh_token?: string | null
+    access_token?: string | null
+    expires_at?: number | null
+    token_type?: string | null
+    scope?: string | null
+    id_token?: string | null
+    session_state?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
 
   export type AccountUpdateManyMutationInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    providerType?: StringFieldUpdateOperationsInput | string
-    providerId?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    provider?: StringFieldUpdateOperationsInput | string
     providerAccountId?: StringFieldUpdateOperationsInput | string
-    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
-    accessToken?: NullableStringFieldUpdateOperationsInput | string | null
-    accessTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    refresh_token?: NullableStringFieldUpdateOperationsInput | string | null
+    access_token?: NullableStringFieldUpdateOperationsInput | string | null
+    expires_at?: NullableIntFieldUpdateOperationsInput | number | null
+    token_type?: NullableStringFieldUpdateOperationsInput | string | null
+    scope?: NullableStringFieldUpdateOperationsInput | string | null
+    id_token?: NullableStringFieldUpdateOperationsInput | string | null
+    session_state?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AccountUncheckedUpdateManyInput = {
-    id?: StringFieldUpdateOperationsInput | string
     userId?: StringFieldUpdateOperationsInput | string
-    providerType?: StringFieldUpdateOperationsInput | string
-    providerId?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    provider?: StringFieldUpdateOperationsInput | string
     providerAccountId?: StringFieldUpdateOperationsInput | string
-    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
-    accessToken?: NullableStringFieldUpdateOperationsInput | string | null
-    accessTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    refresh_token?: NullableStringFieldUpdateOperationsInput | string | null
+    access_token?: NullableStringFieldUpdateOperationsInput | string | null
+    expires_at?: NullableIntFieldUpdateOperationsInput | number | null
+    token_type?: NullableStringFieldUpdateOperationsInput | string | null
+    scope?: NullableStringFieldUpdateOperationsInput | string | null
+    id_token?: NullableStringFieldUpdateOperationsInput | string | null
+    session_state?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type SessionCreateInput = {
-    id?: string
-    expires: Date | string
     sessionToken: string
-    accessToken: string
+    expires: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutSessionsInput
   }
 
   export type SessionUncheckedCreateInput = {
-    id?: string
+    sessionToken: string
     userId: string
     expires: Date | string
-    sessionToken: string
-    accessToken: string
     createdAt?: Date | string
     updatedAt?: Date | string
   }
 
   export type SessionUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    expires?: DateTimeFieldUpdateOperationsInput | Date | string
     sessionToken?: StringFieldUpdateOperationsInput | string
-    accessToken?: StringFieldUpdateOperationsInput | string
+    expires?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutSessionsNestedInput
   }
 
   export type SessionUncheckedUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    sessionToken?: StringFieldUpdateOperationsInput | string
     userId?: StringFieldUpdateOperationsInput | string
     expires?: DateTimeFieldUpdateOperationsInput | Date | string
-    sessionToken?: StringFieldUpdateOperationsInput | string
-    accessToken?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type SessionCreateManyInput = {
-    id?: string
+    sessionToken: string
     userId: string
     expires: Date | string
-    sessionToken: string
-    accessToken: string
     createdAt?: Date | string
     updatedAt?: Date | string
   }
 
   export type SessionUpdateManyMutationInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    expires?: DateTimeFieldUpdateOperationsInput | Date | string
     sessionToken?: StringFieldUpdateOperationsInput | string
-    accessToken?: StringFieldUpdateOperationsInput | string
+    expires?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type SessionUncheckedUpdateManyInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    sessionToken?: StringFieldUpdateOperationsInput | string
     userId?: StringFieldUpdateOperationsInput | string
     expires?: DateTimeFieldUpdateOperationsInput | Date | string
-    sessionToken?: StringFieldUpdateOperationsInput | string
-    accessToken?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type VerificationRequestCreateInput = {
-    id?: string
+  export type VerificationTokenCreateInput = {
     identifier: string
     token: string
     expires: Date | string
-    createdAt?: Date | string
-    updatedAt?: Date | string
   }
 
-  export type VerificationRequestUncheckedCreateInput = {
-    id?: string
+  export type VerificationTokenUncheckedCreateInput = {
     identifier: string
     token: string
     expires: Date | string
-    createdAt?: Date | string
-    updatedAt?: Date | string
   }
 
-  export type VerificationRequestUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
+  export type VerificationTokenUpdateInput = {
     identifier?: StringFieldUpdateOperationsInput | string
     token?: StringFieldUpdateOperationsInput | string
     expires?: DateTimeFieldUpdateOperationsInput | Date | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type VerificationRequestUncheckedUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
+  export type VerificationTokenUncheckedUpdateInput = {
     identifier?: StringFieldUpdateOperationsInput | string
     token?: StringFieldUpdateOperationsInput | string
     expires?: DateTimeFieldUpdateOperationsInput | Date | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type VerificationRequestCreateManyInput = {
-    id?: string
+  export type VerificationTokenCreateManyInput = {
     identifier: string
     token: string
     expires: Date | string
-    createdAt?: Date | string
-    updatedAt?: Date | string
   }
 
-  export type VerificationRequestUpdateManyMutationInput = {
-    id?: StringFieldUpdateOperationsInput | string
+  export type VerificationTokenUpdateManyMutationInput = {
     identifier?: StringFieldUpdateOperationsInput | string
     token?: StringFieldUpdateOperationsInput | string
     expires?: DateTimeFieldUpdateOperationsInput | Date | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type VerificationRequestUncheckedUpdateManyInput = {
-    id?: StringFieldUpdateOperationsInput | string
+  export type VerificationTokenUncheckedUpdateManyInput = {
     identifier?: StringFieldUpdateOperationsInput | string
     token?: StringFieldUpdateOperationsInput | string
     expires?: DateTimeFieldUpdateOperationsInput | Date | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type StringFilter<$PrismaModel = never> = {
@@ -10695,110 +10679,139 @@ export namespace Prisma {
     _max?: NestedIntFilter<$PrismaModel>
   }
 
-  export type AccountProviderIdProviderAccountIdCompoundUniqueInput = {
-    providerId: string
+  export type IntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type AccountProviderProviderAccountIdCompoundUniqueInput = {
+    provider: string
     providerAccountId: string
   }
 
   export type AccountCountOrderByAggregateInput = {
-    id?: SortOrder
     userId?: SortOrder
-    providerType?: SortOrder
-    providerId?: SortOrder
+    type?: SortOrder
+    provider?: SortOrder
     providerAccountId?: SortOrder
-    refreshToken?: SortOrder
-    accessToken?: SortOrder
-    accessTokenExpires?: SortOrder
+    refresh_token?: SortOrder
+    access_token?: SortOrder
+    expires_at?: SortOrder
+    token_type?: SortOrder
+    scope?: SortOrder
+    id_token?: SortOrder
+    session_state?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
 
+  export type AccountAvgOrderByAggregateInput = {
+    expires_at?: SortOrder
+  }
+
   export type AccountMaxOrderByAggregateInput = {
-    id?: SortOrder
     userId?: SortOrder
-    providerType?: SortOrder
-    providerId?: SortOrder
+    type?: SortOrder
+    provider?: SortOrder
     providerAccountId?: SortOrder
-    refreshToken?: SortOrder
-    accessToken?: SortOrder
-    accessTokenExpires?: SortOrder
+    refresh_token?: SortOrder
+    access_token?: SortOrder
+    expires_at?: SortOrder
+    token_type?: SortOrder
+    scope?: SortOrder
+    id_token?: SortOrder
+    session_state?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
 
   export type AccountMinOrderByAggregateInput = {
-    id?: SortOrder
     userId?: SortOrder
-    providerType?: SortOrder
-    providerId?: SortOrder
+    type?: SortOrder
+    provider?: SortOrder
     providerAccountId?: SortOrder
-    refreshToken?: SortOrder
-    accessToken?: SortOrder
-    accessTokenExpires?: SortOrder
+    refresh_token?: SortOrder
+    access_token?: SortOrder
+    expires_at?: SortOrder
+    token_type?: SortOrder
+    scope?: SortOrder
+    id_token?: SortOrder
+    session_state?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
 
+  export type AccountSumOrderByAggregateInput = {
+    expires_at?: SortOrder
+  }
+
+  export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
+  }
+
   export type SessionCountOrderByAggregateInput = {
-    id?: SortOrder
+    sessionToken?: SortOrder
     userId?: SortOrder
     expires?: SortOrder
-    sessionToken?: SortOrder
-    accessToken?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
 
   export type SessionMaxOrderByAggregateInput = {
-    id?: SortOrder
+    sessionToken?: SortOrder
     userId?: SortOrder
     expires?: SortOrder
-    sessionToken?: SortOrder
-    accessToken?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
 
   export type SessionMinOrderByAggregateInput = {
-    id?: SortOrder
+    sessionToken?: SortOrder
     userId?: SortOrder
     expires?: SortOrder
-    sessionToken?: SortOrder
-    accessToken?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
 
-  export type VerificationRequestIdentifierTokenCompoundUniqueInput = {
+  export type VerificationTokenIdentifierTokenCompoundUniqueInput = {
     identifier: string
     token: string
   }
 
-  export type VerificationRequestCountOrderByAggregateInput = {
-    id?: SortOrder
+  export type VerificationTokenCountOrderByAggregateInput = {
     identifier?: SortOrder
     token?: SortOrder
     expires?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
   }
 
-  export type VerificationRequestMaxOrderByAggregateInput = {
-    id?: SortOrder
+  export type VerificationTokenMaxOrderByAggregateInput = {
     identifier?: SortOrder
     token?: SortOrder
     expires?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
   }
 
-  export type VerificationRequestMinOrderByAggregateInput = {
-    id?: SortOrder
+  export type VerificationTokenMinOrderByAggregateInput = {
     identifier?: SortOrder
     token?: SortOrder
     expires?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
   }
 
   export type AccountCreateNestedManyWithoutUserInput = {
@@ -11163,6 +11176,14 @@ export namespace Prisma {
     connect?: UserWhereUniqueInput
   }
 
+  export type NullableIntFieldUpdateOperationsInput = {
+    set?: number | null
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
   export type UserUpdateOneRequiredWithoutAccountsNestedInput = {
     create?: XOR<UserCreateWithoutAccountsInput, UserUncheckedCreateWithoutAccountsInput>
     connectOrCreate?: UserCreateOrConnectWithoutAccountsInput
@@ -11359,26 +11380,59 @@ export namespace Prisma {
     not?: NestedFloatFilter<$PrismaModel> | number
   }
 
+  export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
+  }
+
+  export type NestedFloatNullableFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
+  }
+
   export type AccountCreateWithoutUserInput = {
-    id?: string
-    providerType: string
-    providerId: string
+    type: string
+    provider: string
     providerAccountId: string
-    refreshToken?: string | null
-    accessToken?: string | null
-    accessTokenExpires?: Date | string | null
+    refresh_token?: string | null
+    access_token?: string | null
+    expires_at?: number | null
+    token_type?: string | null
+    scope?: string | null
+    id_token?: string | null
+    session_state?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
 
   export type AccountUncheckedCreateWithoutUserInput = {
-    id?: string
-    providerType: string
-    providerId: string
+    type: string
+    provider: string
     providerAccountId: string
-    refreshToken?: string | null
-    accessToken?: string | null
-    accessTokenExpires?: Date | string | null
+    refresh_token?: string | null
+    access_token?: string | null
+    expires_at?: number | null
+    token_type?: string | null
+    scope?: string | null
+    id_token?: string | null
+    session_state?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -11394,19 +11448,15 @@ export namespace Prisma {
   }
 
   export type SessionCreateWithoutUserInput = {
-    id?: string
-    expires: Date | string
     sessionToken: string
-    accessToken: string
+    expires: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
   }
 
   export type SessionUncheckedCreateWithoutUserInput = {
-    id?: string
-    expires: Date | string
     sessionToken: string
-    accessToken: string
+    expires: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -11515,14 +11565,17 @@ export namespace Prisma {
     AND?: AccountScalarWhereInput | AccountScalarWhereInput[]
     OR?: AccountScalarWhereInput[]
     NOT?: AccountScalarWhereInput | AccountScalarWhereInput[]
-    id?: StringFilter<"Account"> | string
     userId?: StringFilter<"Account"> | string
-    providerType?: StringFilter<"Account"> | string
-    providerId?: StringFilter<"Account"> | string
+    type?: StringFilter<"Account"> | string
+    provider?: StringFilter<"Account"> | string
     providerAccountId?: StringFilter<"Account"> | string
-    refreshToken?: StringNullableFilter<"Account"> | string | null
-    accessToken?: StringNullableFilter<"Account"> | string | null
-    accessTokenExpires?: DateTimeNullableFilter<"Account"> | Date | string | null
+    refresh_token?: StringNullableFilter<"Account"> | string | null
+    access_token?: StringNullableFilter<"Account"> | string | null
+    expires_at?: IntNullableFilter<"Account"> | number | null
+    token_type?: StringNullableFilter<"Account"> | string | null
+    scope?: StringNullableFilter<"Account"> | string | null
+    id_token?: StringNullableFilter<"Account"> | string | null
+    session_state?: StringNullableFilter<"Account"> | string | null
     createdAt?: DateTimeFilter<"Account"> | Date | string
     updatedAt?: DateTimeFilter<"Account"> | Date | string
   }
@@ -11547,11 +11600,9 @@ export namespace Prisma {
     AND?: SessionScalarWhereInput | SessionScalarWhereInput[]
     OR?: SessionScalarWhereInput[]
     NOT?: SessionScalarWhereInput | SessionScalarWhereInput[]
-    id?: StringFilter<"Session"> | string
+    sessionToken?: StringFilter<"Session"> | string
     userId?: StringFilter<"Session"> | string
     expires?: DateTimeFilter<"Session"> | Date | string
-    sessionToken?: StringFilter<"Session"> | string
-    accessToken?: StringFilter<"Session"> | string
     createdAt?: DateTimeFilter<"Session"> | Date | string
     updatedAt?: DateTimeFilter<"Session"> | Date | string
   }
@@ -12091,22 +12142,23 @@ export namespace Prisma {
   }
 
   export type AccountCreateManyUserInput = {
-    id?: string
-    providerType: string
-    providerId: string
+    type: string
+    provider: string
     providerAccountId: string
-    refreshToken?: string | null
-    accessToken?: string | null
-    accessTokenExpires?: Date | string | null
+    refresh_token?: string | null
+    access_token?: string | null
+    expires_at?: number | null
+    token_type?: string | null
+    scope?: string | null
+    id_token?: string | null
+    session_state?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
 
   export type SessionCreateManyUserInput = {
-    id?: string
-    expires: Date | string
     sessionToken: string
-    accessToken: string
+    expires: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -12132,64 +12184,67 @@ export namespace Prisma {
   }
 
   export type AccountUpdateWithoutUserInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    providerType?: StringFieldUpdateOperationsInput | string
-    providerId?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    provider?: StringFieldUpdateOperationsInput | string
     providerAccountId?: StringFieldUpdateOperationsInput | string
-    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
-    accessToken?: NullableStringFieldUpdateOperationsInput | string | null
-    accessTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    refresh_token?: NullableStringFieldUpdateOperationsInput | string | null
+    access_token?: NullableStringFieldUpdateOperationsInput | string | null
+    expires_at?: NullableIntFieldUpdateOperationsInput | number | null
+    token_type?: NullableStringFieldUpdateOperationsInput | string | null
+    scope?: NullableStringFieldUpdateOperationsInput | string | null
+    id_token?: NullableStringFieldUpdateOperationsInput | string | null
+    session_state?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AccountUncheckedUpdateWithoutUserInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    providerType?: StringFieldUpdateOperationsInput | string
-    providerId?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    provider?: StringFieldUpdateOperationsInput | string
     providerAccountId?: StringFieldUpdateOperationsInput | string
-    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
-    accessToken?: NullableStringFieldUpdateOperationsInput | string | null
-    accessTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    refresh_token?: NullableStringFieldUpdateOperationsInput | string | null
+    access_token?: NullableStringFieldUpdateOperationsInput | string | null
+    expires_at?: NullableIntFieldUpdateOperationsInput | number | null
+    token_type?: NullableStringFieldUpdateOperationsInput | string | null
+    scope?: NullableStringFieldUpdateOperationsInput | string | null
+    id_token?: NullableStringFieldUpdateOperationsInput | string | null
+    session_state?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AccountUncheckedUpdateManyWithoutUserInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    providerType?: StringFieldUpdateOperationsInput | string
-    providerId?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    provider?: StringFieldUpdateOperationsInput | string
     providerAccountId?: StringFieldUpdateOperationsInput | string
-    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
-    accessToken?: NullableStringFieldUpdateOperationsInput | string | null
-    accessTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    refresh_token?: NullableStringFieldUpdateOperationsInput | string | null
+    access_token?: NullableStringFieldUpdateOperationsInput | string | null
+    expires_at?: NullableIntFieldUpdateOperationsInput | number | null
+    token_type?: NullableStringFieldUpdateOperationsInput | string | null
+    scope?: NullableStringFieldUpdateOperationsInput | string | null
+    id_token?: NullableStringFieldUpdateOperationsInput | string | null
+    session_state?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type SessionUpdateWithoutUserInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    expires?: DateTimeFieldUpdateOperationsInput | Date | string
     sessionToken?: StringFieldUpdateOperationsInput | string
-    accessToken?: StringFieldUpdateOperationsInput | string
+    expires?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type SessionUncheckedUpdateWithoutUserInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    expires?: DateTimeFieldUpdateOperationsInput | Date | string
     sessionToken?: StringFieldUpdateOperationsInput | string
-    accessToken?: StringFieldUpdateOperationsInput | string
+    expires?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type SessionUncheckedUpdateManyWithoutUserInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    expires?: DateTimeFieldUpdateOperationsInput | Date | string
     sessionToken?: StringFieldUpdateOperationsInput | string
-    accessToken?: StringFieldUpdateOperationsInput | string
+    expires?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }

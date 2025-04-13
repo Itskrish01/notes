@@ -152,35 +152,33 @@ exports.Prisma.AIUsageScalarFieldEnum = {
 };
 
 exports.Prisma.AccountScalarFieldEnum = {
-  id: 'id',
   userId: 'userId',
-  providerType: 'providerType',
-  providerId: 'providerId',
+  type: 'type',
+  provider: 'provider',
   providerAccountId: 'providerAccountId',
-  refreshToken: 'refreshToken',
-  accessToken: 'accessToken',
-  accessTokenExpires: 'accessTokenExpires',
+  refresh_token: 'refresh_token',
+  access_token: 'access_token',
+  expires_at: 'expires_at',
+  token_type: 'token_type',
+  scope: 'scope',
+  id_token: 'id_token',
+  session_state: 'session_state',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
 
 exports.Prisma.SessionScalarFieldEnum = {
-  id: 'id',
+  sessionToken: 'sessionToken',
   userId: 'userId',
   expires: 'expires',
-  sessionToken: 'sessionToken',
-  accessToken: 'accessToken',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
 
-exports.Prisma.VerificationRequestScalarFieldEnum = {
-  id: 'id',
+exports.Prisma.VerificationTokenScalarFieldEnum = {
   identifier: 'identifier',
   token: 'token',
-  expires: 'expires',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  expires: 'expires'
 };
 
 exports.Prisma.SortOrder = {
@@ -206,7 +204,7 @@ exports.Prisma.ModelName = {
   AIUsage: 'AIUsage',
   Account: 'Account',
   Session: 'Session',
-  VerificationRequest: 'VerificationRequest'
+  VerificationToken: 'VerificationToken'
 };
 
 /**
