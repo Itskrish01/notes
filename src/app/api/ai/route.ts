@@ -2,9 +2,18 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { GoogleGenerativeAI } from "@google/generative-ai";
+import { prisma } from "@/lib/prisma";
 
 // We would use the Google Generative AI SDK here
 // import { GoogleGenerativeAI } from "@google/generative-ai";
+
+// Helper function to process the model response
+function processModelResponse(response: any): string {
+  return response
+    .text()
+    .trim()
+    .replace(/```(?:html|[a-z]*)?|```/g, "");
+}
 
 // This is a simplified mock implementation since we don't have the actual Gemini API key
 export async function POST(req: Request) {
@@ -28,6 +37,55 @@ export async function POST(req: Request) {
       return new NextResponse("API key not configured", { status: 500 });
     }
 
+    // Track AI usage - estimate token count based on content length
+    // This is a very simplified estimation (actual models have proper tokenizers)
+    // A very rough estimate is ~4 characters per token
+    const estimatedInputTokens = Math.ceil(content.length / 4);
+
+    // Different actions might generate different amounts of output
+    let estimatedOutputTokens = 0;
+    switch (action) {
+      case "generateTitle":
+        estimatedOutputTokens = 10; // Titles are short
+        break;
+      case "summarizeContent":
+        estimatedOutputTokens = Math.ceil(estimatedInputTokens / 3); // Summaries are ~1/3 of original
+        break;
+      case "expandContent":
+        estimatedOutputTokens = estimatedInputTokens * 2; // Expanded content is ~2x original
+        break;
+      default:
+        estimatedOutputTokens = estimatedInputTokens; // Default to same as input
+    }
+
+    const totalTokens = estimatedInputTokens + estimatedOutputTokens;
+
+    // Update user's AI usage in the database
+    const aiUsage = await prisma.aIUsage.findFirst({
+      where: {
+        userId: session.user.id,
+      },
+    });
+
+    if (aiUsage) {
+      await prisma.aIUsage.update({
+        where: {
+          id: aiUsage.id,
+        },
+        data: {
+          totalTokensUsed: aiUsage.totalTokensUsed + totalTokens,
+          lastUpdated: new Date(),
+        },
+      });
+    } else {
+      await prisma.aIUsage.create({
+        data: {
+          userId: session.user.id,
+          totalTokensUsed: totalTokens,
+        },
+      });
+    }
+
     const genAI = new GoogleGenerativeAI(apiKey);
     const model = genAI.getGenerativeModel({
       model: "gemini-2.0-flash-thinking-exp-01-21",
@@ -46,7 +104,9 @@ export async function POST(req: Request) {
         ${content}`;
 
         result = await model.generateContent(prompt);
-        return NextResponse.json({ result: result.response.text().trim() });
+        return NextResponse.json({
+          result: processModelResponse(result.response),
+        });
 
       case "rephraseContent":
         prompt = `Rephrase the following content in a clear, professional manner while preserving all HTML formatting.
@@ -59,7 +119,9 @@ export async function POST(req: Request) {
         ${content}`;
 
         result = await model.generateContent(prompt);
-        return NextResponse.json({ result: result.response.text().trim() });
+        return NextResponse.json({
+          result: processModelResponse(result.response),
+        });
 
       case "summarizeContent":
         prompt = `Summarize the following content into a concise version that captures the main points.
@@ -71,7 +133,9 @@ export async function POST(req: Request) {
         ${content}`;
 
         result = await model.generateContent(prompt);
-        return NextResponse.json({ result: result.response.text().trim() });
+        return NextResponse.json({
+          result: processModelResponse(result.response),
+        });
 
       case "expandContent":
         prompt = `Expand and enrich the following content with additional relevant details, examples, or context.
@@ -83,7 +147,9 @@ export async function POST(req: Request) {
         ${content}`;
 
         result = await model.generateContent(prompt);
-        return NextResponse.json({ result: result.response.text().trim() });
+        return NextResponse.json({
+          result: processModelResponse(result.response),
+        });
 
       case "translateContent":
         const { targetLanguage } = requestData;
@@ -101,7 +167,9 @@ export async function POST(req: Request) {
         ${content}`;
 
         result = await model.generateContent(prompt);
-        return NextResponse.json({ result: result.response.text().trim() });
+        return NextResponse.json({
+          result: processModelResponse(result.response),
+        });
 
       case "analyzeSentiment":
         prompt = `Analyze the sentiment of the following content.
@@ -121,7 +189,9 @@ export async function POST(req: Request) {
         ${content}`;
 
         result = await model.generateContent(prompt);
-        return NextResponse.json({ result: result.response.text().trim() });
+        return NextResponse.json({
+          result: processModelResponse(result.response),
+        });
 
       case "extractKeyPoints":
         prompt = `Extract the most important key points from the following content.
@@ -133,7 +203,9 @@ export async function POST(req: Request) {
         ${content}`;
 
         result = await model.generateContent(prompt);
-        return NextResponse.json({ result: result.response.text().trim() });
+        return NextResponse.json({
+          result: processModelResponse(result.response),
+        });
 
       case "fixGrammarAndSpelling":
         prompt = `Fix any grammar, spelling, and punctuation errors in the following content.
@@ -145,7 +217,9 @@ export async function POST(req: Request) {
         ${content}`;
 
         result = await model.generateContent(prompt);
-        return NextResponse.json({ result: result.response.text().trim() });
+        return NextResponse.json({
+          result: processModelResponse(result.response),
+        });
 
       default:
         return new NextResponse("Invalid action", { status: 400 });
