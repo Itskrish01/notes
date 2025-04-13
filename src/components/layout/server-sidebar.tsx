@@ -1,6 +1,28 @@
+import { Suspense } from "react";
 import Link from "next/link";
-import { File, Archive, Star, Settings } from "lucide-react";
+import { File, Archive, Star, Settings, Tag, Edit3 } from "lucide-react";
 import { SidebarTags } from "./sidebar-tags";
+
+// Loading skeleton for the tags section
+function TagsSkeleton() {
+  return (
+    <div className="px-2 py-4">
+      <div className="px-3 mb-2">
+        <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
+          <Tag className="h-4 w-4" />
+          <div className="h-4 w-16 bg-muted/30 rounded-md animate-pulse" />
+        </div>
+      </div>
+      <div className="space-y-1">
+        {[...Array(5)].map((_, i) => (
+          <div key={i} className="px-3 py-2">
+            <div className="h-4 w-28 bg-muted/30 rounded-md animate-pulse" />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 interface NavItem {
   title: string;
@@ -36,8 +58,13 @@ export async function ServerSidebar() {
     <>
       <div className="flex h-14 items-center border-b px-4 shrink-0">
         <Link href="/dashboard" className="flex items-center font-semibold">
-          <File className="mr-2 h-5 w-5" />
-          <span>Notes</span>
+          <div className="flex items-center gap-2">
+            <div className="relative">
+              <div className="absolute -inset-1 bg-white/20 rounded-full blur-sm" />
+              <Edit3 className="h-6 w-6 text-white relative" />
+            </div>
+            <span className="font-bold text-xl tracking-tight">Notes AI</span>
+          </div>
         </Link>
       </div>
 
@@ -60,8 +87,10 @@ export async function ServerSidebar() {
           ))}
         </nav>
 
-        {/* Server-rendered tags section */}
-        <SidebarTags />
+        {/* Server-rendered tags section with Suspense */}
+        <Suspense fallback={<TagsSkeleton />}>
+          <SidebarTags />
+        </Suspense>
       </div>
     </>
   );
