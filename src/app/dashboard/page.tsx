@@ -34,8 +34,6 @@ import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import { useTags } from "@/hooks/use-tags";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { NoteList } from "@/components/note/note-list";
 
 export default function DashboardPage() {
   const router = useRouter();
@@ -74,17 +72,19 @@ export default function DashboardPage() {
     return notes.filter((note) => !note.isArchived);
   }, [notes, tab]);
 
-  const filteredNotesBasedOnSearch = notes.filter((note) => {
-    const matchesSearch =
-      !searchTerm ||
-      note.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      note.content.toLowerCase().includes(searchTerm.toLowerCase());
+  const displayedNotes = useMemo(() => {
+    return filteredNotes.filter((note) => {
+      const matchesSearch =
+        !searchTerm ||
+        note.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        note.content.toLowerCase().includes(searchTerm.toLowerCase());
 
-    const matchesTag =
-      !selectedTag || note.tags.some((tag) => tag.id === selectedTag);
+      const matchesTag =
+        !selectedTag || note.tags.some((tag) => tag.id === selectedTag);
 
-    return matchesSearch && matchesTag;
-  });
+      return matchesSearch && matchesTag;
+    });
+  }, [filteredNotes, searchTerm, selectedTag]);
 
   const handleNoteSelect = (noteId: string) => {
     router.push(`/dashboard/notes/${noteId}`);
@@ -112,7 +112,7 @@ export default function DashboardPage() {
           <p className="text-sm text-muted-foreground">
             {loading
               ? "Loading notes..."
-              : `${filteredNotes.length} notes available`}
+              : `${displayedNotes.length} notes available`}
           </p>
         </div>
 
@@ -165,9 +165,6 @@ export default function DashboardPage() {
               onClick={() => handleTagSelect(tag.id)}
             >
               {tag.name}
-              {tag.count && (
-                <span className="ml-1 text-xs opacity-70">({tag.count})</span>
-              )}
             </Badge>
           ))}
           {selectedTag && (
@@ -188,7 +185,7 @@ export default function DashboardPage() {
       {/* Grid of notes */}
       <div className="grid gap-4 sm:gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {/* Empty state */}
-        {!loading && filteredNotes.length === 0 && (
+        {!loading && displayedNotes.length === 0 && (
           <Card className="col-span-full flex flex-col items-center justify-center py-8 sm:py-16 px-4 border-dashed border-2 bg-muted/30">
             <div className="flex flex-col items-center justify-center space-y-4 sm:space-y-6 p-4 text-center max-w-md">
               {searchTerm || selectedTag ? (
@@ -243,7 +240,7 @@ export default function DashboardPage() {
         )}
 
         {/* Show notes */}
-        {filteredNotes.map((note) => {
+        {displayedNotes.map((note) => {
           const isRecent =
             Date.now() - new Date(note.updatedAt).getTime() <
             24 * 60 * 60 * 1000;

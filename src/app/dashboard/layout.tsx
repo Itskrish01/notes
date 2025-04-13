@@ -31,7 +31,7 @@ export default async function DashboardLayout({
 
         {/* TopBar and content */}
         <TopBar user={user} />
-        <main className="flex-1 overflow-auto pb-8">{children}</main>
+        <main className="flex-1 overflow-auto">{children}</main>
       </div>
     </div>
   );

@@ -41,16 +41,6 @@ export function TopBar({ user }: TopBarProps) {
       .toUpperCase();
   };
 
-  const toggleSearch = () => {
-    setIsSearchVisible(!isSearchVisible);
-    // Focus the search input when opened
-    if (!isSearchVisible) {
-      setTimeout(() => {
-        searchInputRef.current?.focus();
-      }, 100);
-    }
-  };
-
   // Close search when clicking outside
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -87,47 +77,6 @@ export function TopBar({ user }: TopBarProps) {
     <div className="flex h-14 items-center justify-between border-b px-2 sm:px-4">
       {/* Space for the sidebar toggle on mobile */}
       <div className="w-8 md:hidden"></div>
-
-      {/* Mobile: Show search icon button */}
-      <div className="ml-auto md:hidden">
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={toggleSearch}
-          aria-label="Toggle search"
-        >
-          <Search className="h-5 w-5" />
-        </Button>
-      </div>
-
-      {/* Search bar - hidden on mobile unless toggled */}
-      <div
-        ref={searchRef}
-        className={`${
-          isSearchVisible
-            ? "flex absolute left-0 right-0 top-14 p-3 border-b bg-background z-20 shadow-md"
-            : "hidden"
-        } md:flex md:relative md:top-0 md:shadow-none md:border-0 md:p-0 md:flex-1 md:z-auto md:items-center md:gap-2 md:max-w-md lg:max-w-lg mx-auto`}
-      >
-        <div className="relative w-full flex items-center">
-          <Search className="absolute left-3 h-4 w-4 text-muted-foreground" />
-          <Input
-            ref={searchInputRef}
-            placeholder="Search notes..."
-            className="pl-9 pr-8 flex-1"
-          />
-          {isSearchVisible && (
-            <Button
-              variant="ghost"
-              size="icon"
-              className="absolute right-0 h-full aspect-square rounded-l-none"
-              onClick={() => setIsSearchVisible(false)}
-            >
-              <X className="h-4 w-4" />
-            </Button>
-          )}
-        </div>
-      </div>
 
       {/* Right side icons */}
       <div className="flex items-center gap-1 sm:gap-2 ml-auto">
