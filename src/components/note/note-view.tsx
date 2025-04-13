@@ -297,7 +297,13 @@ export function NoteView({ noteId }: NoteViewProps) {
           {/* Note content */}
           <div className="py-2 px-2 sm:py-8">
             <div className="prose dark:prose-invert max-w-none prose-sm sm:prose-base overflow-x-auto prose-img:rounded-md prose-pre:bg-muted prose-pre:text-muted-foreground prose-headings:font-semibold">
-              <div dangerouslySetInnerHTML={{ __html: note.content }} />
+              <div
+                dangerouslySetInnerHTML={{
+                  __html: note.content
+                    .replace(/```(\w*)\n/g, '<pre class="language-$1">')
+                    .replace(/```/g, "</pre>"),
+                }}
+              />
             </div>
           </div>
         </div>

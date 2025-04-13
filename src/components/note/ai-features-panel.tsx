@@ -66,17 +66,17 @@ const aiFeatureCategories = [
   {
     label: "Enhancement",
     slug: "enhancement",
-    menuWidth: 420,
+    menuWidth: 400,
     menuHeight: 140,
   },
   {
     label: "Transformation",
     slug: "transformation",
-    menuWidth: 420,
+    menuWidth: 400,
     menuHeight: 140,
   },
-  { label: "Analysis", slug: "analysis", menuWidth: 420, menuHeight: 140 },
-  { label: "Other", slug: "other", menuWidth: 420, menuHeight: 140 },
+  { label: "Analysis", slug: "analysis", menuWidth: 400, menuHeight: 140 },
+  { label: "Other", slug: "other", menuWidth: 400, menuHeight: 140 },
 ] as const;
 
 const supportedLanguages = [
@@ -202,7 +202,9 @@ export function AIFeaturesPanel({
             ? aiFeatureCategories.find((item) => item.slug === subMenuSelected)
                 ?.menuHeight
             : 52,
-          width: isOpen
+          width: isMobile
+            ? "100%"
+            : isOpen
             ? aiFeatureCategories.find((item) => item.slug === subMenuSelected)
                 ?.menuWidth
             : 200,
@@ -271,7 +273,7 @@ export function AIFeaturesPanel({
                   <div className="text-sm text-muted-foreground ml-1 mb-1">
                     Enhance your content
                   </div>
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="flex gap-2">
                     <AIGradientButton
                       loading={loadingRephrase}
                       onClick={handleRephraseContent}
