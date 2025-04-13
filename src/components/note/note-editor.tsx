@@ -46,7 +46,8 @@ import {
   HoverCardContent,
   HoverCardTrigger,
 } from "@/components/ui/hover-card";
-
+import { AIFeaturesPanel } from "./ai-features-panel";
+import { BackgroundGradient } from "../ui/background-gradient";
 interface NoteEditorProps {
   noteId?: string;
   isCreating?: boolean;
@@ -77,8 +78,23 @@ export function NoteEditor({
   const router = useRouter();
   const { fetchNote, createNote, updateNote } = useNotes();
   const { tags, createTag } = useTags();
-  const { generateTitle, rephraseContent, loadingTitle, loadingRephrase } =
-    useAI();
+
+  const {
+    generateTitle,
+    rephraseContent,
+    summarizeContent,
+    expandContent,
+    translateContent,
+    extractKeyPoints,
+    fixGrammarAndSpelling,
+    loadingTitle,
+    loadingRephrase,
+    loadingSummarize,
+    loadingExpand,
+    loadingTranslate,
+    loadingKeyPoints,
+    loadingFixGrammar,
+  } = useAI();
 
   // Clean AI-generated content by removing markdown code blocks
   const cleanAIContent = (content: string) => {
@@ -201,40 +217,10 @@ export function NoteEditor({
     }
   };
 
-  // Handle AI title generation
-  const handleGenerateTitle = async () => {
-    if (!content) {
-      toast.error("Add some content first to generate a title");
-      return;
-    }
-
-    const generatedTitle = await generateTitle(content);
-    if (generatedTitle) {
-      // Clean the title if it has any code blocks
-      setTitle(cleanAIContent(generatedTitle));
-      toast.success("Title generated with AI");
-    }
-  };
-
-  // Handle AI content rephrasing
-  const handleRephraseContent = async () => {
-    if (!content) {
-      toast.error("Add some content first to rephrase");
-      return;
-    }
-
-    const rephrasedContent = await rephraseContent(content);
-    if (rephrasedContent) {
-      // Clean the content before setting it
-      setContent(cleanAIContent(rephrasedContent));
-      toast.success("Content rephrased with AI");
-    }
-  };
-
   return (
     <div className="flex flex-col min-h-[calc(100vh-120px)]">
       <TooltipProvider>
-        <div className="sticky top-0 z-10 bg-background/95 backdrop-blur-sm">
+        <div className="sticky top-0 z-50 bg-background/95 backdrop-blur-sm">
           <div className="w-full px-2 sm:px-6 pt-4 sm:pt-6 pb-2">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
               <Button
@@ -343,68 +329,7 @@ export function NoteEditor({
                   </DialogContent>
                 </Dialog>
 
-                {/* AI Features with improved design */}
-                <div className="flex items-center gap-2">
-                  <HoverCard>
-                    <HoverCardTrigger asChild>
-                      <div className="relative group">
-                        <div className="absolute inset-0 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 rounded-md blur opacity-30 group-hover:opacity-60 transition-opacity"></div>
-                        <AIGradientButton
-                          loading={loadingTitle}
-                          onClick={handleGenerateTitle}
-                          label={isMobile ? "" : "Generate Title"}
-                          icon={<Wand2 className="h-4 w-4" />}
-                          disabled={!content || saving}
-                          className="relative min-w-8"
-                        />
-                      </div>
-                    </HoverCardTrigger>
-                    <HoverCardContent className="w-80">
-                      <div className="flex justify-between space-x-4">
-                        <div className="space-y-1">
-                          <h4 className="text-sm font-semibold">
-                            AI Title Generation
-                          </h4>
-                          <p className="text-xs text-muted-foreground">
-                            Our AI will analyze your note content and suggest a
-                            relevant, concise title based on the main themes.
-                          </p>
-                        </div>
-                      </div>
-                    </HoverCardContent>
-                  </HoverCard>
-
-                  <HoverCard>
-                    <HoverCardTrigger asChild>
-                      <div className="relative group">
-                        <div className="absolute inset-0 bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 rounded-md blur opacity-30 group-hover:opacity-60 transition-opacity"></div>
-                        <AIGradientButton
-                          loading={loadingRephrase}
-                          onClick={handleRephraseContent}
-                          label={isMobile ? "" : "Rephrase"}
-                          icon={<RefreshCw className="h-4 w-4" />}
-                          disabled={!content || saving}
-                          className="relative min-w-8"
-                        />
-                      </div>
-                    </HoverCardTrigger>
-                    <HoverCardContent className="w-80">
-                      <div className="flex justify-between space-x-4">
-                        <div className="space-y-1">
-                          <h4 className="text-sm font-semibold">
-                            AI Rephrasing
-                          </h4>
-                          <p className="text-xs text-muted-foreground">
-                            Enhance your writing by rephrasing your content
-                            while preserving its original meaning. Perfect for
-                            improving clarity and flow.
-                          </p>
-                        </div>
-                      </div>
-                    </HoverCardContent>
-                  </HoverCard>
-                </div>
-
+                {/* AI Features Dropdown Button */}
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Button
@@ -483,12 +408,12 @@ export function NoteEditor({
                         your content
                       </li>
                       <li>
-                        Organize with <strong>tags</strong> to easily find
-                        related notes
+                        Click <strong>Show AI Features</strong> below to access
+                        powerful AI tools
                       </li>
                       <li>
-                        Format text with the toolbar below to structure your
-                        notes
+                        Organize with <strong>tags</strong> to easily find
+                        related notes
                       </li>
                     </ul>
                   </div>
@@ -496,40 +421,77 @@ export function NoteEditor({
               </div>
             )}
 
-            <div
-              className={cn(
-                "bg-card rounded-lg border shadow-sm overflow-hidden transition-all duration-200",
-                isCreating && "relative"
-              )}
-            >
-              <TiptapEditor
-                content={content}
-                onChange={setContent}
-                title={title}
-                onTitleChange={setTitle}
-                onSave={handleSave}
-                saving={saving}
-                autofocus={isCreating}
-              />
+            {/* AI Features Panel */}
+            <AIFeaturesPanel
+              content={content}
+              onContentUpdate={setContent}
+              onTitleUpdate={setTitle}
+              title={title}
+              disabled={saving}
+              isMobile={isMobile}
+              generateTitle={generateTitle}
+              rephraseContent={rephraseContent}
+              summarizeContent={summarizeContent}
+              expandContent={expandContent}
+              translateContent={translateContent}
+              extractKeyPoints={extractKeyPoints}
+              fixGrammarAndSpelling={fixGrammarAndSpelling}
+              loadingTitle={loadingTitle}
+              loadingRephrase={loadingRephrase}
+              loadingSummarize={loadingSummarize}
+              loadingExpand={loadingExpand}
+              loadingTranslate={loadingTranslate}
+              loadingKeyPoints={loadingKeyPoints}
+              loadingFixGrammar={loadingFixGrammar}
+            />
 
-              {isCreating && content.length === 0 && (
-                <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-10">
-                  <div className="text-center">
-                    <Sparkles className="h-12 w-12 mx-auto mb-4" />
-                    <p className="text-xl font-medium">
-                      Start writing your thoughts...
-                    </p>
+            <BackgroundGradient
+              shouldAnimate={
+                loadingTitle ||
+                loadingRephrase ||
+                loadingSummarize ||
+                loadingExpand ||
+                loadingTranslate ||
+                loadingKeyPoints ||
+                loadingFixGrammar
+              }
+            >
+              <div
+                className={cn(
+                  "bg-card rounded-3xl border shadow-sm overflow-hidden transition-all duration-200",
+                  isCreating && "relative"
+                )}
+              >
+                <TiptapEditor
+                  content={content}
+                  onChange={setContent}
+                  title={title}
+                  onTitleChange={setTitle}
+                  onSave={handleSave}
+                  saving={saving}
+                  autofocus={isCreating}
+                />
+
+                {isCreating && content.length === 0 && (
+                  <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-10">
+                    <div className="text-center">
+                      <Sparkles className="h-12 w-12 mx-auto mb-4" />
+                      <p className="text-xl font-medium">
+                        Start writing your thoughts...
+                      </p>
+                    </div>
                   </div>
-                </div>
-              )}
-            </div>
+                )}
+              </div>
+            </BackgroundGradient>
 
             {/* Help section at the bottom */}
             <div className="mt-8 mb-4 pt-6 border-t text-center">
               <div className="flex justify-center items-center gap-2 text-xs text-muted-foreground">
                 <HelpCircle className="h-3.5 w-3.5" />
                 <span>
-                  Need help? Try using AI features to enhance your notes.
+                  Need help? Try using the AI features panel to enhance your
+                  notes.
                 </span>
               </div>
             </div>

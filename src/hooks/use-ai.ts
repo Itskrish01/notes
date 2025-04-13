@@ -4,6 +4,12 @@ import { toast } from "sonner";
 export function useAI() {
   const [loadingTitle, setLoadingTitle] = useState(false);
   const [loadingRephrase, setLoadingRephrase] = useState(false);
+  const [loadingSummarize, setLoadingSummarize] = useState(false);
+  const [loadingExpand, setLoadingExpand] = useState(false);
+  const [loadingTranslate, setLoadingTranslate] = useState(false);
+  const [loadingSentiment, setLoadingSentiment] = useState(false);
+  const [loadingKeyPoints, setLoadingKeyPoints] = useState(false);
+  const [loadingFixGrammar, setLoadingFixGrammar] = useState(false);
 
   // Generate a title based on content
   const generateTitle = async (content: string) => {
@@ -75,10 +81,233 @@ export function useAI() {
     }
   };
 
+  // Summarize content
+  const summarizeContent = async (content: string) => {
+    if (!content) {
+      toast.error("Please add some content first");
+      return null;
+    }
+
+    try {
+      setLoadingSummarize(true);
+      const response = await fetch("/api/ai", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          action: "summarizeContent",
+          content,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to summarize content");
+      }
+
+      const data = await response.json();
+      return data.result;
+    } catch (error) {
+      console.error("Error summarizing content:", error);
+      toast.error("Could not summarize content");
+      return null;
+    } finally {
+      setLoadingSummarize(false);
+    }
+  };
+
+  // Expand content
+  const expandContent = async (content: string) => {
+    if (!content) {
+      toast.error("Please add some content first");
+      return null;
+    }
+
+    try {
+      setLoadingExpand(true);
+      const response = await fetch("/api/ai", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          action: "expandContent",
+          content,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to expand content");
+      }
+
+      const data = await response.json();
+      return data.result;
+    } catch (error) {
+      console.error("Error expanding content:", error);
+      toast.error("Could not expand content");
+      return null;
+    } finally {
+      setLoadingExpand(false);
+    }
+  };
+
+  // Translate content
+  const translateContent = async (content: string, targetLanguage: string) => {
+    if (!content) {
+      toast.error("Please add some content first");
+      return null;
+    }
+
+    try {
+      setLoadingTranslate(true);
+      const response = await fetch("/api/ai", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          action: "translateContent",
+          content,
+          targetLanguage,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to translate content");
+      }
+
+      const data = await response.json();
+      return data.result;
+    } catch (error) {
+      console.error("Error translating content:", error);
+      toast.error("Could not translate content");
+      return null;
+    } finally {
+      setLoadingTranslate(false);
+    }
+  };
+
+  // Analyze sentiment
+  const analyzeSentiment = async (content: string) => {
+    if (!content) {
+      toast.error("Please add some content first");
+      return null;
+    }
+
+    try {
+      setLoadingSentiment(true);
+      const response = await fetch("/api/ai", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          action: "analyzeSentiment",
+          content,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to analyze sentiment");
+      }
+
+      const data = await response.json();
+      return data.result;
+    } catch (error) {
+      console.error("Error analyzing sentiment:", error);
+      toast.error("Could not analyze sentiment");
+      return null;
+    } finally {
+      setLoadingSentiment(false);
+    }
+  };
+
+  // Extract key points
+  const extractKeyPoints = async (content: string) => {
+    if (!content) {
+      toast.error("Please add some content first");
+      return null;
+    }
+
+    try {
+      setLoadingKeyPoints(true);
+      const response = await fetch("/api/ai", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          action: "extractKeyPoints",
+          content,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to extract key points");
+      }
+
+      const data = await response.json();
+      return data.result;
+    } catch (error) {
+      console.error("Error extracting key points:", error);
+      toast.error("Could not extract key points");
+      return null;
+    } finally {
+      setLoadingKeyPoints(false);
+    }
+  };
+
+  // Fix grammar and spelling
+  const fixGrammarAndSpelling = async (content: string) => {
+    if (!content) {
+      toast.error("Please add some content first");
+      return null;
+    }
+
+    try {
+      setLoadingFixGrammar(true);
+      const response = await fetch("/api/ai", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          action: "fixGrammarAndSpelling",
+          content,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to fix grammar and spelling");
+      }
+
+      const data = await response.json();
+      return data.result;
+    } catch (error) {
+      console.error("Error fixing grammar and spelling:", error);
+      toast.error("Could not fix grammar and spelling");
+      return null;
+    } finally {
+      setLoadingFixGrammar(false);
+    }
+  };
+
   return {
     generateTitle,
     rephraseContent,
+    summarizeContent,
+    expandContent,
+    translateContent,
+    analyzeSentiment,
+    extractKeyPoints,
+    fixGrammarAndSpelling,
     loadingTitle,
     loadingRephrase,
+    loadingSummarize,
+    loadingExpand,
+    loadingTranslate,
+    loadingSentiment,
+    loadingKeyPoints,
+    loadingFixGrammar,
   };
 }
