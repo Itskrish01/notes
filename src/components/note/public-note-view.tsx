@@ -7,6 +7,8 @@ import { ThumbsUp, ThumbsDown, ArrowLeft, User } from "lucide-react";
 import Link from "next/link";
 import { formatDate } from "@/lib/utils";
 import Image from "next/image";
+import katex from "katex";
+import "katex/dist/katex.min.css";
 
 interface PublicNoteViewProps {
   note: {
@@ -34,15 +36,63 @@ export function PublicNoteView({
   const [dislikes, setDislikes] = useState(initialDislikes);
   const [userAction, setUserAction] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [processedContent, setProcessedContent] = useState("");
 
-  // Fetch user's interaction status only (not counts)
+  // Process note content with KaTeX
+  useEffect(() => {
+    try {
+      // Process code blocks
+      let content = note.content
+        .replace(/```(\w*)\n/g, '<pre class="language-$1">')
+        .replace(/```/g, "</pre>");
+
+      // Process math blocks with KaTeX
+      content = content.replace(/\$\$([\s\S]*?)\$\$/g, (match, formula) => {
+        try {
+          return `<div class="math-block">${katex.renderToString(
+            formula.trim(),
+            {
+              displayMode: true,
+              throwOnError: false,
+            }
+          )}</div>`;
+        } catch (error) {
+          console.error("KaTeX block error:", error);
+          return `<div class="math-block-error">Math rendering error: ${
+            (error as Error).message
+          }</div>`;
+        }
+      });
+
+      // Process inline math with KaTeX
+      content = content.replace(/\$(.*?)\$/g, (match, formula) => {
+        try {
+          return katex.renderToString(formula.trim(), {
+            displayMode: false,
+            throwOnError: false,
+          });
+        } catch (error) {
+          console.error("KaTeX inline error:", error);
+          return `<span class="math-inline-error">Math error: ${
+            (error as Error).message
+          }</span>`;
+        }
+      });
+
+      setProcessedContent(content);
+    } catch (error) {
+      console.error("Content processing error:", error);
+      setProcessedContent(note.content);
+    }
+  }, [note.content]);
+
+  // Fetch user's interaction status
   useEffect(() => {
     async function fetchUserInteraction() {
       try {
         const response = await fetch(`/api/notes/${note.id}/interact`);
         if (response.ok) {
           const data = await response.json();
-          // Only update the user's action, not the counts (which come from SSR)
           setUserAction(data.currentUserAction);
         }
       } catch (error) {
@@ -176,13 +226,7 @@ export function PublicNoteView({
           prose-strong:text-foreground
           prose-strong:font-semibold"
         >
-          <div
-            dangerouslySetInnerHTML={{
-              __html: note.content
-                .replace(/```(\w*)\n/g, '<pre class="language-$1">')
-                .replace(/```/g, "</pre>"),
-            }}
-          />
+          <div dangerouslySetInnerHTML={{ __html: processedContent }} />
         </div>
 
         {/* Like/Dislike buttons */}

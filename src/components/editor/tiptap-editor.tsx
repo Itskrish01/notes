@@ -6,6 +6,7 @@ import Link from "@tiptap/extension-link";
 import Placeholder from "@tiptap/extension-placeholder";
 import Underline from "@tiptap/extension-underline";
 import CodeBlock from "@tiptap/extension-code-block";
+import { Mathematics } from "@tiptap-pro/extension-mathematics";
 import { useState, useEffect, useCallback } from "react";
 import { Toggle } from "@/components/ui/toggle";
 import { cn } from "@/lib/utils";
@@ -71,6 +72,7 @@ export function TiptapEditor({
   const editor = useEditor({
     extensions: [
       StarterKit,
+      Mathematics,
       Link.configure({
         openOnClick: false,
         HTMLAttributes: {

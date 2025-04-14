@@ -127,7 +127,9 @@ export async function ServerNoteView({ noteId }: ServerNoteViewProps) {
             dangerouslySetInnerHTML={{
               __html: note.content
                 .replace(/```(\w*)\n/g, '<pre class="language-$1">')
-                .replace(/```/g, "</pre>"),
+                .replace(/```/g, "</pre>")
+                .replace(/\$\$(.*?)\$\$/g, '<div class="math-block">$1</div>')
+                .replace(/\$(.*?)\$/g, '<span class="math-inline">$1</span>'),
             }}
           />
         </div>

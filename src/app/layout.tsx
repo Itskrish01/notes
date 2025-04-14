@@ -72,6 +72,42 @@ export default function RootLayout({
           name="viewport"
           content="minimum-scale=1, initial-scale=1, width=device-width, shrink-to-fit=no, viewport-fit=cover"
         />
+
+        {/* MathJax for rendering mathematical expressions */}
+        <script
+          id="MathJax-script"
+          async
+          src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+        ></script>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.MathJax = {
+                tex: {
+                  inlineMath: [['$', '$']],
+                  displayMath: [['$$', '$$']]
+                },
+                startup: {
+                  pageReady: () => {
+                    return MathJax.startup.defaultPageReady().then(() => {
+                      // When content changes dynamically, this helps refresh the math rendering
+                      const observer = new MutationObserver(() => {
+                        if (window.MathJax) {
+                          window.MathJax.typeset();
+                        }
+                      });
+                      
+                      observer.observe(document.body, {
+                        childList: true,
+                        subtree: true
+                      });
+                    });
+                  }
+                }
+              };
+            `,
+          }}
+        ></script>
       </head>
       <body className={inter.className}>
         <NextAuthProvider>
