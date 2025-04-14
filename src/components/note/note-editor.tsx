@@ -590,7 +590,6 @@ export function NoteEditor({
                               size="sm"
                               onClick={handleCustomPromptSubmit}
                               disabled={
-                                !content ||
                                 saving ||
                                 promptWordCount > 50 ||
                                 !customPrompt.trim() ||

@@ -478,15 +478,6 @@ export function AIFeaturesPanel({
                       disabled={!content || disabled}
                       size="sm"
                     />
-                    <AIGradientButton
-                      loading={loadingCustomPrompt}
-                      onClick={() => setCustomPromptDialogOpen(true)}
-                      label={isMobile ? "Custom" : "Custom Prompt"}
-                      icon={<MessageSquare className="h-4 w-4" />}
-                      disabled={!content || disabled}
-                      size="sm"
-                      gradient="pink-orange"
-                    />
                   </div>
                 </div>
               </motion.div>

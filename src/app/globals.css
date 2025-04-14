@@ -667,10 +667,65 @@
   opacity: 1 !important;
 }
 
+.Tiptap-mathematics-editor {
+  background: #202020;
+  color: #fff;
+  font-family: monospace;
+  padding: 0.2rem 0.5rem;
+}
+
+.Tiptap-mathematics-render {
+  padding: 0 0.25rem;
+
+  &--editable {
+    cursor: pointer;
+    transition: background 0.2s;
+
+    &:hover {
+      background: #eee;
+    }
+  }
+}
+
+.Tiptap-mathematics-editor,
+.Tiptap-mathematics-render {
+  border-radius: 0.25rem;
+  display: inline-block;
+}
+
 /* Add media query for desktop sidebar narrow state */
 @media (min-width: 768px) {
   .sidebar-container.md\:w-5 {
     width: 5px !important;
     overflow: hidden;
   }
+}
+
+/* Math rendering error styles */
+.math-block-error,
+.math-inline-error {
+  color: #ef4444;
+  background-color: rgba(239, 68, 68, 0.1);
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  margin: 0.5rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+.math-inline-error {
+  display: inline-block;
+  padding: 0.125rem 0.25rem;
+  margin: 0 0.25rem;
+}
+
+.math-block {
+  margin: 1rem 0;
+  overflow-x: auto;
+}
+
+/* KaTeX specific overrides for dark mode */
+.dark .katex {
+  color: #e5e7eb;
 }

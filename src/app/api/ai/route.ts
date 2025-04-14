@@ -16,6 +16,8 @@ function processModelResponse(response: any): string {
     .text()
     .trim()
     .replace(/```(?:html|[a-z]*)?|```/g, "");
+  // Preserve mathematical expressions rather than trying to convert them
+  // This allows client-side math rendering libraries to handle them properly
 }
 
 // This is a simplified mock implementation since we don't have the actual Gemini API key
@@ -286,7 +288,11 @@ export async function POST(req: Request) {
         prompt = `${userPrompt}
         
         CONTENT:
-        ${content}`;
+        ${content}
+        
+        IMPORTANT: Format your response in HTML, not Markdown. Preserve all HTML formatting from the original content.
+        If there are mathematical expressions, ensure they are properly formatted in HTML using appropriate tags.
+        Never use Markdown formatting in your response.`;
 
         result = await model.generateContent(prompt);
         return NextResponse.json({
