@@ -10,6 +10,7 @@ export function useAI() {
   const [loadingSentiment, setLoadingSentiment] = useState(false);
   const [loadingKeyPoints, setLoadingKeyPoints] = useState(false);
   const [loadingFixGrammar, setLoadingFixGrammar] = useState(false);
+  const [loadingCustomPrompt, setLoadingCustomPrompt] = useState(false);
 
   // Generate a title based on content
   const generateTitle = async (content: string) => {
@@ -292,6 +293,55 @@ export function useAI() {
     }
   };
 
+  // Process custom prompt
+  const processCustomPrompt = async (content: string, userPrompt: string) => {
+    if (!content) {
+      toast.error("Please add some content first");
+      return null;
+    }
+
+    if (!userPrompt) {
+      toast.error("Please provide a prompt");
+      return null;
+    }
+
+    try {
+      setLoadingCustomPrompt(true);
+      const response = await fetch("/api/ai", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          action: "customPrompt",
+          content,
+          userPrompt,
+        }),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        if (errorData.error === "Word limit exceeded") {
+          throw new Error(errorData.message);
+        }
+        throw new Error("Failed to process custom prompt");
+      }
+
+      const data = await response.json();
+      return data.result;
+    } catch (error) {
+      console.error("Error processing custom prompt:", error);
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : "Could not process custom prompt"
+      );
+      return null;
+    } finally {
+      setLoadingCustomPrompt(false);
+    }
+  };
+
   return {
     generateTitle,
     rephraseContent,
@@ -301,6 +351,7 @@ export function useAI() {
     analyzeSentiment,
     extractKeyPoints,
     fixGrammarAndSpelling,
+    processCustomPrompt,
     loadingTitle,
     loadingRephrase,
     loadingSummarize,
@@ -309,5 +360,6 @@ export function useAI() {
     loadingSentiment,
     loadingKeyPoints,
     loadingFixGrammar,
+    loadingCustomPrompt,
   };
 }

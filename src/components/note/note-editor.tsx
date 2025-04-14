@@ -25,6 +25,7 @@ import {
   RefreshCw,
   HelpCircle,
   Lightbulb,
+  MessageSquare,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useNotes } from "@/hooks/use-notes";
@@ -48,6 +49,9 @@ import {
 } from "@/components/ui/hover-card";
 import { AIFeaturesPanel } from "./ai-features-panel";
 import { BackgroundGradient } from "../ui/background-gradient";
+import { motion } from "motion/react";
+import { ShineBorder } from "../magicui/shine-border";
+import { PlusIcon } from "lucide-react";
 
 interface NoteEditorProps {
   noteId?: string;
@@ -85,6 +89,9 @@ export function NoteEditor({
   const [saving, setSaving] = useState(false);
   const [tagDialogOpen, setTagDialogOpen] = useState(false);
   const [newTagName, setNewTagName] = useState("");
+  const [customPrompt, setCustomPrompt] = useState("");
+  const [promptWordCount, setPromptWordCount] = useState(0);
+  const [promptError, setPromptError] = useState("");
 
   const [isMobile, setIsMobile] = useState(false);
   const [showTips, setShowTips] = useState(true);
@@ -101,6 +108,7 @@ export function NoteEditor({
     translateContent,
     extractKeyPoints,
     fixGrammarAndSpelling,
+    processCustomPrompt,
     loadingTitle,
     loadingRephrase,
     loadingSummarize,
@@ -108,6 +116,7 @@ export function NoteEditor({
     loadingTranslate,
     loadingKeyPoints,
     loadingFixGrammar,
+    loadingCustomPrompt,
   } = useAI();
 
   useEffect(() => {
@@ -197,6 +206,45 @@ export function NoteEditor({
   const handleKeyPress = (e: React.KeyboardEvent) => {
     if (e.key === "Enter" && newTagName.trim()) {
       handleCreateTag();
+    }
+  };
+
+  const handleCustomPromptChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const text = e.target.value;
+    setCustomPrompt(text);
+
+    // Count words
+    const words = text
+      .trim()
+      .split(/\s+/)
+      .filter((word) => word.length > 0);
+    setPromptWordCount(words.length);
+
+    // Reset error if input is valid
+    if (words.length <= 50 && text.trim()) {
+      setPromptError("");
+    } else if (words.length > 50) {
+      setPromptError("Custom prompts must be 50 words or less");
+    }
+  };
+
+  const handleCustomPromptSubmit = async () => {
+    if (!customPrompt.trim()) {
+      setPromptError("Please enter a prompt");
+      return;
+    }
+
+    if (promptWordCount > 50) {
+      setPromptError("Custom prompts must be 50 words or less");
+      return;
+    }
+
+    const processedContent = await processCustomPrompt(content, customPrompt);
+    if (processedContent) {
+      setContent(processedContent);
+      toast.success("Content processed successfully");
+      setCustomPrompt("");
+      setPromptWordCount(0);
     }
   };
 
@@ -407,29 +455,175 @@ export function NoteEditor({
               </div>
             )}
 
-            {/* AI Features Panel */}
-            <AIFeaturesPanel
-              content={content}
-              onContentUpdate={setContent}
-              onTitleUpdate={setTitle}
-              title={title}
-              disabled={saving}
-              isMobile={isMobile}
-              generateTitle={generateTitle}
-              rephraseContent={rephraseContent}
-              summarizeContent={summarizeContent}
-              expandContent={expandContent}
-              translateContent={translateContent}
-              extractKeyPoints={extractKeyPoints}
-              fixGrammarAndSpelling={fixGrammarAndSpelling}
-              loadingTitle={loadingTitle}
-              loadingRephrase={loadingRephrase}
-              loadingSummarize={loadingSummarize}
-              loadingExpand={loadingExpand}
-              loadingTranslate={loadingTranslate}
-              loadingKeyPoints={loadingKeyPoints}
-              loadingFixGrammar={loadingFixGrammar}
-            />
+            <div
+              className={cn(
+                "flex flex-col md:flex-row gap-4",
+                isMobile ? "space-y-4" : ""
+              )}
+            >
+              {/* AI Features Panel */}
+              <AIFeaturesPanel
+                content={content}
+                onContentUpdate={setContent}
+                onTitleUpdate={setTitle}
+                title={title}
+                disabled={saving}
+                isMobile={isMobile}
+                generateTitle={generateTitle}
+                rephraseContent={rephraseContent}
+                summarizeContent={summarizeContent}
+                expandContent={expandContent}
+                translateContent={translateContent}
+                extractKeyPoints={extractKeyPoints}
+                fixGrammarAndSpelling={fixGrammarAndSpelling}
+                customPrompt={processCustomPrompt}
+                loadingTitle={loadingTitle}
+                loadingRephrase={loadingRephrase}
+                loadingSummarize={loadingSummarize}
+                loadingExpand={loadingExpand}
+                loadingTranslate={loadingTranslate}
+                loadingKeyPoints={loadingKeyPoints}
+                loadingFixGrammar={loadingFixGrammar}
+                loadingCustomPrompt={loadingCustomPrompt}
+              />
+
+              {/* Custom Prompt Panel */}
+              <div className="relative mb-4 z-[40]">
+                <motion.div
+                  animate={{
+                    height: customPrompt ? 120 : 52,
+                    width: isMobile ? "100%" : "100%",
+                  }}
+                  className={cn(
+                    "items-center justify-between overflow-hidden relative rounded-xl bg-card/80 p-2 text-foreground shadow-lg",
+                    !customPrompt && "hover:bg-card"
+                  )}
+                  transition={{
+                    type: "spring",
+                    duration: 0.6,
+                  }}
+                >
+                  <ShineBorder
+                    borderWidth={2}
+                    shineColor={["#FF9A8B", "#FF6A88", "#FF99AC"]}
+                  />
+                  <div className="h-full">
+                    <div className="flex h-full transform-gpu flex-col justify-between gap-2 transition-all duration-300">
+                      <div className="group flex transform-gpu items-center justify-between gap-2 transition-all duration-300">
+                        {customPrompt ? (
+                          <div className="flex transform-gpu gap-2 items-center text-nowrap p-2 font-medium text-foreground text-sm transition-all">
+                            <MessageSquare className="h-4 w-4 mr-1 text-primary" />
+                            Custom AI Prompt
+                            <span
+                              className={`ml-2 text-xs ${
+                                promptWordCount > 50
+                                  ? "text-red-500"
+                                  : "text-muted-foreground"
+                              }`}
+                            >
+                              {promptWordCount}/50 words
+                            </span>
+                            {promptError && (
+                              <span className="text-xs text-red-500 ml-2">
+                                {promptError}
+                              </span>
+                            )}
+                          </div>
+                        ) : (
+                          <button
+                            className={cn(
+                              "flex transform-gpu gap-2 items-center text-nowrap p-2 font-medium text-muted-foreground text-sm transition-all group-hover:text-foreground"
+                            )}
+                            onClick={() => setCustomPrompt(" ")}
+                            type="button"
+                          >
+                            <MessageSquare className="h-4 w-4 mr-1 text-primary" />
+                            Custom AI Prompt
+                          </button>
+                        )}
+                        <button
+                          className="size-8 transform-gpu text-muted-foreground transition-colors duration-500 hover:text-foreground"
+                          onClick={() => {
+                            if (customPrompt) {
+                              setCustomPrompt("");
+                              setPromptWordCount(0);
+                              setPromptError("");
+                            } else {
+                              setCustomPrompt(" ");
+                            }
+                          }}
+                          type="button"
+                        >
+                          <PlusIcon
+                            className={cn(
+                              "transform-gpu transition-transform duration-300",
+                              customPrompt ? "rotate-45" : "rotate-0"
+                            )}
+                          />
+                        </button>
+                      </div>
+
+                      {customPrompt && (
+                        <motion.div
+                          animate={{ opacity: 1, filter: "blur(0px)" }}
+                          className="flex flex-col gap-4 px-2 py-1"
+                          initial={{ opacity: 0, filter: "blur(4px)" }}
+                          transition={{ duration: 1.2, type: "spring" }}
+                        >
+                          <div className="flex gap-3">
+                            <div className="relative flex-grow">
+                              <input
+                                type="text"
+                                placeholder="Enter your custom prompt (50 words max)..."
+                                value={
+                                  customPrompt.trim() === "" ? "" : customPrompt
+                                }
+                                onChange={handleCustomPromptChange}
+                                className={`w-full h-10 px-3 text-sm rounded-md border ${
+                                  promptError
+                                    ? "border-red-500"
+                                    : "border-input"
+                                } bg-background`}
+                              />
+                            </div>
+                            <Button
+                              size="sm"
+                              onClick={handleCustomPromptSubmit}
+                              disabled={
+                                !content ||
+                                saving ||
+                                promptWordCount > 50 ||
+                                !customPrompt.trim() ||
+                                loadingCustomPrompt
+                              }
+                              className="h-10 bg-gradient-to-r from-pink-500 to-orange-500 text-white border-0"
+                            >
+                              {loadingCustomPrompt ? (
+                                <>
+                                  <RefreshCw className="h-3.5 w-3.5 animate-spin" />
+                                </>
+                              ) : (
+                                <>
+                                  <Sparkles className="h-3.5 w-3.5" />
+                                </>
+                              )}
+                            </Button>
+                          </div>
+                          <div className="flex justify-between mt-1">
+                            <div className="ml-1 flex items-center gap-2">
+                              <div className="size-2 rounded-full bg-primary" />
+                              <p className="text-muted-foreground text-sm">
+                                AI Magic
+                              </p>
+                            </div>
+                          </div>
+                        </motion.div>
+                      )}
+                    </div>
+                  </div>
+                </motion.div>
+              </div>
+            </div>
 
             <BackgroundGradient
               shouldAnimate={
@@ -439,7 +633,8 @@ export function NoteEditor({
                 loadingExpand ||
                 loadingTranslate ||
                 loadingKeyPoints ||
-                loadingFixGrammar
+                loadingFixGrammar ||
+                loadingCustomPrompt
               }
             >
               <div

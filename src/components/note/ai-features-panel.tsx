@@ -12,6 +12,7 @@ import {
   BarChart3,
   Sparkles,
   PlusIcon,
+  MessageSquare,
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { AIGradientButton } from "./ai-gradient-button";
@@ -53,6 +54,7 @@ interface AIFeaturesPanelProps {
   ) => Promise<string | null>;
   extractKeyPoints: (content: string) => Promise<string | null>;
   fixGrammarAndSpelling: (content: string) => Promise<string | null>;
+  customPrompt: (content: string, userPrompt: string) => Promise<string | null>;
   loadingTitle: boolean;
   loadingRephrase: boolean;
   loadingSummarize: boolean;
@@ -60,6 +62,7 @@ interface AIFeaturesPanelProps {
   loadingTranslate: boolean;
   loadingKeyPoints: boolean;
   loadingFixGrammar: boolean;
+  loadingCustomPrompt: boolean;
 }
 
 const aiFeatureCategories = [
@@ -106,6 +109,7 @@ export function AIFeaturesPanel({
   translateContent,
   extractKeyPoints,
   fixGrammarAndSpelling,
+  customPrompt,
   loadingTitle,
   loadingRephrase,
   loadingSummarize,
@@ -113,11 +117,16 @@ export function AIFeaturesPanel({
   loadingTranslate,
   loadingKeyPoints,
   loadingFixGrammar,
+  loadingCustomPrompt,
 }: AIFeaturesPanelProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [subMenuSelected, setSubMenuSelected] = useState("enhancement");
   const [translationDialogOpen, setTranslationDialogOpen] = useState(false);
   const [targetLanguage, setTargetLanguage] = useState("spanish");
+  const [customPromptDialogOpen, setCustomPromptDialogOpen] = useState(false);
+  const [userPrompt, setUserPrompt] = useState("");
+  const [promptWordCount, setPromptWordCount] = useState(0);
+  const [promptError, setPromptError] = useState("");
 
   const handleOpenSettings = () => {
     setIsOpen(!isOpen);
@@ -191,6 +200,50 @@ export function AIFeaturesPanel({
       onContentUpdate(fixedContent);
       toast.success("Grammar and spelling fixed");
       setIsOpen(false);
+    }
+  };
+
+  // Handle custom prompt submission
+  const handleCustomPrompt = async () => {
+    if (!userPrompt.trim()) {
+      setPromptError("Please enter a prompt");
+      return;
+    }
+
+    // Count words in user prompt
+    const wordCount = userPrompt.trim().split(/\s+/).length;
+    if (wordCount > 50) {
+      setPromptError("Custom prompts must be 50 words or less");
+      return;
+    }
+
+    const processedContent = await customPrompt(content, userPrompt);
+    if (processedContent) {
+      onContentUpdate(processedContent);
+      toast.success("Content processed successfully");
+      setCustomPromptDialogOpen(false);
+      setIsOpen(false);
+      setUserPrompt("");
+      setPromptWordCount(0);
+      setPromptError("");
+    }
+  };
+
+  // Handle user prompt input change
+  const handlePromptChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+    const text = e.target.value;
+    setUserPrompt(text);
+
+    // Count words
+    const words = text
+      .trim()
+      .split(/\s+/)
+      .filter((word) => word.length > 0);
+    setPromptWordCount(words.length);
+
+    // Reset error if input is valid
+    if (words.length <= 50 && text.trim()) {
+      setPromptError("");
     }
   };
 
@@ -410,6 +463,15 @@ export function AIFeaturesPanel({
                       disabled={!content || disabled}
                       size="sm"
                     />
+                    <AIGradientButton
+                      loading={loadingCustomPrompt}
+                      onClick={() => setCustomPromptDialogOpen(true)}
+                      label={isMobile ? "Custom" : "Custom Prompt"}
+                      icon={<MessageSquare className="h-4 w-4" />}
+                      disabled={!content || disabled}
+                      size="sm"
+                      gradient="pink-orange"
+                    />
                   </div>
                 </div>
               </motion.div>
@@ -456,6 +518,74 @@ export function AIFeaturesPanel({
                 loading={loadingTranslate}
                 icon={<Languages className="h-4 w-4" />}
                 disabled={!content || disabled}
+              />
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Custom Prompt Dialog */}
+      <Dialog
+        open={customPromptDialogOpen}
+        onOpenChange={setCustomPromptDialogOpen}
+      >
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Custom AI Prompt</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4 py-4">
+            <div className="space-y-2">
+              <Label htmlFor="custom-prompt">
+                Enter your prompt (50 words max)
+              </Label>
+              <textarea
+                id="custom-prompt"
+                className={`w-full h-24 p-2 rounded-md border ${
+                  promptError ? "border-red-500" : "border-input"
+                }`}
+                placeholder="e.g., Rewrite this as a formal business email..."
+                value={userPrompt}
+                onChange={handlePromptChange}
+              />
+              <div className="flex justify-between">
+                <span
+                  className={`text-sm ${
+                    promptWordCount > 50
+                      ? "text-red-500"
+                      : "text-muted-foreground"
+                  }`}
+                >
+                  {promptWordCount}/50 words
+                </span>
+                {promptError && (
+                  <span className="text-sm text-red-500">{promptError}</span>
+                )}
+              </div>
+            </div>
+            <div className="flex justify-end space-x-2">
+              <Button
+                variant="outline"
+                onClick={() => {
+                  setCustomPromptDialogOpen(false);
+                  setUserPrompt("");
+                  setPromptWordCount(0);
+                  setPromptError("");
+                }}
+              >
+                Cancel
+              </Button>
+              <AIGradientButton
+                onClick={handleCustomPrompt}
+                label="Process"
+                loading={loadingCustomPrompt}
+                icon={<MessageSquare className="h-4 w-4" />}
+                disabled={
+                  !content ||
+                  disabled ||
+                  promptWordCount > 50 ||
+                  !userPrompt.trim()
+                }
+                gradient="pink-orange"
               />
             </div>
           </div>
