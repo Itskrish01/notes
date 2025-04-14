@@ -7,6 +7,9 @@ import { prisma } from "@/lib/prisma";
 // We would use the Google Generative AI SDK here
 // import { GoogleGenerativeAI } from "@google/generative-ai";
 
+// Token limit constant
+const TOKEN_LIMIT = 1000000;
+
 // Helper function to process the model response
 function processModelResponse(response: any): string {
   return response
@@ -37,6 +40,27 @@ export async function POST(req: Request) {
       return new NextResponse("API key not configured", { status: 500 });
     }
 
+    // Check if user has exceeded the token limit
+    const aiUsage = await prisma.aIUsage.findFirst({
+      where: {
+        userId: session.user.id,
+      },
+    });
+
+    if (aiUsage && aiUsage.totalTokensUsed >= TOKEN_LIMIT) {
+      return new NextResponse(
+        JSON.stringify({
+          error: "Token limit exceeded",
+          message: "You have reached your token usage limit.",
+          currentUsage: aiUsage.totalTokensUsed,
+        }),
+        {
+          status: 403,
+          headers: { "Content-Type": "application/json" },
+        }
+      );
+    }
+
     // Track AI usage - estimate token count based on content length
     // This is a very simplified estimation (actual models have proper tokenizers)
     // A very rough estimate is ~4 characters per token
@@ -60,13 +84,27 @@ export async function POST(req: Request) {
 
     const totalTokens = estimatedInputTokens + estimatedOutputTokens;
 
-    // Update user's AI usage in the database
-    const aiUsage = await prisma.aIUsage.findFirst({
-      where: {
-        userId: session.user.id,
-      },
-    });
+    // Calculate total usage including this request
+    const currentTotalUsage = (aiUsage?.totalTokensUsed || 0) + totalTokens;
 
+    // Check if this request would exceed the limit
+    if (currentTotalUsage > TOKEN_LIMIT) {
+      return new NextResponse(
+        JSON.stringify({
+          error: "Token limit would be exceeded",
+          message: "This request would exceed your token usage limit.",
+          currentUsage: aiUsage?.totalTokensUsed || 0,
+          requestTokens: totalTokens,
+          limit: TOKEN_LIMIT,
+        }),
+        {
+          status: 403,
+          headers: { "Content-Type": "application/json" },
+        }
+      );
+    }
+
+    // Update user's AI usage in the database
     if (aiUsage) {
       await prisma.aIUsage.update({
         where: {
