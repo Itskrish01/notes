@@ -9,12 +9,6 @@ const inter = Inter({ subsets: ["latin"] });
 export const metadata = {
   title: "Notes App",
   description: "A modern note-taking application",
-  manifest: "/manifest.json",
-  appleWebApp: {
-    capable: true,
-    statusBarStyle: "default",
-    title: "Notes App",
-  },
 };
 
 export const viewport = {

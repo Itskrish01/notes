@@ -6,11 +6,7 @@ export async function getSession() {
 }
 
 export async function getCurrentUser() {
-  const session = await getSession();
+  const session = await getServerSession(authOptions);
 
-  if (!session?.user?.id) {
-    return null;
-  }
-
-  return session.user;
+  return session?.user;
 }

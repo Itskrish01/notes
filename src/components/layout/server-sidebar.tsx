@@ -1,7 +1,16 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { File, Archive, Star, Settings, Tag, Edit3 } from "lucide-react";
+import {
+  File,
+  Archive,
+  Star,
+  Settings,
+  Tag,
+  Edit3,
+  Loader2,
+} from "lucide-react";
 import { SidebarTags } from "./sidebar-tags";
+import { AIUsageStatus } from "./ai-usage-status";
 
 // Loading skeleton for the tags section
 function TagsSkeleton() {
@@ -20,6 +29,15 @@ function TagsSkeleton() {
           </div>
         ))}
       </div>
+    </div>
+  );
+}
+
+// Loading skeleton for AI usage status
+function AIUsageStatusSkeleton() {
+  return (
+    <div className="px-2 py-2">
+      <div className="h-12 bg-muted/30 rounded-md animate-pulse" />
     </div>
   );
 }
@@ -69,6 +87,11 @@ export async function ServerSidebar() {
       </div>
 
       <div className="flex-1 overflow-y-auto py-2 no-scrollbar">
+        {/* AI Usage Status - Display token limit warning */}
+        <Suspense fallback={<AIUsageStatusSkeleton />}>
+          <AIUsageStatus />
+        </Suspense>
+
         <nav className="grid items-start px-2 text-sm font-medium gap-2">
           {navItems.map((item, index) => (
             <div
