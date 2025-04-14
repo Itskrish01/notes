@@ -21,23 +21,28 @@ interface PublicNoteViewProps {
       image: string | null;
     };
   };
+  initialLikes?: number;
+  initialDislikes?: number;
 }
 
-export function PublicNoteView({ note }: PublicNoteViewProps) {
-  const [likes, setLikes] = useState(0);
-  const [dislikes, setDislikes] = useState(0);
+export function PublicNoteView({
+  note,
+  initialLikes = 0,
+  initialDislikes = 0,
+}: PublicNoteViewProps) {
+  const [likes, setLikes] = useState(initialLikes);
+  const [dislikes, setDislikes] = useState(initialDislikes);
   const [userAction, setUserAction] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
-  // Fetch initial like/dislike data
+  // Fetch user's interaction status only (not counts)
   useEffect(() => {
-    async function fetchInteractions() {
+    async function fetchUserInteraction() {
       try {
         const response = await fetch(`/api/notes/${note.id}/interact`);
         if (response.ok) {
           const data = await response.json();
-          setLikes(data.likes);
-          setDislikes(data.dislikes);
+          // Only update the user's action, not the counts (which come from SSR)
           setUserAction(data.currentUserAction);
         }
       } catch (error) {
@@ -45,7 +50,7 @@ export function PublicNoteView({ note }: PublicNoteViewProps) {
       }
     }
 
-    fetchInteractions();
+    fetchUserInteraction();
   }, [note.id]);
 
   // Handle like/dislike actions
