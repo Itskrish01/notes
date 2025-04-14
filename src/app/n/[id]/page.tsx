@@ -62,5 +62,27 @@ export default async function PublicNotePage({ params }: PublicNotePageProps) {
     notFound();
   }
 
-  return <PublicNoteView note={note} />;
+  // Fetch interactions data server-side
+  const [likes, dislikes] = await Promise.all([
+    prisma.noteInteraction.count({
+      where: {
+        noteId: id,
+        action: "like",
+      },
+    }),
+    prisma.noteInteraction.count({
+      where: {
+        noteId: id,
+        action: "dislike",
+      },
+    }),
+  ]);
+
+  return (
+    <PublicNoteView
+      note={note}
+      initialLikes={likes}
+      initialDislikes={dislikes}
+    />
+  );
 }
