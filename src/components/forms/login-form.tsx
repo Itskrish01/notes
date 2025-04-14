@@ -104,16 +104,6 @@ export function LoginForm() {
             name="password"
             render={({ field }) => (
               <FormItem>
-                <div className="flex items-center justify-between">
-                  <FormLabel>Password</FormLabel>
-                  <Button
-                    variant="link"
-                    className="p-0 h-auto text-xs font-normal"
-                    type="button"
-                  >
-                    Forgot password?
-                  </Button>
-                </div>
                 <FormControl>
                   <Input
                     type="password"
