@@ -259,6 +259,40 @@ export async function POST(req: Request) {
           result: processModelResponse(result.response),
         });
 
+      case "customPrompt":
+        const { userPrompt } = requestData;
+        if (!userPrompt) {
+          return new NextResponse("Custom prompt is required", {
+            status: 400,
+          });
+        }
+
+        // Count words in user prompt
+        const wordCount = userPrompt.trim().split(/\s+/).length;
+        if (wordCount > 50) {
+          return new NextResponse(
+            JSON.stringify({
+              error: "Word limit exceeded",
+              message: "Custom prompts must be 50 words or less.",
+              currentWordCount: wordCount,
+            }),
+            {
+              status: 400,
+              headers: { "Content-Type": "application/json" },
+            }
+          );
+        }
+
+        prompt = `${userPrompt}
+        
+        CONTENT:
+        ${content}`;
+
+        result = await model.generateContent(prompt);
+        return NextResponse.json({
+          result: processModelResponse(result.response),
+        });
+
       default:
         return new NextResponse("Invalid action", { status: 400 });
     }
