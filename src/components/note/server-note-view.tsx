@@ -51,7 +51,7 @@ export async function ServerNoteView({ noteId }: ServerNoteViewProps) {
       <div className="flex items-center justify-between mb-8">
         <Link href="/dashboard" className="md:block hidden">
           <Button variant="ghost" className="group transition-colors">
-            <ArrowLeft className="h-4 w-4 mr-2 group-hover:text-primary transition-colors" />
+            <ArrowLeft className="h-4 w-4 group-hover:text-primary transition-colors" />
             <span>Back</span>
           </Button>
         </Link>
