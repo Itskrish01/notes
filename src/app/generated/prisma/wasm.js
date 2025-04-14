@@ -134,6 +134,7 @@ exports.Prisma.NoteScalarFieldEnum = {
   content: 'content',
   isArchived: 'isArchived',
   isFavorite: 'isFavorite',
+  isPublic: 'isPublic',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   userId: 'userId'
@@ -182,6 +183,15 @@ exports.Prisma.VerificationTokenScalarFieldEnum = {
   expires: 'expires'
 };
 
+exports.Prisma.NoteInteractionScalarFieldEnum = {
+  id: 'id',
+  noteId: 'noteId',
+  userId: 'userId',
+  sessionId: 'sessionId',
+  action: 'action',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -205,7 +215,8 @@ exports.Prisma.ModelName = {
   AIUsage: 'AIUsage',
   Account: 'Account',
   Session: 'Session',
-  VerificationToken: 'VerificationToken'
+  VerificationToken: 'VerificationToken',
+  NoteInteraction: 'NoteInteraction'
 };
 
 /**

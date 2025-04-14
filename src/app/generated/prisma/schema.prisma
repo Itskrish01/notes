@@ -15,32 +15,35 @@ datasource db {
 }
 
 model User {
-  id            String    @id @default(cuid())
-  email         String?   @unique
+  id            String            @id @default(cuid())
+  email         String?           @unique
   name          String?
   emailVerified DateTime?
   password      String?
   image         String?
   accounts      Account[]
   sessions      Session[]
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
   notes         Note[]
   tags          Tag[]
   aiUsage       AIUsage[]
+  interactions  NoteInteraction[]
 }
 
 model Note {
-  id         String   @id @default(uuid())
-  title      String
-  content    String
-  isArchived Boolean  @default(false)
-  isFavorite Boolean  @default(false)
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
-  userId     String
-  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  tags       Tag[]
+  id           String            @id @default(uuid())
+  title        String
+  content      String
+  isArchived   Boolean           @default(false)
+  isFavorite   Boolean           @default(false)
+  isPublic     Boolean           @default(false)
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+  userId       String
+  user         User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tags         Tag[]
+  interactions NoteInteraction[]
 }
 
 model Tag {
@@ -96,4 +99,17 @@ model VerificationToken {
   expires    DateTime
 
   @@id([identifier, token])
+}
+
+model NoteInteraction {
+  id        String   @id @default(uuid())
+  noteId    String
+  note      Note     @relation(fields: [noteId], references: [id], onDelete: Cascade)
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sessionId String?
+  action    String // "like" or "dislike"
+  createdAt DateTime @default(now())
+
+  @@unique([noteId, userId, sessionId])
 }

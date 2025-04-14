@@ -48,6 +48,11 @@ export type Session = $Result.DefaultSelection<Prisma.$SessionPayload>
  * 
  */
 export type VerificationToken = $Result.DefaultSelection<Prisma.$VerificationTokenPayload>
+/**
+ * Model NoteInteraction
+ * 
+ */
+export type NoteInteraction = $Result.DefaultSelection<Prisma.$NoteInteractionPayload>
 
 /**
  * ##  Prisma Client ʲˢ
@@ -243,6 +248,16 @@ export class PrismaClient<
     * ```
     */
   get verificationToken(): Prisma.VerificationTokenDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.noteInteraction`: Exposes CRUD operations for the **NoteInteraction** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more NoteInteractions
+    * const noteInteractions = await prisma.noteInteraction.findMany()
+    * ```
+    */
+  get noteInteraction(): Prisma.NoteInteractionDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -689,7 +704,8 @@ export namespace Prisma {
     AIUsage: 'AIUsage',
     Account: 'Account',
     Session: 'Session',
-    VerificationToken: 'VerificationToken'
+    VerificationToken: 'VerificationToken',
+    NoteInteraction: 'NoteInteraction'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -708,7 +724,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "note" | "tag" | "aIUsage" | "account" | "session" | "verificationToken"
+      modelProps: "user" | "note" | "tag" | "aIUsage" | "account" | "session" | "verificationToken" | "noteInteraction"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1230,6 +1246,80 @@ export namespace Prisma {
           }
         }
       }
+      NoteInteraction: {
+        payload: Prisma.$NoteInteractionPayload<ExtArgs>
+        fields: Prisma.NoteInteractionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.NoteInteractionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NoteInteractionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.NoteInteractionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NoteInteractionPayload>
+          }
+          findFirst: {
+            args: Prisma.NoteInteractionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NoteInteractionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.NoteInteractionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NoteInteractionPayload>
+          }
+          findMany: {
+            args: Prisma.NoteInteractionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NoteInteractionPayload>[]
+          }
+          create: {
+            args: Prisma.NoteInteractionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NoteInteractionPayload>
+          }
+          createMany: {
+            args: Prisma.NoteInteractionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.NoteInteractionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NoteInteractionPayload>[]
+          }
+          delete: {
+            args: Prisma.NoteInteractionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NoteInteractionPayload>
+          }
+          update: {
+            args: Prisma.NoteInteractionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NoteInteractionPayload>
+          }
+          deleteMany: {
+            args: Prisma.NoteInteractionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.NoteInteractionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.NoteInteractionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NoteInteractionPayload>[]
+          }
+          upsert: {
+            args: Prisma.NoteInteractionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NoteInteractionPayload>
+          }
+          aggregate: {
+            args: Prisma.NoteInteractionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateNoteInteraction>
+          }
+          groupBy: {
+            args: Prisma.NoteInteractionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<NoteInteractionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.NoteInteractionCountArgs<ExtArgs>
+            result: $Utils.Optional<NoteInteractionCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1321,6 +1411,7 @@ export namespace Prisma {
     account?: AccountOmit
     session?: SessionOmit
     verificationToken?: VerificationTokenOmit
+    noteInteraction?: NoteInteractionOmit
   }
 
   /* Types for Logging */
@@ -1420,6 +1511,7 @@ export namespace Prisma {
     notes: number
     tags: number
     aiUsage: number
+    interactions: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -1428,6 +1520,7 @@ export namespace Prisma {
     notes?: boolean | UserCountOutputTypeCountNotesArgs
     tags?: boolean | UserCountOutputTypeCountTagsArgs
     aiUsage?: boolean | UserCountOutputTypeCountAiUsageArgs
+    interactions?: boolean | UserCountOutputTypeCountInteractionsArgs
   }
 
   // Custom InputTypes
@@ -1476,6 +1569,13 @@ export namespace Prisma {
     where?: AIUsageWhereInput
   }
 
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountInteractionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: NoteInteractionWhereInput
+  }
+
 
   /**
    * Count Type NoteCountOutputType
@@ -1483,10 +1583,12 @@ export namespace Prisma {
 
   export type NoteCountOutputType = {
     tags: number
+    interactions: number
   }
 
   export type NoteCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     tags?: boolean | NoteCountOutputTypeCountTagsArgs
+    interactions?: boolean | NoteCountOutputTypeCountInteractionsArgs
   }
 
   // Custom InputTypes
@@ -1505,6 +1607,13 @@ export namespace Prisma {
    */
   export type NoteCountOutputTypeCountTagsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: TagWhereInput
+  }
+
+  /**
+   * NoteCountOutputType without action
+   */
+  export type NoteCountOutputTypeCountInteractionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: NoteInteractionWhereInput
   }
 
 
@@ -1736,6 +1845,7 @@ export namespace Prisma {
     notes?: boolean | User$notesArgs<ExtArgs>
     tags?: boolean | User$tagsArgs<ExtArgs>
     aiUsage?: boolean | User$aiUsageArgs<ExtArgs>
+    interactions?: boolean | User$interactionsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -1779,6 +1889,7 @@ export namespace Prisma {
     notes?: boolean | User$notesArgs<ExtArgs>
     tags?: boolean | User$tagsArgs<ExtArgs>
     aiUsage?: boolean | User$aiUsageArgs<ExtArgs>
+    interactions?: boolean | User$interactionsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -1792,6 +1903,7 @@ export namespace Prisma {
       notes: Prisma.$NotePayload<ExtArgs>[]
       tags: Prisma.$TagPayload<ExtArgs>[]
       aiUsage: Prisma.$AIUsagePayload<ExtArgs>[]
+      interactions: Prisma.$NoteInteractionPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -2201,6 +2313,7 @@ export namespace Prisma {
     notes<T extends User$notesArgs<ExtArgs> = {}>(args?: Subset<T, User$notesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     tags<T extends User$tagsArgs<ExtArgs> = {}>(args?: Subset<T, User$tagsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TagPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     aiUsage<T extends User$aiUsageArgs<ExtArgs> = {}>(args?: Subset<T, User$aiUsageArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AIUsagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    interactions<T extends User$interactionsArgs<ExtArgs> = {}>(args?: Subset<T, User$interactionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NoteInteractionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2746,6 +2859,30 @@ export namespace Prisma {
   }
 
   /**
+   * User.interactions
+   */
+  export type User$interactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NoteInteraction
+     */
+    select?: NoteInteractionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NoteInteraction
+     */
+    omit?: NoteInteractionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NoteInteractionInclude<ExtArgs> | null
+    where?: NoteInteractionWhereInput
+    orderBy?: NoteInteractionOrderByWithRelationInput | NoteInteractionOrderByWithRelationInput[]
+    cursor?: NoteInteractionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: NoteInteractionScalarFieldEnum | NoteInteractionScalarFieldEnum[]
+  }
+
+  /**
    * User without action
    */
   export type UserDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2780,6 +2917,7 @@ export namespace Prisma {
     content: string | null
     isArchived: boolean | null
     isFavorite: boolean | null
+    isPublic: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
     userId: string | null
@@ -2791,6 +2929,7 @@ export namespace Prisma {
     content: string | null
     isArchived: boolean | null
     isFavorite: boolean | null
+    isPublic: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
     userId: string | null
@@ -2802,6 +2941,7 @@ export namespace Prisma {
     content: number
     isArchived: number
     isFavorite: number
+    isPublic: number
     createdAt: number
     updatedAt: number
     userId: number
@@ -2815,6 +2955,7 @@ export namespace Prisma {
     content?: true
     isArchived?: true
     isFavorite?: true
+    isPublic?: true
     createdAt?: true
     updatedAt?: true
     userId?: true
@@ -2826,6 +2967,7 @@ export namespace Prisma {
     content?: true
     isArchived?: true
     isFavorite?: true
+    isPublic?: true
     createdAt?: true
     updatedAt?: true
     userId?: true
@@ -2837,6 +2979,7 @@ export namespace Prisma {
     content?: true
     isArchived?: true
     isFavorite?: true
+    isPublic?: true
     createdAt?: true
     updatedAt?: true
     userId?: true
@@ -2921,6 +3064,7 @@ export namespace Prisma {
     content: string
     isArchived: boolean
     isFavorite: boolean
+    isPublic: boolean
     createdAt: Date
     updatedAt: Date
     userId: string
@@ -2949,11 +3093,13 @@ export namespace Prisma {
     content?: boolean
     isArchived?: boolean
     isFavorite?: boolean
+    isPublic?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     userId?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
     tags?: boolean | Note$tagsArgs<ExtArgs>
+    interactions?: boolean | Note$interactionsArgs<ExtArgs>
     _count?: boolean | NoteCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["note"]>
 
@@ -2963,6 +3109,7 @@ export namespace Prisma {
     content?: boolean
     isArchived?: boolean
     isFavorite?: boolean
+    isPublic?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     userId?: boolean
@@ -2975,6 +3122,7 @@ export namespace Prisma {
     content?: boolean
     isArchived?: boolean
     isFavorite?: boolean
+    isPublic?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     userId?: boolean
@@ -2987,15 +3135,17 @@ export namespace Prisma {
     content?: boolean
     isArchived?: boolean
     isFavorite?: boolean
+    isPublic?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     userId?: boolean
   }
 
-  export type NoteOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "content" | "isArchived" | "isFavorite" | "createdAt" | "updatedAt" | "userId", ExtArgs["result"]["note"]>
+  export type NoteOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "content" | "isArchived" | "isFavorite" | "isPublic" | "createdAt" | "updatedAt" | "userId", ExtArgs["result"]["note"]>
   export type NoteInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
     tags?: boolean | Note$tagsArgs<ExtArgs>
+    interactions?: boolean | Note$interactionsArgs<ExtArgs>
     _count?: boolean | NoteCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type NoteIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -3010,6 +3160,7 @@ export namespace Prisma {
     objects: {
       user: Prisma.$UserPayload<ExtArgs>
       tags: Prisma.$TagPayload<ExtArgs>[]
+      interactions: Prisma.$NoteInteractionPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -3017,6 +3168,7 @@ export namespace Prisma {
       content: string
       isArchived: boolean
       isFavorite: boolean
+      isPublic: boolean
       createdAt: Date
       updatedAt: Date
       userId: string
@@ -3416,6 +3568,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     tags<T extends Note$tagsArgs<ExtArgs> = {}>(args?: Subset<T, Note$tagsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TagPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    interactions<T extends Note$interactionsArgs<ExtArgs> = {}>(args?: Subset<T, Note$interactionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NoteInteractionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3450,6 +3603,7 @@ export namespace Prisma {
     readonly content: FieldRef<"Note", 'String'>
     readonly isArchived: FieldRef<"Note", 'Boolean'>
     readonly isFavorite: FieldRef<"Note", 'Boolean'>
+    readonly isPublic: FieldRef<"Note", 'Boolean'>
     readonly createdAt: FieldRef<"Note", 'DateTime'>
     readonly updatedAt: FieldRef<"Note", 'DateTime'>
     readonly userId: FieldRef<"Note", 'String'>
@@ -3870,6 +4024,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: TagScalarFieldEnum | TagScalarFieldEnum[]
+  }
+
+  /**
+   * Note.interactions
+   */
+  export type Note$interactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NoteInteraction
+     */
+    select?: NoteInteractionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NoteInteraction
+     */
+    omit?: NoteInteractionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NoteInteractionInclude<ExtArgs> | null
+    where?: NoteInteractionWhereInput
+    orderBy?: NoteInteractionOrderByWithRelationInput | NoteInteractionOrderByWithRelationInput[]
+    cursor?: NoteInteractionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: NoteInteractionScalarFieldEnum | NoteInteractionScalarFieldEnum[]
   }
 
   /**
@@ -9256,6 +9434,1104 @@ export namespace Prisma {
 
 
   /**
+   * Model NoteInteraction
+   */
+
+  export type AggregateNoteInteraction = {
+    _count: NoteInteractionCountAggregateOutputType | null
+    _min: NoteInteractionMinAggregateOutputType | null
+    _max: NoteInteractionMaxAggregateOutputType | null
+  }
+
+  export type NoteInteractionMinAggregateOutputType = {
+    id: string | null
+    noteId: string | null
+    userId: string | null
+    sessionId: string | null
+    action: string | null
+    createdAt: Date | null
+  }
+
+  export type NoteInteractionMaxAggregateOutputType = {
+    id: string | null
+    noteId: string | null
+    userId: string | null
+    sessionId: string | null
+    action: string | null
+    createdAt: Date | null
+  }
+
+  export type NoteInteractionCountAggregateOutputType = {
+    id: number
+    noteId: number
+    userId: number
+    sessionId: number
+    action: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type NoteInteractionMinAggregateInputType = {
+    id?: true
+    noteId?: true
+    userId?: true
+    sessionId?: true
+    action?: true
+    createdAt?: true
+  }
+
+  export type NoteInteractionMaxAggregateInputType = {
+    id?: true
+    noteId?: true
+    userId?: true
+    sessionId?: true
+    action?: true
+    createdAt?: true
+  }
+
+  export type NoteInteractionCountAggregateInputType = {
+    id?: true
+    noteId?: true
+    userId?: true
+    sessionId?: true
+    action?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type NoteInteractionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which NoteInteraction to aggregate.
+     */
+    where?: NoteInteractionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of NoteInteractions to fetch.
+     */
+    orderBy?: NoteInteractionOrderByWithRelationInput | NoteInteractionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: NoteInteractionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` NoteInteractions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` NoteInteractions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned NoteInteractions
+    **/
+    _count?: true | NoteInteractionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: NoteInteractionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: NoteInteractionMaxAggregateInputType
+  }
+
+  export type GetNoteInteractionAggregateType<T extends NoteInteractionAggregateArgs> = {
+        [P in keyof T & keyof AggregateNoteInteraction]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateNoteInteraction[P]>
+      : GetScalarType<T[P], AggregateNoteInteraction[P]>
+  }
+
+
+
+
+  export type NoteInteractionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: NoteInteractionWhereInput
+    orderBy?: NoteInteractionOrderByWithAggregationInput | NoteInteractionOrderByWithAggregationInput[]
+    by: NoteInteractionScalarFieldEnum[] | NoteInteractionScalarFieldEnum
+    having?: NoteInteractionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: NoteInteractionCountAggregateInputType | true
+    _min?: NoteInteractionMinAggregateInputType
+    _max?: NoteInteractionMaxAggregateInputType
+  }
+
+  export type NoteInteractionGroupByOutputType = {
+    id: string
+    noteId: string
+    userId: string | null
+    sessionId: string | null
+    action: string
+    createdAt: Date
+    _count: NoteInteractionCountAggregateOutputType | null
+    _min: NoteInteractionMinAggregateOutputType | null
+    _max: NoteInteractionMaxAggregateOutputType | null
+  }
+
+  type GetNoteInteractionGroupByPayload<T extends NoteInteractionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<NoteInteractionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof NoteInteractionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], NoteInteractionGroupByOutputType[P]>
+            : GetScalarType<T[P], NoteInteractionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type NoteInteractionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    noteId?: boolean
+    userId?: boolean
+    sessionId?: boolean
+    action?: boolean
+    createdAt?: boolean
+    note?: boolean | NoteDefaultArgs<ExtArgs>
+    user?: boolean | NoteInteraction$userArgs<ExtArgs>
+  }, ExtArgs["result"]["noteInteraction"]>
+
+  export type NoteInteractionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    noteId?: boolean
+    userId?: boolean
+    sessionId?: boolean
+    action?: boolean
+    createdAt?: boolean
+    note?: boolean | NoteDefaultArgs<ExtArgs>
+    user?: boolean | NoteInteraction$userArgs<ExtArgs>
+  }, ExtArgs["result"]["noteInteraction"]>
+
+  export type NoteInteractionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    noteId?: boolean
+    userId?: boolean
+    sessionId?: boolean
+    action?: boolean
+    createdAt?: boolean
+    note?: boolean | NoteDefaultArgs<ExtArgs>
+    user?: boolean | NoteInteraction$userArgs<ExtArgs>
+  }, ExtArgs["result"]["noteInteraction"]>
+
+  export type NoteInteractionSelectScalar = {
+    id?: boolean
+    noteId?: boolean
+    userId?: boolean
+    sessionId?: boolean
+    action?: boolean
+    createdAt?: boolean
+  }
+
+  export type NoteInteractionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "noteId" | "userId" | "sessionId" | "action" | "createdAt", ExtArgs["result"]["noteInteraction"]>
+  export type NoteInteractionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    note?: boolean | NoteDefaultArgs<ExtArgs>
+    user?: boolean | NoteInteraction$userArgs<ExtArgs>
+  }
+  export type NoteInteractionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    note?: boolean | NoteDefaultArgs<ExtArgs>
+    user?: boolean | NoteInteraction$userArgs<ExtArgs>
+  }
+  export type NoteInteractionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    note?: boolean | NoteDefaultArgs<ExtArgs>
+    user?: boolean | NoteInteraction$userArgs<ExtArgs>
+  }
+
+  export type $NoteInteractionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "NoteInteraction"
+    objects: {
+      note: Prisma.$NotePayload<ExtArgs>
+      user: Prisma.$UserPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      noteId: string
+      userId: string | null
+      sessionId: string | null
+      action: string
+      createdAt: Date
+    }, ExtArgs["result"]["noteInteraction"]>
+    composites: {}
+  }
+
+  type NoteInteractionGetPayload<S extends boolean | null | undefined | NoteInteractionDefaultArgs> = $Result.GetResult<Prisma.$NoteInteractionPayload, S>
+
+  type NoteInteractionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<NoteInteractionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: NoteInteractionCountAggregateInputType | true
+    }
+
+  export interface NoteInteractionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['NoteInteraction'], meta: { name: 'NoteInteraction' } }
+    /**
+     * Find zero or one NoteInteraction that matches the filter.
+     * @param {NoteInteractionFindUniqueArgs} args - Arguments to find a NoteInteraction
+     * @example
+     * // Get one NoteInteraction
+     * const noteInteraction = await prisma.noteInteraction.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends NoteInteractionFindUniqueArgs>(args: SelectSubset<T, NoteInteractionFindUniqueArgs<ExtArgs>>): Prisma__NoteInteractionClient<$Result.GetResult<Prisma.$NoteInteractionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one NoteInteraction that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {NoteInteractionFindUniqueOrThrowArgs} args - Arguments to find a NoteInteraction
+     * @example
+     * // Get one NoteInteraction
+     * const noteInteraction = await prisma.noteInteraction.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends NoteInteractionFindUniqueOrThrowArgs>(args: SelectSubset<T, NoteInteractionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__NoteInteractionClient<$Result.GetResult<Prisma.$NoteInteractionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first NoteInteraction that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NoteInteractionFindFirstArgs} args - Arguments to find a NoteInteraction
+     * @example
+     * // Get one NoteInteraction
+     * const noteInteraction = await prisma.noteInteraction.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends NoteInteractionFindFirstArgs>(args?: SelectSubset<T, NoteInteractionFindFirstArgs<ExtArgs>>): Prisma__NoteInteractionClient<$Result.GetResult<Prisma.$NoteInteractionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first NoteInteraction that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NoteInteractionFindFirstOrThrowArgs} args - Arguments to find a NoteInteraction
+     * @example
+     * // Get one NoteInteraction
+     * const noteInteraction = await prisma.noteInteraction.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends NoteInteractionFindFirstOrThrowArgs>(args?: SelectSubset<T, NoteInteractionFindFirstOrThrowArgs<ExtArgs>>): Prisma__NoteInteractionClient<$Result.GetResult<Prisma.$NoteInteractionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more NoteInteractions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NoteInteractionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all NoteInteractions
+     * const noteInteractions = await prisma.noteInteraction.findMany()
+     * 
+     * // Get first 10 NoteInteractions
+     * const noteInteractions = await prisma.noteInteraction.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const noteInteractionWithIdOnly = await prisma.noteInteraction.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends NoteInteractionFindManyArgs>(args?: SelectSubset<T, NoteInteractionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NoteInteractionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a NoteInteraction.
+     * @param {NoteInteractionCreateArgs} args - Arguments to create a NoteInteraction.
+     * @example
+     * // Create one NoteInteraction
+     * const NoteInteraction = await prisma.noteInteraction.create({
+     *   data: {
+     *     // ... data to create a NoteInteraction
+     *   }
+     * })
+     * 
+     */
+    create<T extends NoteInteractionCreateArgs>(args: SelectSubset<T, NoteInteractionCreateArgs<ExtArgs>>): Prisma__NoteInteractionClient<$Result.GetResult<Prisma.$NoteInteractionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many NoteInteractions.
+     * @param {NoteInteractionCreateManyArgs} args - Arguments to create many NoteInteractions.
+     * @example
+     * // Create many NoteInteractions
+     * const noteInteraction = await prisma.noteInteraction.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends NoteInteractionCreateManyArgs>(args?: SelectSubset<T, NoteInteractionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many NoteInteractions and returns the data saved in the database.
+     * @param {NoteInteractionCreateManyAndReturnArgs} args - Arguments to create many NoteInteractions.
+     * @example
+     * // Create many NoteInteractions
+     * const noteInteraction = await prisma.noteInteraction.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many NoteInteractions and only return the `id`
+     * const noteInteractionWithIdOnly = await prisma.noteInteraction.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends NoteInteractionCreateManyAndReturnArgs>(args?: SelectSubset<T, NoteInteractionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NoteInteractionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a NoteInteraction.
+     * @param {NoteInteractionDeleteArgs} args - Arguments to delete one NoteInteraction.
+     * @example
+     * // Delete one NoteInteraction
+     * const NoteInteraction = await prisma.noteInteraction.delete({
+     *   where: {
+     *     // ... filter to delete one NoteInteraction
+     *   }
+     * })
+     * 
+     */
+    delete<T extends NoteInteractionDeleteArgs>(args: SelectSubset<T, NoteInteractionDeleteArgs<ExtArgs>>): Prisma__NoteInteractionClient<$Result.GetResult<Prisma.$NoteInteractionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one NoteInteraction.
+     * @param {NoteInteractionUpdateArgs} args - Arguments to update one NoteInteraction.
+     * @example
+     * // Update one NoteInteraction
+     * const noteInteraction = await prisma.noteInteraction.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends NoteInteractionUpdateArgs>(args: SelectSubset<T, NoteInteractionUpdateArgs<ExtArgs>>): Prisma__NoteInteractionClient<$Result.GetResult<Prisma.$NoteInteractionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more NoteInteractions.
+     * @param {NoteInteractionDeleteManyArgs} args - Arguments to filter NoteInteractions to delete.
+     * @example
+     * // Delete a few NoteInteractions
+     * const { count } = await prisma.noteInteraction.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends NoteInteractionDeleteManyArgs>(args?: SelectSubset<T, NoteInteractionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more NoteInteractions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NoteInteractionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many NoteInteractions
+     * const noteInteraction = await prisma.noteInteraction.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends NoteInteractionUpdateManyArgs>(args: SelectSubset<T, NoteInteractionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more NoteInteractions and returns the data updated in the database.
+     * @param {NoteInteractionUpdateManyAndReturnArgs} args - Arguments to update many NoteInteractions.
+     * @example
+     * // Update many NoteInteractions
+     * const noteInteraction = await prisma.noteInteraction.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more NoteInteractions and only return the `id`
+     * const noteInteractionWithIdOnly = await prisma.noteInteraction.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends NoteInteractionUpdateManyAndReturnArgs>(args: SelectSubset<T, NoteInteractionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NoteInteractionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one NoteInteraction.
+     * @param {NoteInteractionUpsertArgs} args - Arguments to update or create a NoteInteraction.
+     * @example
+     * // Update or create a NoteInteraction
+     * const noteInteraction = await prisma.noteInteraction.upsert({
+     *   create: {
+     *     // ... data to create a NoteInteraction
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the NoteInteraction we want to update
+     *   }
+     * })
+     */
+    upsert<T extends NoteInteractionUpsertArgs>(args: SelectSubset<T, NoteInteractionUpsertArgs<ExtArgs>>): Prisma__NoteInteractionClient<$Result.GetResult<Prisma.$NoteInteractionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of NoteInteractions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NoteInteractionCountArgs} args - Arguments to filter NoteInteractions to count.
+     * @example
+     * // Count the number of NoteInteractions
+     * const count = await prisma.noteInteraction.count({
+     *   where: {
+     *     // ... the filter for the NoteInteractions we want to count
+     *   }
+     * })
+    **/
+    count<T extends NoteInteractionCountArgs>(
+      args?: Subset<T, NoteInteractionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], NoteInteractionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a NoteInteraction.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NoteInteractionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends NoteInteractionAggregateArgs>(args: Subset<T, NoteInteractionAggregateArgs>): Prisma.PrismaPromise<GetNoteInteractionAggregateType<T>>
+
+    /**
+     * Group by NoteInteraction.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NoteInteractionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends NoteInteractionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: NoteInteractionGroupByArgs['orderBy'] }
+        : { orderBy?: NoteInteractionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, NoteInteractionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetNoteInteractionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the NoteInteraction model
+   */
+  readonly fields: NoteInteractionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for NoteInteraction.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__NoteInteractionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    note<T extends NoteDefaultArgs<ExtArgs> = {}>(args?: Subset<T, NoteDefaultArgs<ExtArgs>>): Prisma__NoteClient<$Result.GetResult<Prisma.$NotePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    user<T extends NoteInteraction$userArgs<ExtArgs> = {}>(args?: Subset<T, NoteInteraction$userArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the NoteInteraction model
+   */
+  interface NoteInteractionFieldRefs {
+    readonly id: FieldRef<"NoteInteraction", 'String'>
+    readonly noteId: FieldRef<"NoteInteraction", 'String'>
+    readonly userId: FieldRef<"NoteInteraction", 'String'>
+    readonly sessionId: FieldRef<"NoteInteraction", 'String'>
+    readonly action: FieldRef<"NoteInteraction", 'String'>
+    readonly createdAt: FieldRef<"NoteInteraction", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * NoteInteraction findUnique
+   */
+  export type NoteInteractionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NoteInteraction
+     */
+    select?: NoteInteractionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NoteInteraction
+     */
+    omit?: NoteInteractionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NoteInteractionInclude<ExtArgs> | null
+    /**
+     * Filter, which NoteInteraction to fetch.
+     */
+    where: NoteInteractionWhereUniqueInput
+  }
+
+  /**
+   * NoteInteraction findUniqueOrThrow
+   */
+  export type NoteInteractionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NoteInteraction
+     */
+    select?: NoteInteractionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NoteInteraction
+     */
+    omit?: NoteInteractionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NoteInteractionInclude<ExtArgs> | null
+    /**
+     * Filter, which NoteInteraction to fetch.
+     */
+    where: NoteInteractionWhereUniqueInput
+  }
+
+  /**
+   * NoteInteraction findFirst
+   */
+  export type NoteInteractionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NoteInteraction
+     */
+    select?: NoteInteractionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NoteInteraction
+     */
+    omit?: NoteInteractionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NoteInteractionInclude<ExtArgs> | null
+    /**
+     * Filter, which NoteInteraction to fetch.
+     */
+    where?: NoteInteractionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of NoteInteractions to fetch.
+     */
+    orderBy?: NoteInteractionOrderByWithRelationInput | NoteInteractionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for NoteInteractions.
+     */
+    cursor?: NoteInteractionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` NoteInteractions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` NoteInteractions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of NoteInteractions.
+     */
+    distinct?: NoteInteractionScalarFieldEnum | NoteInteractionScalarFieldEnum[]
+  }
+
+  /**
+   * NoteInteraction findFirstOrThrow
+   */
+  export type NoteInteractionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NoteInteraction
+     */
+    select?: NoteInteractionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NoteInteraction
+     */
+    omit?: NoteInteractionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NoteInteractionInclude<ExtArgs> | null
+    /**
+     * Filter, which NoteInteraction to fetch.
+     */
+    where?: NoteInteractionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of NoteInteractions to fetch.
+     */
+    orderBy?: NoteInteractionOrderByWithRelationInput | NoteInteractionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for NoteInteractions.
+     */
+    cursor?: NoteInteractionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` NoteInteractions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` NoteInteractions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of NoteInteractions.
+     */
+    distinct?: NoteInteractionScalarFieldEnum | NoteInteractionScalarFieldEnum[]
+  }
+
+  /**
+   * NoteInteraction findMany
+   */
+  export type NoteInteractionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NoteInteraction
+     */
+    select?: NoteInteractionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NoteInteraction
+     */
+    omit?: NoteInteractionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NoteInteractionInclude<ExtArgs> | null
+    /**
+     * Filter, which NoteInteractions to fetch.
+     */
+    where?: NoteInteractionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of NoteInteractions to fetch.
+     */
+    orderBy?: NoteInteractionOrderByWithRelationInput | NoteInteractionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing NoteInteractions.
+     */
+    cursor?: NoteInteractionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` NoteInteractions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` NoteInteractions.
+     */
+    skip?: number
+    distinct?: NoteInteractionScalarFieldEnum | NoteInteractionScalarFieldEnum[]
+  }
+
+  /**
+   * NoteInteraction create
+   */
+  export type NoteInteractionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NoteInteraction
+     */
+    select?: NoteInteractionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NoteInteraction
+     */
+    omit?: NoteInteractionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NoteInteractionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a NoteInteraction.
+     */
+    data: XOR<NoteInteractionCreateInput, NoteInteractionUncheckedCreateInput>
+  }
+
+  /**
+   * NoteInteraction createMany
+   */
+  export type NoteInteractionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many NoteInteractions.
+     */
+    data: NoteInteractionCreateManyInput | NoteInteractionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * NoteInteraction createManyAndReturn
+   */
+  export type NoteInteractionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NoteInteraction
+     */
+    select?: NoteInteractionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the NoteInteraction
+     */
+    omit?: NoteInteractionOmit<ExtArgs> | null
+    /**
+     * The data used to create many NoteInteractions.
+     */
+    data: NoteInteractionCreateManyInput | NoteInteractionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NoteInteractionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * NoteInteraction update
+   */
+  export type NoteInteractionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NoteInteraction
+     */
+    select?: NoteInteractionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NoteInteraction
+     */
+    omit?: NoteInteractionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NoteInteractionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a NoteInteraction.
+     */
+    data: XOR<NoteInteractionUpdateInput, NoteInteractionUncheckedUpdateInput>
+    /**
+     * Choose, which NoteInteraction to update.
+     */
+    where: NoteInteractionWhereUniqueInput
+  }
+
+  /**
+   * NoteInteraction updateMany
+   */
+  export type NoteInteractionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update NoteInteractions.
+     */
+    data: XOR<NoteInteractionUpdateManyMutationInput, NoteInteractionUncheckedUpdateManyInput>
+    /**
+     * Filter which NoteInteractions to update
+     */
+    where?: NoteInteractionWhereInput
+    /**
+     * Limit how many NoteInteractions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * NoteInteraction updateManyAndReturn
+   */
+  export type NoteInteractionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NoteInteraction
+     */
+    select?: NoteInteractionSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the NoteInteraction
+     */
+    omit?: NoteInteractionOmit<ExtArgs> | null
+    /**
+     * The data used to update NoteInteractions.
+     */
+    data: XOR<NoteInteractionUpdateManyMutationInput, NoteInteractionUncheckedUpdateManyInput>
+    /**
+     * Filter which NoteInteractions to update
+     */
+    where?: NoteInteractionWhereInput
+    /**
+     * Limit how many NoteInteractions to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NoteInteractionIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * NoteInteraction upsert
+   */
+  export type NoteInteractionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NoteInteraction
+     */
+    select?: NoteInteractionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NoteInteraction
+     */
+    omit?: NoteInteractionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NoteInteractionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the NoteInteraction to update in case it exists.
+     */
+    where: NoteInteractionWhereUniqueInput
+    /**
+     * In case the NoteInteraction found by the `where` argument doesn't exist, create a new NoteInteraction with this data.
+     */
+    create: XOR<NoteInteractionCreateInput, NoteInteractionUncheckedCreateInput>
+    /**
+     * In case the NoteInteraction was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<NoteInteractionUpdateInput, NoteInteractionUncheckedUpdateInput>
+  }
+
+  /**
+   * NoteInteraction delete
+   */
+  export type NoteInteractionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NoteInteraction
+     */
+    select?: NoteInteractionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NoteInteraction
+     */
+    omit?: NoteInteractionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NoteInteractionInclude<ExtArgs> | null
+    /**
+     * Filter which NoteInteraction to delete.
+     */
+    where: NoteInteractionWhereUniqueInput
+  }
+
+  /**
+   * NoteInteraction deleteMany
+   */
+  export type NoteInteractionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which NoteInteractions to delete
+     */
+    where?: NoteInteractionWhereInput
+    /**
+     * Limit how many NoteInteractions to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * NoteInteraction.user
+   */
+  export type NoteInteraction$userArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+  }
+
+  /**
+   * NoteInteraction without action
+   */
+  export type NoteInteractionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NoteInteraction
+     */
+    select?: NoteInteractionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NoteInteraction
+     */
+    omit?: NoteInteractionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NoteInteractionInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -9289,6 +10565,7 @@ export namespace Prisma {
     content: 'content',
     isArchived: 'isArchived',
     isFavorite: 'isFavorite',
+    isPublic: 'isPublic',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt',
     userId: 'userId'
@@ -9353,6 +10630,18 @@ export namespace Prisma {
   };
 
   export type VerificationTokenScalarFieldEnum = (typeof VerificationTokenScalarFieldEnum)[keyof typeof VerificationTokenScalarFieldEnum]
+
+
+  export const NoteInteractionScalarFieldEnum: {
+    id: 'id',
+    noteId: 'noteId',
+    userId: 'userId',
+    sessionId: 'sessionId',
+    action: 'action',
+    createdAt: 'createdAt'
+  };
+
+  export type NoteInteractionScalarFieldEnum = (typeof NoteInteractionScalarFieldEnum)[keyof typeof NoteInteractionScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -9467,6 +10756,7 @@ export namespace Prisma {
     notes?: NoteListRelationFilter
     tags?: TagListRelationFilter
     aiUsage?: AIUsageListRelationFilter
+    interactions?: NoteInteractionListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -9483,6 +10773,7 @@ export namespace Prisma {
     notes?: NoteOrderByRelationAggregateInput
     tags?: TagOrderByRelationAggregateInput
     aiUsage?: AIUsageOrderByRelationAggregateInput
+    interactions?: NoteInteractionOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -9502,6 +10793,7 @@ export namespace Prisma {
     notes?: NoteListRelationFilter
     tags?: TagListRelationFilter
     aiUsage?: AIUsageListRelationFilter
+    interactions?: NoteInteractionListRelationFilter
   }, "id" | "email">
 
   export type UserOrderByWithAggregationInput = {
@@ -9541,11 +10833,13 @@ export namespace Prisma {
     content?: StringFilter<"Note"> | string
     isArchived?: BoolFilter<"Note"> | boolean
     isFavorite?: BoolFilter<"Note"> | boolean
+    isPublic?: BoolFilter<"Note"> | boolean
     createdAt?: DateTimeFilter<"Note"> | Date | string
     updatedAt?: DateTimeFilter<"Note"> | Date | string
     userId?: StringFilter<"Note"> | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
     tags?: TagListRelationFilter
+    interactions?: NoteInteractionListRelationFilter
   }
 
   export type NoteOrderByWithRelationInput = {
@@ -9554,11 +10848,13 @@ export namespace Prisma {
     content?: SortOrder
     isArchived?: SortOrder
     isFavorite?: SortOrder
+    isPublic?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     userId?: SortOrder
     user?: UserOrderByWithRelationInput
     tags?: TagOrderByRelationAggregateInput
+    interactions?: NoteInteractionOrderByRelationAggregateInput
   }
 
   export type NoteWhereUniqueInput = Prisma.AtLeast<{
@@ -9570,11 +10866,13 @@ export namespace Prisma {
     content?: StringFilter<"Note"> | string
     isArchived?: BoolFilter<"Note"> | boolean
     isFavorite?: BoolFilter<"Note"> | boolean
+    isPublic?: BoolFilter<"Note"> | boolean
     createdAt?: DateTimeFilter<"Note"> | Date | string
     updatedAt?: DateTimeFilter<"Note"> | Date | string
     userId?: StringFilter<"Note"> | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
     tags?: TagListRelationFilter
+    interactions?: NoteInteractionListRelationFilter
   }, "id">
 
   export type NoteOrderByWithAggregationInput = {
@@ -9583,6 +10881,7 @@ export namespace Prisma {
     content?: SortOrder
     isArchived?: SortOrder
     isFavorite?: SortOrder
+    isPublic?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     userId?: SortOrder
@@ -9600,6 +10899,7 @@ export namespace Prisma {
     content?: StringWithAggregatesFilter<"Note"> | string
     isArchived?: BoolWithAggregatesFilter<"Note"> | boolean
     isFavorite?: BoolWithAggregatesFilter<"Note"> | boolean
+    isPublic?: BoolWithAggregatesFilter<"Note"> | boolean
     createdAt?: DateTimeWithAggregatesFilter<"Note"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Note"> | Date | string
     userId?: StringWithAggregatesFilter<"Note"> | string
@@ -9901,6 +11201,70 @@ export namespace Prisma {
     expires?: DateTimeWithAggregatesFilter<"VerificationToken"> | Date | string
   }
 
+  export type NoteInteractionWhereInput = {
+    AND?: NoteInteractionWhereInput | NoteInteractionWhereInput[]
+    OR?: NoteInteractionWhereInput[]
+    NOT?: NoteInteractionWhereInput | NoteInteractionWhereInput[]
+    id?: StringFilter<"NoteInteraction"> | string
+    noteId?: StringFilter<"NoteInteraction"> | string
+    userId?: StringNullableFilter<"NoteInteraction"> | string | null
+    sessionId?: StringNullableFilter<"NoteInteraction"> | string | null
+    action?: StringFilter<"NoteInteraction"> | string
+    createdAt?: DateTimeFilter<"NoteInteraction"> | Date | string
+    note?: XOR<NoteScalarRelationFilter, NoteWhereInput>
+    user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+  }
+
+  export type NoteInteractionOrderByWithRelationInput = {
+    id?: SortOrder
+    noteId?: SortOrder
+    userId?: SortOrderInput | SortOrder
+    sessionId?: SortOrderInput | SortOrder
+    action?: SortOrder
+    createdAt?: SortOrder
+    note?: NoteOrderByWithRelationInput
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type NoteInteractionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    noteId_userId_sessionId?: NoteInteractionNoteIdUserIdSessionIdCompoundUniqueInput
+    AND?: NoteInteractionWhereInput | NoteInteractionWhereInput[]
+    OR?: NoteInteractionWhereInput[]
+    NOT?: NoteInteractionWhereInput | NoteInteractionWhereInput[]
+    noteId?: StringFilter<"NoteInteraction"> | string
+    userId?: StringNullableFilter<"NoteInteraction"> | string | null
+    sessionId?: StringNullableFilter<"NoteInteraction"> | string | null
+    action?: StringFilter<"NoteInteraction"> | string
+    createdAt?: DateTimeFilter<"NoteInteraction"> | Date | string
+    note?: XOR<NoteScalarRelationFilter, NoteWhereInput>
+    user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+  }, "id" | "noteId_userId_sessionId">
+
+  export type NoteInteractionOrderByWithAggregationInput = {
+    id?: SortOrder
+    noteId?: SortOrder
+    userId?: SortOrderInput | SortOrder
+    sessionId?: SortOrderInput | SortOrder
+    action?: SortOrder
+    createdAt?: SortOrder
+    _count?: NoteInteractionCountOrderByAggregateInput
+    _max?: NoteInteractionMaxOrderByAggregateInput
+    _min?: NoteInteractionMinOrderByAggregateInput
+  }
+
+  export type NoteInteractionScalarWhereWithAggregatesInput = {
+    AND?: NoteInteractionScalarWhereWithAggregatesInput | NoteInteractionScalarWhereWithAggregatesInput[]
+    OR?: NoteInteractionScalarWhereWithAggregatesInput[]
+    NOT?: NoteInteractionScalarWhereWithAggregatesInput | NoteInteractionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"NoteInteraction"> | string
+    noteId?: StringWithAggregatesFilter<"NoteInteraction"> | string
+    userId?: StringNullableWithAggregatesFilter<"NoteInteraction"> | string | null
+    sessionId?: StringNullableWithAggregatesFilter<"NoteInteraction"> | string | null
+    action?: StringWithAggregatesFilter<"NoteInteraction"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"NoteInteraction"> | Date | string
+  }
+
   export type UserCreateInput = {
     id?: string
     email?: string | null
@@ -9915,6 +11279,7 @@ export namespace Prisma {
     notes?: NoteCreateNestedManyWithoutUserInput
     tags?: TagCreateNestedManyWithoutUserInput
     aiUsage?: AIUsageCreateNestedManyWithoutUserInput
+    interactions?: NoteInteractionCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -9931,6 +11296,7 @@ export namespace Prisma {
     notes?: NoteUncheckedCreateNestedManyWithoutUserInput
     tags?: TagUncheckedCreateNestedManyWithoutUserInput
     aiUsage?: AIUsageUncheckedCreateNestedManyWithoutUserInput
+    interactions?: NoteInteractionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserUpdateInput = {
@@ -9947,6 +11313,7 @@ export namespace Prisma {
     notes?: NoteUpdateManyWithoutUserNestedInput
     tags?: TagUpdateManyWithoutUserNestedInput
     aiUsage?: AIUsageUpdateManyWithoutUserNestedInput
+    interactions?: NoteInteractionUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -9963,6 +11330,7 @@ export namespace Prisma {
     notes?: NoteUncheckedUpdateManyWithoutUserNestedInput
     tags?: TagUncheckedUpdateManyWithoutUserNestedInput
     aiUsage?: AIUsageUncheckedUpdateManyWithoutUserNestedInput
+    interactions?: NoteInteractionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -10004,10 +11372,12 @@ export namespace Prisma {
     content: string
     isArchived?: boolean
     isFavorite?: boolean
+    isPublic?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutNotesInput
     tags?: TagCreateNestedManyWithoutNotesInput
+    interactions?: NoteInteractionCreateNestedManyWithoutNoteInput
   }
 
   export type NoteUncheckedCreateInput = {
@@ -10016,10 +11386,12 @@ export namespace Prisma {
     content: string
     isArchived?: boolean
     isFavorite?: boolean
+    isPublic?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     userId: string
     tags?: TagUncheckedCreateNestedManyWithoutNotesInput
+    interactions?: NoteInteractionUncheckedCreateNestedManyWithoutNoteInput
   }
 
   export type NoteUpdateInput = {
@@ -10028,10 +11400,12 @@ export namespace Prisma {
     content?: StringFieldUpdateOperationsInput | string
     isArchived?: BoolFieldUpdateOperationsInput | boolean
     isFavorite?: BoolFieldUpdateOperationsInput | boolean
+    isPublic?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutNotesNestedInput
     tags?: TagUpdateManyWithoutNotesNestedInput
+    interactions?: NoteInteractionUpdateManyWithoutNoteNestedInput
   }
 
   export type NoteUncheckedUpdateInput = {
@@ -10040,10 +11414,12 @@ export namespace Prisma {
     content?: StringFieldUpdateOperationsInput | string
     isArchived?: BoolFieldUpdateOperationsInput | boolean
     isFavorite?: BoolFieldUpdateOperationsInput | boolean
+    isPublic?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     userId?: StringFieldUpdateOperationsInput | string
     tags?: TagUncheckedUpdateManyWithoutNotesNestedInput
+    interactions?: NoteInteractionUncheckedUpdateManyWithoutNoteNestedInput
   }
 
   export type NoteCreateManyInput = {
@@ -10052,6 +11428,7 @@ export namespace Prisma {
     content: string
     isArchived?: boolean
     isFavorite?: boolean
+    isPublic?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     userId: string
@@ -10063,6 +11440,7 @@ export namespace Prisma {
     content?: StringFieldUpdateOperationsInput | string
     isArchived?: BoolFieldUpdateOperationsInput | boolean
     isFavorite?: BoolFieldUpdateOperationsInput | boolean
+    isPublic?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -10073,6 +11451,7 @@ export namespace Prisma {
     content?: StringFieldUpdateOperationsInput | string
     isArchived?: BoolFieldUpdateOperationsInput | boolean
     isFavorite?: BoolFieldUpdateOperationsInput | boolean
+    isPublic?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     userId?: StringFieldUpdateOperationsInput | string
@@ -10379,6 +11758,67 @@ export namespace Prisma {
     expires?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type NoteInteractionCreateInput = {
+    id?: string
+    sessionId?: string | null
+    action: string
+    createdAt?: Date | string
+    note: NoteCreateNestedOneWithoutInteractionsInput
+    user?: UserCreateNestedOneWithoutInteractionsInput
+  }
+
+  export type NoteInteractionUncheckedCreateInput = {
+    id?: string
+    noteId: string
+    userId?: string | null
+    sessionId?: string | null
+    action: string
+    createdAt?: Date | string
+  }
+
+  export type NoteInteractionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    action?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    note?: NoteUpdateOneRequiredWithoutInteractionsNestedInput
+    user?: UserUpdateOneWithoutInteractionsNestedInput
+  }
+
+  export type NoteInteractionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    noteId?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    sessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    action?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NoteInteractionCreateManyInput = {
+    id?: string
+    noteId: string
+    userId?: string | null
+    sessionId?: string | null
+    action: string
+    createdAt?: Date | string
+  }
+
+  export type NoteInteractionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    action?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NoteInteractionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    noteId?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    sessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    action?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -10461,6 +11901,12 @@ export namespace Prisma {
     none?: AIUsageWhereInput
   }
 
+  export type NoteInteractionListRelationFilter = {
+    every?: NoteInteractionWhereInput
+    some?: NoteInteractionWhereInput
+    none?: NoteInteractionWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -10483,6 +11929,10 @@ export namespace Prisma {
   }
 
   export type AIUsageOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type NoteInteractionOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -10599,6 +12049,7 @@ export namespace Prisma {
     content?: SortOrder
     isArchived?: SortOrder
     isFavorite?: SortOrder
+    isPublic?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     userId?: SortOrder
@@ -10610,6 +12061,7 @@ export namespace Prisma {
     content?: SortOrder
     isArchived?: SortOrder
     isFavorite?: SortOrder
+    isPublic?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     userId?: SortOrder
@@ -10621,6 +12073,7 @@ export namespace Prisma {
     content?: SortOrder
     isArchived?: SortOrder
     isFavorite?: SortOrder
+    isPublic?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     userId?: SortOrder
@@ -10843,6 +12296,49 @@ export namespace Prisma {
     expires?: SortOrder
   }
 
+  export type NoteScalarRelationFilter = {
+    is?: NoteWhereInput
+    isNot?: NoteWhereInput
+  }
+
+  export type UserNullableScalarRelationFilter = {
+    is?: UserWhereInput | null
+    isNot?: UserWhereInput | null
+  }
+
+  export type NoteInteractionNoteIdUserIdSessionIdCompoundUniqueInput = {
+    noteId: string
+    userId: string
+    sessionId: string
+  }
+
+  export type NoteInteractionCountOrderByAggregateInput = {
+    id?: SortOrder
+    noteId?: SortOrder
+    userId?: SortOrder
+    sessionId?: SortOrder
+    action?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type NoteInteractionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    noteId?: SortOrder
+    userId?: SortOrder
+    sessionId?: SortOrder
+    action?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type NoteInteractionMinOrderByAggregateInput = {
+    id?: SortOrder
+    noteId?: SortOrder
+    userId?: SortOrder
+    sessionId?: SortOrder
+    action?: SortOrder
+    createdAt?: SortOrder
+  }
+
   export type AccountCreateNestedManyWithoutUserInput = {
     create?: XOR<AccountCreateWithoutUserInput, AccountUncheckedCreateWithoutUserInput> | AccountCreateWithoutUserInput[] | AccountUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AccountCreateOrConnectWithoutUserInput | AccountCreateOrConnectWithoutUserInput[]
@@ -10878,6 +12374,13 @@ export namespace Prisma {
     connect?: AIUsageWhereUniqueInput | AIUsageWhereUniqueInput[]
   }
 
+  export type NoteInteractionCreateNestedManyWithoutUserInput = {
+    create?: XOR<NoteInteractionCreateWithoutUserInput, NoteInteractionUncheckedCreateWithoutUserInput> | NoteInteractionCreateWithoutUserInput[] | NoteInteractionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: NoteInteractionCreateOrConnectWithoutUserInput | NoteInteractionCreateOrConnectWithoutUserInput[]
+    createMany?: NoteInteractionCreateManyUserInputEnvelope
+    connect?: NoteInteractionWhereUniqueInput | NoteInteractionWhereUniqueInput[]
+  }
+
   export type AccountUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<AccountCreateWithoutUserInput, AccountUncheckedCreateWithoutUserInput> | AccountCreateWithoutUserInput[] | AccountUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AccountCreateOrConnectWithoutUserInput | AccountCreateOrConnectWithoutUserInput[]
@@ -10911,6 +12414,13 @@ export namespace Prisma {
     connectOrCreate?: AIUsageCreateOrConnectWithoutUserInput | AIUsageCreateOrConnectWithoutUserInput[]
     createMany?: AIUsageCreateManyUserInputEnvelope
     connect?: AIUsageWhereUniqueInput | AIUsageWhereUniqueInput[]
+  }
+
+  export type NoteInteractionUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<NoteInteractionCreateWithoutUserInput, NoteInteractionUncheckedCreateWithoutUserInput> | NoteInteractionCreateWithoutUserInput[] | NoteInteractionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: NoteInteractionCreateOrConnectWithoutUserInput | NoteInteractionCreateOrConnectWithoutUserInput[]
+    createMany?: NoteInteractionCreateManyUserInputEnvelope
+    connect?: NoteInteractionWhereUniqueInput | NoteInteractionWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -10999,6 +12509,20 @@ export namespace Prisma {
     deleteMany?: AIUsageScalarWhereInput | AIUsageScalarWhereInput[]
   }
 
+  export type NoteInteractionUpdateManyWithoutUserNestedInput = {
+    create?: XOR<NoteInteractionCreateWithoutUserInput, NoteInteractionUncheckedCreateWithoutUserInput> | NoteInteractionCreateWithoutUserInput[] | NoteInteractionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: NoteInteractionCreateOrConnectWithoutUserInput | NoteInteractionCreateOrConnectWithoutUserInput[]
+    upsert?: NoteInteractionUpsertWithWhereUniqueWithoutUserInput | NoteInteractionUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: NoteInteractionCreateManyUserInputEnvelope
+    set?: NoteInteractionWhereUniqueInput | NoteInteractionWhereUniqueInput[]
+    disconnect?: NoteInteractionWhereUniqueInput | NoteInteractionWhereUniqueInput[]
+    delete?: NoteInteractionWhereUniqueInput | NoteInteractionWhereUniqueInput[]
+    connect?: NoteInteractionWhereUniqueInput | NoteInteractionWhereUniqueInput[]
+    update?: NoteInteractionUpdateWithWhereUniqueWithoutUserInput | NoteInteractionUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: NoteInteractionUpdateManyWithWhereWithoutUserInput | NoteInteractionUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: NoteInteractionScalarWhereInput | NoteInteractionScalarWhereInput[]
+  }
+
   export type AccountUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<AccountCreateWithoutUserInput, AccountUncheckedCreateWithoutUserInput> | AccountCreateWithoutUserInput[] | AccountUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AccountCreateOrConnectWithoutUserInput | AccountCreateOrConnectWithoutUserInput[]
@@ -11069,6 +12593,20 @@ export namespace Prisma {
     deleteMany?: AIUsageScalarWhereInput | AIUsageScalarWhereInput[]
   }
 
+  export type NoteInteractionUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<NoteInteractionCreateWithoutUserInput, NoteInteractionUncheckedCreateWithoutUserInput> | NoteInteractionCreateWithoutUserInput[] | NoteInteractionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: NoteInteractionCreateOrConnectWithoutUserInput | NoteInteractionCreateOrConnectWithoutUserInput[]
+    upsert?: NoteInteractionUpsertWithWhereUniqueWithoutUserInput | NoteInteractionUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: NoteInteractionCreateManyUserInputEnvelope
+    set?: NoteInteractionWhereUniqueInput | NoteInteractionWhereUniqueInput[]
+    disconnect?: NoteInteractionWhereUniqueInput | NoteInteractionWhereUniqueInput[]
+    delete?: NoteInteractionWhereUniqueInput | NoteInteractionWhereUniqueInput[]
+    connect?: NoteInteractionWhereUniqueInput | NoteInteractionWhereUniqueInput[]
+    update?: NoteInteractionUpdateWithWhereUniqueWithoutUserInput | NoteInteractionUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: NoteInteractionUpdateManyWithWhereWithoutUserInput | NoteInteractionUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: NoteInteractionScalarWhereInput | NoteInteractionScalarWhereInput[]
+  }
+
   export type UserCreateNestedOneWithoutNotesInput = {
     create?: XOR<UserCreateWithoutNotesInput, UserUncheckedCreateWithoutNotesInput>
     connectOrCreate?: UserCreateOrConnectWithoutNotesInput
@@ -11081,10 +12619,24 @@ export namespace Prisma {
     connect?: TagWhereUniqueInput | TagWhereUniqueInput[]
   }
 
+  export type NoteInteractionCreateNestedManyWithoutNoteInput = {
+    create?: XOR<NoteInteractionCreateWithoutNoteInput, NoteInteractionUncheckedCreateWithoutNoteInput> | NoteInteractionCreateWithoutNoteInput[] | NoteInteractionUncheckedCreateWithoutNoteInput[]
+    connectOrCreate?: NoteInteractionCreateOrConnectWithoutNoteInput | NoteInteractionCreateOrConnectWithoutNoteInput[]
+    createMany?: NoteInteractionCreateManyNoteInputEnvelope
+    connect?: NoteInteractionWhereUniqueInput | NoteInteractionWhereUniqueInput[]
+  }
+
   export type TagUncheckedCreateNestedManyWithoutNotesInput = {
     create?: XOR<TagCreateWithoutNotesInput, TagUncheckedCreateWithoutNotesInput> | TagCreateWithoutNotesInput[] | TagUncheckedCreateWithoutNotesInput[]
     connectOrCreate?: TagCreateOrConnectWithoutNotesInput | TagCreateOrConnectWithoutNotesInput[]
     connect?: TagWhereUniqueInput | TagWhereUniqueInput[]
+  }
+
+  export type NoteInteractionUncheckedCreateNestedManyWithoutNoteInput = {
+    create?: XOR<NoteInteractionCreateWithoutNoteInput, NoteInteractionUncheckedCreateWithoutNoteInput> | NoteInteractionCreateWithoutNoteInput[] | NoteInteractionUncheckedCreateWithoutNoteInput[]
+    connectOrCreate?: NoteInteractionCreateOrConnectWithoutNoteInput | NoteInteractionCreateOrConnectWithoutNoteInput[]
+    createMany?: NoteInteractionCreateManyNoteInputEnvelope
+    connect?: NoteInteractionWhereUniqueInput | NoteInteractionWhereUniqueInput[]
   }
 
   export type BoolFieldUpdateOperationsInput = {
@@ -11112,6 +12664,20 @@ export namespace Prisma {
     deleteMany?: TagScalarWhereInput | TagScalarWhereInput[]
   }
 
+  export type NoteInteractionUpdateManyWithoutNoteNestedInput = {
+    create?: XOR<NoteInteractionCreateWithoutNoteInput, NoteInteractionUncheckedCreateWithoutNoteInput> | NoteInteractionCreateWithoutNoteInput[] | NoteInteractionUncheckedCreateWithoutNoteInput[]
+    connectOrCreate?: NoteInteractionCreateOrConnectWithoutNoteInput | NoteInteractionCreateOrConnectWithoutNoteInput[]
+    upsert?: NoteInteractionUpsertWithWhereUniqueWithoutNoteInput | NoteInteractionUpsertWithWhereUniqueWithoutNoteInput[]
+    createMany?: NoteInteractionCreateManyNoteInputEnvelope
+    set?: NoteInteractionWhereUniqueInput | NoteInteractionWhereUniqueInput[]
+    disconnect?: NoteInteractionWhereUniqueInput | NoteInteractionWhereUniqueInput[]
+    delete?: NoteInteractionWhereUniqueInput | NoteInteractionWhereUniqueInput[]
+    connect?: NoteInteractionWhereUniqueInput | NoteInteractionWhereUniqueInput[]
+    update?: NoteInteractionUpdateWithWhereUniqueWithoutNoteInput | NoteInteractionUpdateWithWhereUniqueWithoutNoteInput[]
+    updateMany?: NoteInteractionUpdateManyWithWhereWithoutNoteInput | NoteInteractionUpdateManyWithWhereWithoutNoteInput[]
+    deleteMany?: NoteInteractionScalarWhereInput | NoteInteractionScalarWhereInput[]
+  }
+
   export type TagUncheckedUpdateManyWithoutNotesNestedInput = {
     create?: XOR<TagCreateWithoutNotesInput, TagUncheckedCreateWithoutNotesInput> | TagCreateWithoutNotesInput[] | TagUncheckedCreateWithoutNotesInput[]
     connectOrCreate?: TagCreateOrConnectWithoutNotesInput | TagCreateOrConnectWithoutNotesInput[]
@@ -11123,6 +12689,20 @@ export namespace Prisma {
     update?: TagUpdateWithWhereUniqueWithoutNotesInput | TagUpdateWithWhereUniqueWithoutNotesInput[]
     updateMany?: TagUpdateManyWithWhereWithoutNotesInput | TagUpdateManyWithWhereWithoutNotesInput[]
     deleteMany?: TagScalarWhereInput | TagScalarWhereInput[]
+  }
+
+  export type NoteInteractionUncheckedUpdateManyWithoutNoteNestedInput = {
+    create?: XOR<NoteInteractionCreateWithoutNoteInput, NoteInteractionUncheckedCreateWithoutNoteInput> | NoteInteractionCreateWithoutNoteInput[] | NoteInteractionUncheckedCreateWithoutNoteInput[]
+    connectOrCreate?: NoteInteractionCreateOrConnectWithoutNoteInput | NoteInteractionCreateOrConnectWithoutNoteInput[]
+    upsert?: NoteInteractionUpsertWithWhereUniqueWithoutNoteInput | NoteInteractionUpsertWithWhereUniqueWithoutNoteInput[]
+    createMany?: NoteInteractionCreateManyNoteInputEnvelope
+    set?: NoteInteractionWhereUniqueInput | NoteInteractionWhereUniqueInput[]
+    disconnect?: NoteInteractionWhereUniqueInput | NoteInteractionWhereUniqueInput[]
+    delete?: NoteInteractionWhereUniqueInput | NoteInteractionWhereUniqueInput[]
+    connect?: NoteInteractionWhereUniqueInput | NoteInteractionWhereUniqueInput[]
+    update?: NoteInteractionUpdateWithWhereUniqueWithoutNoteInput | NoteInteractionUpdateWithWhereUniqueWithoutNoteInput[]
+    updateMany?: NoteInteractionUpdateManyWithWhereWithoutNoteInput | NoteInteractionUpdateManyWithWhereWithoutNoteInput[]
+    deleteMany?: NoteInteractionScalarWhereInput | NoteInteractionScalarWhereInput[]
   }
 
   export type UserCreateNestedOneWithoutTagsInput = {
@@ -11233,6 +12813,36 @@ export namespace Prisma {
     upsert?: UserUpsertWithoutSessionsInput
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutSessionsInput, UserUpdateWithoutSessionsInput>, UserUncheckedUpdateWithoutSessionsInput>
+  }
+
+  export type NoteCreateNestedOneWithoutInteractionsInput = {
+    create?: XOR<NoteCreateWithoutInteractionsInput, NoteUncheckedCreateWithoutInteractionsInput>
+    connectOrCreate?: NoteCreateOrConnectWithoutInteractionsInput
+    connect?: NoteWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutInteractionsInput = {
+    create?: XOR<UserCreateWithoutInteractionsInput, UserUncheckedCreateWithoutInteractionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutInteractionsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type NoteUpdateOneRequiredWithoutInteractionsNestedInput = {
+    create?: XOR<NoteCreateWithoutInteractionsInput, NoteUncheckedCreateWithoutInteractionsInput>
+    connectOrCreate?: NoteCreateOrConnectWithoutInteractionsInput
+    upsert?: NoteUpsertWithoutInteractionsInput
+    connect?: NoteWhereUniqueInput
+    update?: XOR<XOR<NoteUpdateToOneWithWhereWithoutInteractionsInput, NoteUpdateWithoutInteractionsInput>, NoteUncheckedUpdateWithoutInteractionsInput>
+  }
+
+  export type UserUpdateOneWithoutInteractionsNestedInput = {
+    create?: XOR<UserCreateWithoutInteractionsInput, UserUncheckedCreateWithoutInteractionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutInteractionsInput
+    upsert?: UserUpsertWithoutInteractionsInput
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutInteractionsInput, UserUpdateWithoutInteractionsInput>, UserUncheckedUpdateWithoutInteractionsInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -11506,9 +13116,11 @@ export namespace Prisma {
     content: string
     isArchived?: boolean
     isFavorite?: boolean
+    isPublic?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     tags?: TagCreateNestedManyWithoutNotesInput
+    interactions?: NoteInteractionCreateNestedManyWithoutNoteInput
   }
 
   export type NoteUncheckedCreateWithoutUserInput = {
@@ -11517,9 +13129,11 @@ export namespace Prisma {
     content: string
     isArchived?: boolean
     isFavorite?: boolean
+    isPublic?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     tags?: TagUncheckedCreateNestedManyWithoutNotesInput
+    interactions?: NoteInteractionUncheckedCreateNestedManyWithoutNoteInput
   }
 
   export type NoteCreateOrConnectWithoutUserInput = {
@@ -11573,6 +13187,32 @@ export namespace Prisma {
 
   export type AIUsageCreateManyUserInputEnvelope = {
     data: AIUsageCreateManyUserInput | AIUsageCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type NoteInteractionCreateWithoutUserInput = {
+    id?: string
+    sessionId?: string | null
+    action: string
+    createdAt?: Date | string
+    note: NoteCreateNestedOneWithoutInteractionsInput
+  }
+
+  export type NoteInteractionUncheckedCreateWithoutUserInput = {
+    id?: string
+    noteId: string
+    sessionId?: string | null
+    action: string
+    createdAt?: Date | string
+  }
+
+  export type NoteInteractionCreateOrConnectWithoutUserInput = {
+    where: NoteInteractionWhereUniqueInput
+    create: XOR<NoteInteractionCreateWithoutUserInput, NoteInteractionUncheckedCreateWithoutUserInput>
+  }
+
+  export type NoteInteractionCreateManyUserInputEnvelope = {
+    data: NoteInteractionCreateManyUserInput | NoteInteractionCreateManyUserInput[]
     skipDuplicates?: boolean
   }
 
@@ -11663,6 +13303,7 @@ export namespace Prisma {
     content?: StringFilter<"Note"> | string
     isArchived?: BoolFilter<"Note"> | boolean
     isFavorite?: BoolFilter<"Note"> | boolean
+    isPublic?: BoolFilter<"Note"> | boolean
     createdAt?: DateTimeFilter<"Note"> | Date | string
     updatedAt?: DateTimeFilter<"Note"> | Date | string
     userId?: StringFilter<"Note"> | string
@@ -11719,6 +13360,34 @@ export namespace Prisma {
     lastUpdated?: DateTimeFilter<"AIUsage"> | Date | string
   }
 
+  export type NoteInteractionUpsertWithWhereUniqueWithoutUserInput = {
+    where: NoteInteractionWhereUniqueInput
+    update: XOR<NoteInteractionUpdateWithoutUserInput, NoteInteractionUncheckedUpdateWithoutUserInput>
+    create: XOR<NoteInteractionCreateWithoutUserInput, NoteInteractionUncheckedCreateWithoutUserInput>
+  }
+
+  export type NoteInteractionUpdateWithWhereUniqueWithoutUserInput = {
+    where: NoteInteractionWhereUniqueInput
+    data: XOR<NoteInteractionUpdateWithoutUserInput, NoteInteractionUncheckedUpdateWithoutUserInput>
+  }
+
+  export type NoteInteractionUpdateManyWithWhereWithoutUserInput = {
+    where: NoteInteractionScalarWhereInput
+    data: XOR<NoteInteractionUpdateManyMutationInput, NoteInteractionUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type NoteInteractionScalarWhereInput = {
+    AND?: NoteInteractionScalarWhereInput | NoteInteractionScalarWhereInput[]
+    OR?: NoteInteractionScalarWhereInput[]
+    NOT?: NoteInteractionScalarWhereInput | NoteInteractionScalarWhereInput[]
+    id?: StringFilter<"NoteInteraction"> | string
+    noteId?: StringFilter<"NoteInteraction"> | string
+    userId?: StringNullableFilter<"NoteInteraction"> | string | null
+    sessionId?: StringNullableFilter<"NoteInteraction"> | string | null
+    action?: StringFilter<"NoteInteraction"> | string
+    createdAt?: DateTimeFilter<"NoteInteraction"> | Date | string
+  }
+
   export type UserCreateWithoutNotesInput = {
     id?: string
     email?: string | null
@@ -11732,6 +13401,7 @@ export namespace Prisma {
     sessions?: SessionCreateNestedManyWithoutUserInput
     tags?: TagCreateNestedManyWithoutUserInput
     aiUsage?: AIUsageCreateNestedManyWithoutUserInput
+    interactions?: NoteInteractionCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutNotesInput = {
@@ -11747,6 +13417,7 @@ export namespace Prisma {
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
     tags?: TagUncheckedCreateNestedManyWithoutUserInput
     aiUsage?: AIUsageUncheckedCreateNestedManyWithoutUserInput
+    interactions?: NoteInteractionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutNotesInput = {
@@ -11769,6 +13440,32 @@ export namespace Prisma {
   export type TagCreateOrConnectWithoutNotesInput = {
     where: TagWhereUniqueInput
     create: XOR<TagCreateWithoutNotesInput, TagUncheckedCreateWithoutNotesInput>
+  }
+
+  export type NoteInteractionCreateWithoutNoteInput = {
+    id?: string
+    sessionId?: string | null
+    action: string
+    createdAt?: Date | string
+    user?: UserCreateNestedOneWithoutInteractionsInput
+  }
+
+  export type NoteInteractionUncheckedCreateWithoutNoteInput = {
+    id?: string
+    userId?: string | null
+    sessionId?: string | null
+    action: string
+    createdAt?: Date | string
+  }
+
+  export type NoteInteractionCreateOrConnectWithoutNoteInput = {
+    where: NoteInteractionWhereUniqueInput
+    create: XOR<NoteInteractionCreateWithoutNoteInput, NoteInteractionUncheckedCreateWithoutNoteInput>
+  }
+
+  export type NoteInteractionCreateManyNoteInputEnvelope = {
+    data: NoteInteractionCreateManyNoteInput | NoteInteractionCreateManyNoteInput[]
+    skipDuplicates?: boolean
   }
 
   export type UserUpsertWithoutNotesInput = {
@@ -11795,6 +13492,7 @@ export namespace Prisma {
     sessions?: SessionUpdateManyWithoutUserNestedInput
     tags?: TagUpdateManyWithoutUserNestedInput
     aiUsage?: AIUsageUpdateManyWithoutUserNestedInput
+    interactions?: NoteInteractionUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutNotesInput = {
@@ -11810,6 +13508,7 @@ export namespace Prisma {
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     tags?: TagUncheckedUpdateManyWithoutUserNestedInput
     aiUsage?: AIUsageUncheckedUpdateManyWithoutUserNestedInput
+    interactions?: NoteInteractionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type TagUpsertWithWhereUniqueWithoutNotesInput = {
@@ -11828,6 +13527,22 @@ export namespace Prisma {
     data: XOR<TagUpdateManyMutationInput, TagUncheckedUpdateManyWithoutNotesInput>
   }
 
+  export type NoteInteractionUpsertWithWhereUniqueWithoutNoteInput = {
+    where: NoteInteractionWhereUniqueInput
+    update: XOR<NoteInteractionUpdateWithoutNoteInput, NoteInteractionUncheckedUpdateWithoutNoteInput>
+    create: XOR<NoteInteractionCreateWithoutNoteInput, NoteInteractionUncheckedCreateWithoutNoteInput>
+  }
+
+  export type NoteInteractionUpdateWithWhereUniqueWithoutNoteInput = {
+    where: NoteInteractionWhereUniqueInput
+    data: XOR<NoteInteractionUpdateWithoutNoteInput, NoteInteractionUncheckedUpdateWithoutNoteInput>
+  }
+
+  export type NoteInteractionUpdateManyWithWhereWithoutNoteInput = {
+    where: NoteInteractionScalarWhereInput
+    data: XOR<NoteInteractionUpdateManyMutationInput, NoteInteractionUncheckedUpdateManyWithoutNoteInput>
+  }
+
   export type UserCreateWithoutTagsInput = {
     id?: string
     email?: string | null
@@ -11841,6 +13556,7 @@ export namespace Prisma {
     sessions?: SessionCreateNestedManyWithoutUserInput
     notes?: NoteCreateNestedManyWithoutUserInput
     aiUsage?: AIUsageCreateNestedManyWithoutUserInput
+    interactions?: NoteInteractionCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutTagsInput = {
@@ -11856,6 +13572,7 @@ export namespace Prisma {
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
     notes?: NoteUncheckedCreateNestedManyWithoutUserInput
     aiUsage?: AIUsageUncheckedCreateNestedManyWithoutUserInput
+    interactions?: NoteInteractionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutTagsInput = {
@@ -11869,9 +13586,11 @@ export namespace Prisma {
     content: string
     isArchived?: boolean
     isFavorite?: boolean
+    isPublic?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutNotesInput
+    interactions?: NoteInteractionCreateNestedManyWithoutNoteInput
   }
 
   export type NoteUncheckedCreateWithoutTagsInput = {
@@ -11880,9 +13599,11 @@ export namespace Prisma {
     content: string
     isArchived?: boolean
     isFavorite?: boolean
+    isPublic?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     userId: string
+    interactions?: NoteInteractionUncheckedCreateNestedManyWithoutNoteInput
   }
 
   export type NoteCreateOrConnectWithoutTagsInput = {
@@ -11914,6 +13635,7 @@ export namespace Prisma {
     sessions?: SessionUpdateManyWithoutUserNestedInput
     notes?: NoteUpdateManyWithoutUserNestedInput
     aiUsage?: AIUsageUpdateManyWithoutUserNestedInput
+    interactions?: NoteInteractionUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutTagsInput = {
@@ -11929,6 +13651,7 @@ export namespace Prisma {
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     notes?: NoteUncheckedUpdateManyWithoutUserNestedInput
     aiUsage?: AIUsageUncheckedUpdateManyWithoutUserNestedInput
+    interactions?: NoteInteractionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type NoteUpsertWithWhereUniqueWithoutTagsInput = {
@@ -11960,6 +13683,7 @@ export namespace Prisma {
     sessions?: SessionCreateNestedManyWithoutUserInput
     notes?: NoteCreateNestedManyWithoutUserInput
     tags?: TagCreateNestedManyWithoutUserInput
+    interactions?: NoteInteractionCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAiUsageInput = {
@@ -11975,6 +13699,7 @@ export namespace Prisma {
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
     notes?: NoteUncheckedCreateNestedManyWithoutUserInput
     tags?: TagUncheckedCreateNestedManyWithoutUserInput
+    interactions?: NoteInteractionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAiUsageInput = {
@@ -12006,6 +13731,7 @@ export namespace Prisma {
     sessions?: SessionUpdateManyWithoutUserNestedInput
     notes?: NoteUpdateManyWithoutUserNestedInput
     tags?: TagUpdateManyWithoutUserNestedInput
+    interactions?: NoteInteractionUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAiUsageInput = {
@@ -12021,6 +13747,7 @@ export namespace Prisma {
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     notes?: NoteUncheckedUpdateManyWithoutUserNestedInput
     tags?: TagUncheckedUpdateManyWithoutUserNestedInput
+    interactions?: NoteInteractionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutAccountsInput = {
@@ -12036,6 +13763,7 @@ export namespace Prisma {
     notes?: NoteCreateNestedManyWithoutUserInput
     tags?: TagCreateNestedManyWithoutUserInput
     aiUsage?: AIUsageCreateNestedManyWithoutUserInput
+    interactions?: NoteInteractionCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAccountsInput = {
@@ -12051,6 +13779,7 @@ export namespace Prisma {
     notes?: NoteUncheckedCreateNestedManyWithoutUserInput
     tags?: TagUncheckedCreateNestedManyWithoutUserInput
     aiUsage?: AIUsageUncheckedCreateNestedManyWithoutUserInput
+    interactions?: NoteInteractionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAccountsInput = {
@@ -12082,6 +13811,7 @@ export namespace Prisma {
     notes?: NoteUpdateManyWithoutUserNestedInput
     tags?: TagUpdateManyWithoutUserNestedInput
     aiUsage?: AIUsageUpdateManyWithoutUserNestedInput
+    interactions?: NoteInteractionUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAccountsInput = {
@@ -12097,6 +13827,7 @@ export namespace Prisma {
     notes?: NoteUncheckedUpdateManyWithoutUserNestedInput
     tags?: TagUncheckedUpdateManyWithoutUserNestedInput
     aiUsage?: AIUsageUncheckedUpdateManyWithoutUserNestedInput
+    interactions?: NoteInteractionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutSessionsInput = {
@@ -12112,6 +13843,7 @@ export namespace Prisma {
     notes?: NoteCreateNestedManyWithoutUserInput
     tags?: TagCreateNestedManyWithoutUserInput
     aiUsage?: AIUsageCreateNestedManyWithoutUserInput
+    interactions?: NoteInteractionCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutSessionsInput = {
@@ -12127,6 +13859,7 @@ export namespace Prisma {
     notes?: NoteUncheckedCreateNestedManyWithoutUserInput
     tags?: TagUncheckedCreateNestedManyWithoutUserInput
     aiUsage?: AIUsageUncheckedCreateNestedManyWithoutUserInput
+    interactions?: NoteInteractionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutSessionsInput = {
@@ -12158,6 +13891,7 @@ export namespace Prisma {
     notes?: NoteUpdateManyWithoutUserNestedInput
     tags?: TagUpdateManyWithoutUserNestedInput
     aiUsage?: AIUsageUpdateManyWithoutUserNestedInput
+    interactions?: NoteInteractionUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -12170,6 +13904,155 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    notes?: NoteUncheckedUpdateManyWithoutUserNestedInput
+    tags?: TagUncheckedUpdateManyWithoutUserNestedInput
+    aiUsage?: AIUsageUncheckedUpdateManyWithoutUserNestedInput
+    interactions?: NoteInteractionUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type NoteCreateWithoutInteractionsInput = {
+    id?: string
+    title: string
+    content: string
+    isArchived?: boolean
+    isFavorite?: boolean
+    isPublic?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutNotesInput
+    tags?: TagCreateNestedManyWithoutNotesInput
+  }
+
+  export type NoteUncheckedCreateWithoutInteractionsInput = {
+    id?: string
+    title: string
+    content: string
+    isArchived?: boolean
+    isFavorite?: boolean
+    isPublic?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    userId: string
+    tags?: TagUncheckedCreateNestedManyWithoutNotesInput
+  }
+
+  export type NoteCreateOrConnectWithoutInteractionsInput = {
+    where: NoteWhereUniqueInput
+    create: XOR<NoteCreateWithoutInteractionsInput, NoteUncheckedCreateWithoutInteractionsInput>
+  }
+
+  export type UserCreateWithoutInteractionsInput = {
+    id?: string
+    email?: string | null
+    name?: string | null
+    emailVerified?: Date | string | null
+    password?: string | null
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    notes?: NoteCreateNestedManyWithoutUserInput
+    tags?: TagCreateNestedManyWithoutUserInput
+    aiUsage?: AIUsageCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutInteractionsInput = {
+    id?: string
+    email?: string | null
+    name?: string | null
+    emailVerified?: Date | string | null
+    password?: string | null
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    notes?: NoteUncheckedCreateNestedManyWithoutUserInput
+    tags?: TagUncheckedCreateNestedManyWithoutUserInput
+    aiUsage?: AIUsageUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutInteractionsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutInteractionsInput, UserUncheckedCreateWithoutInteractionsInput>
+  }
+
+  export type NoteUpsertWithoutInteractionsInput = {
+    update: XOR<NoteUpdateWithoutInteractionsInput, NoteUncheckedUpdateWithoutInteractionsInput>
+    create: XOR<NoteCreateWithoutInteractionsInput, NoteUncheckedCreateWithoutInteractionsInput>
+    where?: NoteWhereInput
+  }
+
+  export type NoteUpdateToOneWithWhereWithoutInteractionsInput = {
+    where?: NoteWhereInput
+    data: XOR<NoteUpdateWithoutInteractionsInput, NoteUncheckedUpdateWithoutInteractionsInput>
+  }
+
+  export type NoteUpdateWithoutInteractionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    isFavorite?: BoolFieldUpdateOperationsInput | boolean
+    isPublic?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutNotesNestedInput
+    tags?: TagUpdateManyWithoutNotesNestedInput
+  }
+
+  export type NoteUncheckedUpdateWithoutInteractionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    isFavorite?: BoolFieldUpdateOperationsInput | boolean
+    isPublic?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    userId?: StringFieldUpdateOperationsInput | string
+    tags?: TagUncheckedUpdateManyWithoutNotesNestedInput
+  }
+
+  export type UserUpsertWithoutInteractionsInput = {
+    update: XOR<UserUpdateWithoutInteractionsInput, UserUncheckedUpdateWithoutInteractionsInput>
+    create: XOR<UserCreateWithoutInteractionsInput, UserUncheckedCreateWithoutInteractionsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutInteractionsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutInteractionsInput, UserUncheckedUpdateWithoutInteractionsInput>
+  }
+
+  export type UserUpdateWithoutInteractionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    notes?: NoteUpdateManyWithoutUserNestedInput
+    tags?: TagUpdateManyWithoutUserNestedInput
+    aiUsage?: AIUsageUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutInteractionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     notes?: NoteUncheckedUpdateManyWithoutUserNestedInput
     tags?: TagUncheckedUpdateManyWithoutUserNestedInput
     aiUsage?: AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -12203,6 +14086,7 @@ export namespace Prisma {
     content: string
     isArchived?: boolean
     isFavorite?: boolean
+    isPublic?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -12216,6 +14100,14 @@ export namespace Prisma {
     id?: string
     totalTokensUsed?: number
     lastUpdated?: Date | string
+  }
+
+  export type NoteInteractionCreateManyUserInput = {
+    id?: string
+    noteId: string
+    sessionId?: string | null
+    action: string
+    createdAt?: Date | string
   }
 
   export type AccountUpdateWithoutUserInput = {
@@ -12290,9 +14182,11 @@ export namespace Prisma {
     content?: StringFieldUpdateOperationsInput | string
     isArchived?: BoolFieldUpdateOperationsInput | boolean
     isFavorite?: BoolFieldUpdateOperationsInput | boolean
+    isPublic?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     tags?: TagUpdateManyWithoutNotesNestedInput
+    interactions?: NoteInteractionUpdateManyWithoutNoteNestedInput
   }
 
   export type NoteUncheckedUpdateWithoutUserInput = {
@@ -12301,9 +14195,11 @@ export namespace Prisma {
     content?: StringFieldUpdateOperationsInput | string
     isArchived?: BoolFieldUpdateOperationsInput | boolean
     isFavorite?: BoolFieldUpdateOperationsInput | boolean
+    isPublic?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     tags?: TagUncheckedUpdateManyWithoutNotesNestedInput
+    interactions?: NoteInteractionUncheckedUpdateManyWithoutNoteNestedInput
   }
 
   export type NoteUncheckedUpdateManyWithoutUserInput = {
@@ -12312,6 +14208,7 @@ export namespace Prisma {
     content?: StringFieldUpdateOperationsInput | string
     isArchived?: BoolFieldUpdateOperationsInput | boolean
     isFavorite?: BoolFieldUpdateOperationsInput | boolean
+    isPublic?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -12351,6 +14248,38 @@ export namespace Prisma {
     lastUpdated?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type NoteInteractionUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    action?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    note?: NoteUpdateOneRequiredWithoutInteractionsNestedInput
+  }
+
+  export type NoteInteractionUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    noteId?: StringFieldUpdateOperationsInput | string
+    sessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    action?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NoteInteractionUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    noteId?: StringFieldUpdateOperationsInput | string
+    sessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    action?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NoteInteractionCreateManyNoteInput = {
+    id?: string
+    userId?: string | null
+    sessionId?: string | null
+    action: string
+    createdAt?: Date | string
+  }
+
   export type TagUpdateWithoutNotesInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
@@ -12369,15 +14298,41 @@ export namespace Prisma {
     userId?: StringFieldUpdateOperationsInput | string
   }
 
+  export type NoteInteractionUpdateWithoutNoteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    action?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneWithoutInteractionsNestedInput
+  }
+
+  export type NoteInteractionUncheckedUpdateWithoutNoteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    sessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    action?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NoteInteractionUncheckedUpdateManyWithoutNoteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    sessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    action?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type NoteUpdateWithoutTagsInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     content?: StringFieldUpdateOperationsInput | string
     isArchived?: BoolFieldUpdateOperationsInput | boolean
     isFavorite?: BoolFieldUpdateOperationsInput | boolean
+    isPublic?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutNotesNestedInput
+    interactions?: NoteInteractionUpdateManyWithoutNoteNestedInput
   }
 
   export type NoteUncheckedUpdateWithoutTagsInput = {
@@ -12386,9 +14341,11 @@ export namespace Prisma {
     content?: StringFieldUpdateOperationsInput | string
     isArchived?: BoolFieldUpdateOperationsInput | boolean
     isFavorite?: BoolFieldUpdateOperationsInput | boolean
+    isPublic?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     userId?: StringFieldUpdateOperationsInput | string
+    interactions?: NoteInteractionUncheckedUpdateManyWithoutNoteNestedInput
   }
 
   export type NoteUncheckedUpdateManyWithoutTagsInput = {
@@ -12397,6 +14354,7 @@ export namespace Prisma {
     content?: StringFieldUpdateOperationsInput | string
     isArchived?: BoolFieldUpdateOperationsInput | boolean
     isFavorite?: BoolFieldUpdateOperationsInput | boolean
+    isPublic?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     userId?: StringFieldUpdateOperationsInput | string
