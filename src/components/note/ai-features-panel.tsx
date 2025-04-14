@@ -93,6 +93,21 @@ const supportedLanguages = [
   { value: "korean", label: "Korean" },
   { value: "russian", label: "Russian" },
   { value: "arabic", label: "Arabic" },
+  { value: "hindi", label: "Hindi" },
+  { value: "turkish", label: "Turkish" },
+  { value: "dutch", label: "Dutch" },
+  { value: "polish", label: "Polish" },
+  { value: "romanian", label: "Romanian" },
+  { value: "hungarian", label: "Hungarian" },
+  { value: "czech", label: "Czech" },
+  { value: "swedish", label: "Swedish" },
+  { value: "norwegian", label: "Norwegian" },
+  { value: "danish", label: "Danish" },
+  { value: "finnish", label: "Finnish" },
+  { value: "greek", label: "Greek" },
+  { value: "bulgarian", label: "Bulgarian" },
+  { value: "croatian", label: "Croatian" },
+  { value: "english", label: "English" },
 ];
 
 export function AIFeaturesPanel({
