@@ -15,6 +15,7 @@ interface Note {
   content: string;
   isArchived: boolean;
   isFavorite: boolean;
+  isPublic: boolean;
   createdAt: string;
   updatedAt: string;
   userId: string;
@@ -228,6 +229,51 @@ export function useNotes() {
     [selectedNote]
   );
 
+  // Toggle public status of a note
+  const togglePublicNote = useCallback(
+    async (id: string, isPublic: boolean) => {
+      try {
+        setLoading(true);
+        const response = await fetch(`/api/notes/${id}/public`, {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ isPublic }),
+        });
+
+        if (!response.ok) {
+          throw new Error(
+            `Failed to make note ${isPublic ? "public" : "private"}`
+          );
+        }
+
+        const updatedNote = await response.json();
+
+        setNotes((prev) =>
+          prev.map((note) => (note.id === id ? updatedNote : note))
+        );
+
+        if (selectedNote?.id === id) {
+          setSelectedNote(updatedNote);
+        }
+
+        toast.success(`Note ${isPublic ? "is now public" : "is now private"}`);
+        return updatedNote;
+      } catch (error) {
+        console.error(
+          `Error making note ${isPublic ? "public" : "private"}:`,
+          error
+        );
+        toast.error(`Failed to make note ${isPublic ? "public" : "private"}`);
+        return null;
+      } finally {
+        setLoading(false);
+      }
+    },
+    [selectedNote]
+  );
+
   // Initialize new note creation
   const startNewNote = useCallback(() => {
     setSelectedNote(null);
@@ -250,6 +296,7 @@ export function useNotes() {
     deleteNote,
     toggleArchiveNote,
     toggleFavoriteNote,
+    togglePublicNote,
     startNewNote,
     cancelNewNote,
   };

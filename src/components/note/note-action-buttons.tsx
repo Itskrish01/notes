@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Star, Edit, Archive, Trash2 } from "lucide-react";
+import { Star, Edit, Archive, Trash2, Globe, Lock, Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
@@ -24,6 +24,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { useNotes } from "@/hooks/use-notes";
+import { toast } from "sonner";
 
 interface NoteActionButtonsProps {
   note: {
@@ -31,6 +32,7 @@ interface NoteActionButtonsProps {
     title: string;
     isFavorite: boolean;
     isArchived?: boolean;
+    isPublic?: boolean;
     content?: string;
     createdAt?: Date | string;
     updatedAt?: Date | string;
@@ -44,8 +46,15 @@ export function NoteActionButtons({ note, className }: NoteActionButtonsProps) {
   const [isDeleting, setIsDeleting] = useState(false);
   const [isArchiving, setIsArchiving] = useState(false);
   const [isFavoriting, setIsFavoriting] = useState(false);
+  const [isTogglingPublic, setIsTogglingPublic] = useState(false);
+  const [isCopying, setIsCopying] = useState(false);
   const router = useRouter();
-  const { toggleFavoriteNote, toggleArchiveNote, deleteNote } = useNotes();
+  const {
+    toggleFavoriteNote,
+    toggleArchiveNote,
+    deleteNote,
+    togglePublicNote,
+  } = useNotes();
 
   // Toggle favorite status
   const handleFavorite = async () => {
@@ -92,6 +101,38 @@ export function NoteActionButtons({ note, className }: NoteActionButtonsProps) {
     }
   };
 
+  // Toggle public status
+  const handleTogglePublic = async () => {
+    if (isTogglingPublic) return;
+
+    try {
+      setIsTogglingPublic(true);
+      await togglePublicNote(note.id, !note.isPublic);
+      router.refresh();
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setIsTogglingPublic(false);
+    }
+  };
+
+  // Copy public link to clipboard
+  const handleShare = async () => {
+    if (isCopying) return;
+
+    try {
+      setIsCopying(true);
+      const url = `${window.location.origin}/n/${note.id}`;
+      await navigator.clipboard.writeText(url);
+      toast.success("Link copied to clipboard");
+    } catch (error) {
+      console.error(error);
+      toast.error("Failed to copy link");
+    } finally {
+      setIsCopying(false);
+    }
+  };
+
   return (
     <TooltipProvider>
       <div className={cn("flex flex-wrap items-center gap-2", className)}>
@@ -119,6 +160,51 @@ export function NoteActionButtons({ note, className }: NoteActionButtonsProps) {
             {note.isFavorite ? "Remove from favorites" : "Add to favorites"}
           </TooltipContent>
         </Tooltip>
+
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              variant="outline"
+              size="sm"
+              className="flex items-center gap-1"
+              onClick={handleTogglePublic}
+              disabled={isTogglingPublic}
+            >
+              {note.isPublic ? (
+                <>
+                  <Globe className="h-4 w-4" />
+                  <span className="hidden sm:inline">Public</span>
+                </>
+              ) : (
+                <>
+                  <Lock className="h-4 w-4" />
+                  <span className="hidden sm:inline">Private</span>
+                </>
+              )}
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>
+            {note.isPublic ? "Make this note private" : "Make this note public"}
+          </TooltipContent>
+        </Tooltip>
+
+        {note.isPublic && (
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                variant="outline"
+                size="sm"
+                className="flex items-center gap-1"
+                onClick={handleShare}
+                disabled={isCopying}
+              >
+                <Share2 className="h-4 w-4" />
+                <span className="hidden sm:inline">Share</span>
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>Copy public link to clipboard</TooltipContent>
+          </Tooltip>
+        )}
 
         <Tooltip>
           <TooltipTrigger asChild>
