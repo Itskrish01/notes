@@ -7,6 +7,7 @@ import { notFound } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ArrowLeft, Save, TagIcon, Sparkles } from "lucide-react";
+import { updateNote } from "@/lib/notes/server-actions";
 
 // Loading skeleton for the note editor
 function NoteEditorSkeleton() {
@@ -112,7 +113,13 @@ async function NoteEditorContent({ noteId }: { noteId: string }) {
     updatedAt: note.updatedAt.toISOString(),
   };
 
-  return <NoteEditor noteId={noteId} initialNote={initialNote} />;
+  return (
+    <NoteEditor
+      noteId={noteId}
+      initialNote={initialNote}
+      serverUpdateNote={updateNote}
+    />
+  );
 }
 
 export default async function EditNotePage({

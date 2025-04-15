@@ -161,3 +161,50 @@ export async function createNote({
     updatedAt: note.updatedAt.toISOString(),
   };
 }
+
+/**
+ * Update an existing note
+ */
+export async function updateNote(
+  id: string,
+  {
+    title,
+    content,
+    tagIds,
+  }: { title: string; content: string; tagIds?: string[] }
+) {
+  const user = await getCurrentUser();
+
+  if (!user) {
+    throw new Error("Not authenticated");
+  }
+
+  const note = await prisma.note.update({
+    where: {
+      id,
+      userId: user.id,
+    },
+    data: {
+      title,
+      content,
+      updatedAt: new Date(),
+      tags: {
+        set: [], // First disconnect all tags
+        connect: tagIds?.map((tagId) => ({ id: tagId })) || [],
+      },
+    },
+    include: {
+      tags: true,
+    },
+  });
+
+  // Revalidate the notes list so ServerNotesList component updates
+  revalidatePath("/dashboard");
+  revalidatePath("/dashboard/notes");
+
+  return {
+    ...note,
+    createdAt: note.createdAt.toISOString(),
+    updatedAt: note.updatedAt.toISOString(),
+  };
+}

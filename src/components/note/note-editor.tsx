@@ -62,6 +62,10 @@ interface NoteEditorProps {
     content: string;
     tagIds?: string[];
   }) => Promise<any>;
+  serverUpdateNote?: (
+    id: string,
+    data: { title: string; content: string; tagIds?: string[] }
+  ) => Promise<any>;
   initialNote?: {
     id: string;
     title: string;
@@ -85,6 +89,7 @@ export function NoteEditor({
   isCreating = false,
   onCancel,
   serverCreateNote,
+  serverUpdateNote,
   initialNote,
 }: NoteEditorProps) {
   const [title, setTitle] = useState(initialNote?.title ?? "");
@@ -175,13 +180,25 @@ export function NoteEditor({
           }
         }
       } else if (noteId) {
-        await updateNote(noteId, {
-          title,
-          content,
-          tagIds: selectedTagIds,
-        });
-        router.push(`/dashboard/notes/${noteId}`);
-        toast.success("Note updated successfully");
+        if (serverUpdateNote) {
+          // Use server action if provided
+          await serverUpdateNote(noteId, {
+            title,
+            content,
+            tagIds: selectedTagIds,
+          });
+          router.push(`/dashboard/notes/${noteId}`);
+          toast.success("Note updated successfully");
+        } else {
+          // Fall back to client-side function
+          await updateNote(noteId, {
+            title,
+            content,
+            tagIds: selectedTagIds,
+          });
+          router.push(`/dashboard/notes/${noteId}`);
+          toast.success("Note updated successfully");
+        }
       }
     } finally {
       setSaving(false);
@@ -196,6 +213,7 @@ export function NoteEditor({
     updateNote,
     router,
     serverCreateNote,
+    serverUpdateNote,
   ]);
 
   const handleTagSelect = (tagId: string) => {
