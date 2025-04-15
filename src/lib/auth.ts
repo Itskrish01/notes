@@ -66,7 +66,28 @@ export const authOptions: NextAuthOptions = {
   ],
   callbacks: {
     async session({ session, token }) {
+      // Check if token has expired
+      if (
+        token.exp &&
+        typeof token.exp === "number" &&
+        Date.now() > token.exp * 1000
+      ) {
+        // Token has expired
+        return { expires: "" } as any;
+      }
+
       if (session.user && token) {
+        // Check if the user still exists in the database
+        const userExists = await prisma.user.findUnique({
+          where: { id: token.id as string },
+          select: { id: true },
+        });
+
+        // If user doesn't exist anymore, return empty session
+        if (!userExists) {
+          return { expires: "" } as any;
+        }
+
         session.user.id = token.id as string;
         session.user.name = token.name as string;
         session.user.email = token.email as string;
@@ -76,6 +97,8 @@ export const authOptions: NextAuthOptions = {
     async jwt({ token, user }) {
       if (user) {
         token.id = user.id;
+        // Set token expiration (e.g., 7 days from now)
+        token.exp = Math.floor(Date.now() / 1000) + 7 * 24 * 60 * 60;
       }
       return token;
     },
