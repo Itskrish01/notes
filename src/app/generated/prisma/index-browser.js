@@ -146,13 +146,6 @@ exports.Prisma.TagScalarFieldEnum = {
   userId: 'userId'
 };
 
-exports.Prisma.AIUsageScalarFieldEnum = {
-  id: 'id',
-  userId: 'userId',
-  totalTokensUsed: 'totalTokensUsed',
-  lastUpdated: 'lastUpdated'
-};
-
 exports.Prisma.AccountScalarFieldEnum = {
   userId: 'userId',
   type: 'type',
@@ -192,6 +185,23 @@ exports.Prisma.NoteInteractionScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.CreditsScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  amount: 'amount',
+  lastUpdated: 'lastUpdated'
+};
+
+exports.Prisma.PaymentScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  amount: 'amount',
+  credits: 'credits',
+  stripePaymentId: 'stripePaymentId',
+  status: 'status',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -212,11 +222,12 @@ exports.Prisma.ModelName = {
   User: 'User',
   Note: 'Note',
   Tag: 'Tag',
-  AIUsage: 'AIUsage',
   Account: 'Account',
   Session: 'Session',
   VerificationToken: 'VerificationToken',
-  NoteInteraction: 'NoteInteraction'
+  NoteInteraction: 'NoteInteraction',
+  Credits: 'Credits',
+  Payment: 'Payment'
 };
 
 /**

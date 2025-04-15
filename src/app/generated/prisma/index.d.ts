@@ -29,11 +29,6 @@ export type Note = $Result.DefaultSelection<Prisma.$NotePayload>
  */
 export type Tag = $Result.DefaultSelection<Prisma.$TagPayload>
 /**
- * Model AIUsage
- * 
- */
-export type AIUsage = $Result.DefaultSelection<Prisma.$AIUsagePayload>
-/**
  * Model Account
  * 
  */
@@ -53,6 +48,16 @@ export type VerificationToken = $Result.DefaultSelection<Prisma.$VerificationTok
  * 
  */
 export type NoteInteraction = $Result.DefaultSelection<Prisma.$NoteInteractionPayload>
+/**
+ * Model Credits
+ * 
+ */
+export type Credits = $Result.DefaultSelection<Prisma.$CreditsPayload>
+/**
+ * Model Payment
+ * 
+ */
+export type Payment = $Result.DefaultSelection<Prisma.$PaymentPayload>
 
 /**
  * ##  Prisma Client ʲˢ
@@ -210,16 +215,6 @@ export class PrismaClient<
   get tag(): Prisma.TagDelegate<ExtArgs, ClientOptions>;
 
   /**
-   * `prisma.aIUsage`: Exposes CRUD operations for the **AIUsage** model.
-    * Example usage:
-    * ```ts
-    * // Fetch zero or more AIUsages
-    * const aIUsages = await prisma.aIUsage.findMany()
-    * ```
-    */
-  get aIUsage(): Prisma.AIUsageDelegate<ExtArgs, ClientOptions>;
-
-  /**
    * `prisma.account`: Exposes CRUD operations for the **Account** model.
     * Example usage:
     * ```ts
@@ -258,6 +253,26 @@ export class PrismaClient<
     * ```
     */
   get noteInteraction(): Prisma.NoteInteractionDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.credits`: Exposes CRUD operations for the **Credits** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Credits
+    * const credits = await prisma.credits.findMany()
+    * ```
+    */
+  get credits(): Prisma.CreditsDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.payment`: Exposes CRUD operations for the **Payment** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Payments
+    * const payments = await prisma.payment.findMany()
+    * ```
+    */
+  get payment(): Prisma.PaymentDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -701,11 +716,12 @@ export namespace Prisma {
     User: 'User',
     Note: 'Note',
     Tag: 'Tag',
-    AIUsage: 'AIUsage',
     Account: 'Account',
     Session: 'Session',
     VerificationToken: 'VerificationToken',
-    NoteInteraction: 'NoteInteraction'
+    NoteInteraction: 'NoteInteraction',
+    Credits: 'Credits',
+    Payment: 'Payment'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -724,7 +740,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "note" | "tag" | "aIUsage" | "account" | "session" | "verificationToken" | "noteInteraction"
+      modelProps: "user" | "note" | "tag" | "account" | "session" | "verificationToken" | "noteInteraction" | "credits" | "payment"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -947,80 +963,6 @@ export namespace Prisma {
           count: {
             args: Prisma.TagCountArgs<ExtArgs>
             result: $Utils.Optional<TagCountAggregateOutputType> | number
-          }
-        }
-      }
-      AIUsage: {
-        payload: Prisma.$AIUsagePayload<ExtArgs>
-        fields: Prisma.AIUsageFieldRefs
-        operations: {
-          findUnique: {
-            args: Prisma.AIUsageFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AIUsagePayload> | null
-          }
-          findUniqueOrThrow: {
-            args: Prisma.AIUsageFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AIUsagePayload>
-          }
-          findFirst: {
-            args: Prisma.AIUsageFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AIUsagePayload> | null
-          }
-          findFirstOrThrow: {
-            args: Prisma.AIUsageFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AIUsagePayload>
-          }
-          findMany: {
-            args: Prisma.AIUsageFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AIUsagePayload>[]
-          }
-          create: {
-            args: Prisma.AIUsageCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AIUsagePayload>
-          }
-          createMany: {
-            args: Prisma.AIUsageCreateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          createManyAndReturn: {
-            args: Prisma.AIUsageCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AIUsagePayload>[]
-          }
-          delete: {
-            args: Prisma.AIUsageDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AIUsagePayload>
-          }
-          update: {
-            args: Prisma.AIUsageUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AIUsagePayload>
-          }
-          deleteMany: {
-            args: Prisma.AIUsageDeleteManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          updateMany: {
-            args: Prisma.AIUsageUpdateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          updateManyAndReturn: {
-            args: Prisma.AIUsageUpdateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AIUsagePayload>[]
-          }
-          upsert: {
-            args: Prisma.AIUsageUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AIUsagePayload>
-          }
-          aggregate: {
-            args: Prisma.AIUsageAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregateAIUsage>
-          }
-          groupBy: {
-            args: Prisma.AIUsageGroupByArgs<ExtArgs>
-            result: $Utils.Optional<AIUsageGroupByOutputType>[]
-          }
-          count: {
-            args: Prisma.AIUsageCountArgs<ExtArgs>
-            result: $Utils.Optional<AIUsageCountAggregateOutputType> | number
           }
         }
       }
@@ -1320,6 +1262,154 @@ export namespace Prisma {
           }
         }
       }
+      Credits: {
+        payload: Prisma.$CreditsPayload<ExtArgs>
+        fields: Prisma.CreditsFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CreditsFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CreditsPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CreditsFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CreditsPayload>
+          }
+          findFirst: {
+            args: Prisma.CreditsFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CreditsPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CreditsFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CreditsPayload>
+          }
+          findMany: {
+            args: Prisma.CreditsFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CreditsPayload>[]
+          }
+          create: {
+            args: Prisma.CreditsCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CreditsPayload>
+          }
+          createMany: {
+            args: Prisma.CreditsCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.CreditsCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CreditsPayload>[]
+          }
+          delete: {
+            args: Prisma.CreditsDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CreditsPayload>
+          }
+          update: {
+            args: Prisma.CreditsUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CreditsPayload>
+          }
+          deleteMany: {
+            args: Prisma.CreditsDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CreditsUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.CreditsUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CreditsPayload>[]
+          }
+          upsert: {
+            args: Prisma.CreditsUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CreditsPayload>
+          }
+          aggregate: {
+            args: Prisma.CreditsAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCredits>
+          }
+          groupBy: {
+            args: Prisma.CreditsGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CreditsGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CreditsCountArgs<ExtArgs>
+            result: $Utils.Optional<CreditsCountAggregateOutputType> | number
+          }
+        }
+      }
+      Payment: {
+        payload: Prisma.$PaymentPayload<ExtArgs>
+        fields: Prisma.PaymentFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PaymentFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PaymentFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentPayload>
+          }
+          findFirst: {
+            args: Prisma.PaymentFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PaymentFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentPayload>
+          }
+          findMany: {
+            args: Prisma.PaymentFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentPayload>[]
+          }
+          create: {
+            args: Prisma.PaymentCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentPayload>
+          }
+          createMany: {
+            args: Prisma.PaymentCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PaymentCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentPayload>[]
+          }
+          delete: {
+            args: Prisma.PaymentDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentPayload>
+          }
+          update: {
+            args: Prisma.PaymentUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentPayload>
+          }
+          deleteMany: {
+            args: Prisma.PaymentDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PaymentUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.PaymentUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentPayload>[]
+          }
+          upsert: {
+            args: Prisma.PaymentUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentPayload>
+          }
+          aggregate: {
+            args: Prisma.PaymentAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePayment>
+          }
+          groupBy: {
+            args: Prisma.PaymentGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PaymentGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PaymentCountArgs<ExtArgs>
+            result: $Utils.Optional<PaymentCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1407,11 +1497,12 @@ export namespace Prisma {
     user?: UserOmit
     note?: NoteOmit
     tag?: TagOmit
-    aIUsage?: AIUsageOmit
     account?: AccountOmit
     session?: SessionOmit
     verificationToken?: VerificationTokenOmit
     noteInteraction?: NoteInteractionOmit
+    credits?: CreditsOmit
+    payment?: PaymentOmit
   }
 
   /* Types for Logging */
@@ -1510,7 +1601,7 @@ export namespace Prisma {
     sessions: number
     notes: number
     tags: number
-    aiUsage: number
+    payments: number
     interactions: number
   }
 
@@ -1519,7 +1610,7 @@ export namespace Prisma {
     sessions?: boolean | UserCountOutputTypeCountSessionsArgs
     notes?: boolean | UserCountOutputTypeCountNotesArgs
     tags?: boolean | UserCountOutputTypeCountTagsArgs
-    aiUsage?: boolean | UserCountOutputTypeCountAiUsageArgs
+    payments?: boolean | UserCountOutputTypeCountPaymentsArgs
     interactions?: boolean | UserCountOutputTypeCountInteractionsArgs
   }
 
@@ -1565,8 +1656,8 @@ export namespace Prisma {
   /**
    * UserCountOutputType without action
    */
-  export type UserCountOutputTypeCountAiUsageArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: AIUsageWhereInput
+  export type UserCountOutputTypeCountPaymentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PaymentWhereInput
   }
 
   /**
@@ -1844,7 +1935,8 @@ export namespace Prisma {
     sessions?: boolean | User$sessionsArgs<ExtArgs>
     notes?: boolean | User$notesArgs<ExtArgs>
     tags?: boolean | User$tagsArgs<ExtArgs>
-    aiUsage?: boolean | User$aiUsageArgs<ExtArgs>
+    credits?: boolean | User$creditsArgs<ExtArgs>
+    payments?: boolean | User$paymentsArgs<ExtArgs>
     interactions?: boolean | User$interactionsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
@@ -1888,7 +1980,8 @@ export namespace Prisma {
     sessions?: boolean | User$sessionsArgs<ExtArgs>
     notes?: boolean | User$notesArgs<ExtArgs>
     tags?: boolean | User$tagsArgs<ExtArgs>
-    aiUsage?: boolean | User$aiUsageArgs<ExtArgs>
+    credits?: boolean | User$creditsArgs<ExtArgs>
+    payments?: boolean | User$paymentsArgs<ExtArgs>
     interactions?: boolean | User$interactionsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
@@ -1902,7 +1995,8 @@ export namespace Prisma {
       sessions: Prisma.$SessionPayload<ExtArgs>[]
       notes: Prisma.$NotePayload<ExtArgs>[]
       tags: Prisma.$TagPayload<ExtArgs>[]
-      aiUsage: Prisma.$AIUsagePayload<ExtArgs>[]
+      credits: Prisma.$CreditsPayload<ExtArgs> | null
+      payments: Prisma.$PaymentPayload<ExtArgs>[]
       interactions: Prisma.$NoteInteractionPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -2312,7 +2406,8 @@ export namespace Prisma {
     sessions<T extends User$sessionsArgs<ExtArgs> = {}>(args?: Subset<T, User$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     notes<T extends User$notesArgs<ExtArgs> = {}>(args?: Subset<T, User$notesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     tags<T extends User$tagsArgs<ExtArgs> = {}>(args?: Subset<T, User$tagsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TagPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    aiUsage<T extends User$aiUsageArgs<ExtArgs> = {}>(args?: Subset<T, User$aiUsageArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AIUsagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    credits<T extends User$creditsArgs<ExtArgs> = {}>(args?: Subset<T, User$creditsArgs<ExtArgs>>): Prisma__CreditsClient<$Result.GetResult<Prisma.$CreditsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    payments<T extends User$paymentsArgs<ExtArgs> = {}>(args?: Subset<T, User$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     interactions<T extends User$interactionsArgs<ExtArgs> = {}>(args?: Subset<T, User$interactionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NoteInteractionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -2835,27 +2930,46 @@ export namespace Prisma {
   }
 
   /**
-   * User.aiUsage
+   * User.credits
    */
-  export type User$aiUsageArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type User$creditsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the AIUsage
+     * Select specific fields to fetch from the Credits
      */
-    select?: AIUsageSelect<ExtArgs> | null
+    select?: CreditsSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the AIUsage
+     * Omit specific fields from the Credits
      */
-    omit?: AIUsageOmit<ExtArgs> | null
+    omit?: CreditsOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: AIUsageInclude<ExtArgs> | null
-    where?: AIUsageWhereInput
-    orderBy?: AIUsageOrderByWithRelationInput | AIUsageOrderByWithRelationInput[]
-    cursor?: AIUsageWhereUniqueInput
+    include?: CreditsInclude<ExtArgs> | null
+    where?: CreditsWhereInput
+  }
+
+  /**
+   * User.payments
+   */
+  export type User$paymentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Payment
+     */
+    omit?: PaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentInclude<ExtArgs> | null
+    where?: PaymentWhereInput
+    orderBy?: PaymentOrderByWithRelationInput | PaymentOrderByWithRelationInput[]
+    cursor?: PaymentWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: AIUsageScalarFieldEnum | AIUsageScalarFieldEnum[]
+    distinct?: PaymentScalarFieldEnum | PaymentScalarFieldEnum[]
   }
 
   /**
@@ -5128,1085 +5242,6 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: TagInclude<ExtArgs> | null
-  }
-
-
-  /**
-   * Model AIUsage
-   */
-
-  export type AggregateAIUsage = {
-    _count: AIUsageCountAggregateOutputType | null
-    _avg: AIUsageAvgAggregateOutputType | null
-    _sum: AIUsageSumAggregateOutputType | null
-    _min: AIUsageMinAggregateOutputType | null
-    _max: AIUsageMaxAggregateOutputType | null
-  }
-
-  export type AIUsageAvgAggregateOutputType = {
-    totalTokensUsed: number | null
-  }
-
-  export type AIUsageSumAggregateOutputType = {
-    totalTokensUsed: number | null
-  }
-
-  export type AIUsageMinAggregateOutputType = {
-    id: string | null
-    userId: string | null
-    totalTokensUsed: number | null
-    lastUpdated: Date | null
-  }
-
-  export type AIUsageMaxAggregateOutputType = {
-    id: string | null
-    userId: string | null
-    totalTokensUsed: number | null
-    lastUpdated: Date | null
-  }
-
-  export type AIUsageCountAggregateOutputType = {
-    id: number
-    userId: number
-    totalTokensUsed: number
-    lastUpdated: number
-    _all: number
-  }
-
-
-  export type AIUsageAvgAggregateInputType = {
-    totalTokensUsed?: true
-  }
-
-  export type AIUsageSumAggregateInputType = {
-    totalTokensUsed?: true
-  }
-
-  export type AIUsageMinAggregateInputType = {
-    id?: true
-    userId?: true
-    totalTokensUsed?: true
-    lastUpdated?: true
-  }
-
-  export type AIUsageMaxAggregateInputType = {
-    id?: true
-    userId?: true
-    totalTokensUsed?: true
-    lastUpdated?: true
-  }
-
-  export type AIUsageCountAggregateInputType = {
-    id?: true
-    userId?: true
-    totalTokensUsed?: true
-    lastUpdated?: true
-    _all?: true
-  }
-
-  export type AIUsageAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which AIUsage to aggregate.
-     */
-    where?: AIUsageWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of AIUsages to fetch.
-     */
-    orderBy?: AIUsageOrderByWithRelationInput | AIUsageOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the start position
-     */
-    cursor?: AIUsageWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` AIUsages from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` AIUsages.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Count returned AIUsages
-    **/
-    _count?: true | AIUsageCountAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to average
-    **/
-    _avg?: AIUsageAvgAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to sum
-    **/
-    _sum?: AIUsageSumAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the minimum value
-    **/
-    _min?: AIUsageMinAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the maximum value
-    **/
-    _max?: AIUsageMaxAggregateInputType
-  }
-
-  export type GetAIUsageAggregateType<T extends AIUsageAggregateArgs> = {
-        [P in keyof T & keyof AggregateAIUsage]: P extends '_count' | 'count'
-      ? T[P] extends true
-        ? number
-        : GetScalarType<T[P], AggregateAIUsage[P]>
-      : GetScalarType<T[P], AggregateAIUsage[P]>
-  }
-
-
-
-
-  export type AIUsageGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: AIUsageWhereInput
-    orderBy?: AIUsageOrderByWithAggregationInput | AIUsageOrderByWithAggregationInput[]
-    by: AIUsageScalarFieldEnum[] | AIUsageScalarFieldEnum
-    having?: AIUsageScalarWhereWithAggregatesInput
-    take?: number
-    skip?: number
-    _count?: AIUsageCountAggregateInputType | true
-    _avg?: AIUsageAvgAggregateInputType
-    _sum?: AIUsageSumAggregateInputType
-    _min?: AIUsageMinAggregateInputType
-    _max?: AIUsageMaxAggregateInputType
-  }
-
-  export type AIUsageGroupByOutputType = {
-    id: string
-    userId: string
-    totalTokensUsed: number
-    lastUpdated: Date
-    _count: AIUsageCountAggregateOutputType | null
-    _avg: AIUsageAvgAggregateOutputType | null
-    _sum: AIUsageSumAggregateOutputType | null
-    _min: AIUsageMinAggregateOutputType | null
-    _max: AIUsageMaxAggregateOutputType | null
-  }
-
-  type GetAIUsageGroupByPayload<T extends AIUsageGroupByArgs> = Prisma.PrismaPromise<
-    Array<
-      PickEnumerable<AIUsageGroupByOutputType, T['by']> &
-        {
-          [P in ((keyof T) & (keyof AIUsageGroupByOutputType))]: P extends '_count'
-            ? T[P] extends boolean
-              ? number
-              : GetScalarType<T[P], AIUsageGroupByOutputType[P]>
-            : GetScalarType<T[P], AIUsageGroupByOutputType[P]>
-        }
-      >
-    >
-
-
-  export type AIUsageSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    userId?: boolean
-    totalTokensUsed?: boolean
-    lastUpdated?: boolean
-    user?: boolean | UserDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["aIUsage"]>
-
-  export type AIUsageSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    userId?: boolean
-    totalTokensUsed?: boolean
-    lastUpdated?: boolean
-    user?: boolean | UserDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["aIUsage"]>
-
-  export type AIUsageSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    userId?: boolean
-    totalTokensUsed?: boolean
-    lastUpdated?: boolean
-    user?: boolean | UserDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["aIUsage"]>
-
-  export type AIUsageSelectScalar = {
-    id?: boolean
-    userId?: boolean
-    totalTokensUsed?: boolean
-    lastUpdated?: boolean
-  }
-
-  export type AIUsageOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "totalTokensUsed" | "lastUpdated", ExtArgs["result"]["aIUsage"]>
-  export type AIUsageInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    user?: boolean | UserDefaultArgs<ExtArgs>
-  }
-  export type AIUsageIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    user?: boolean | UserDefaultArgs<ExtArgs>
-  }
-  export type AIUsageIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    user?: boolean | UserDefaultArgs<ExtArgs>
-  }
-
-  export type $AIUsagePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "AIUsage"
-    objects: {
-      user: Prisma.$UserPayload<ExtArgs>
-    }
-    scalars: $Extensions.GetPayloadResult<{
-      id: string
-      userId: string
-      totalTokensUsed: number
-      lastUpdated: Date
-    }, ExtArgs["result"]["aIUsage"]>
-    composites: {}
-  }
-
-  type AIUsageGetPayload<S extends boolean | null | undefined | AIUsageDefaultArgs> = $Result.GetResult<Prisma.$AIUsagePayload, S>
-
-  type AIUsageCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
-    Omit<AIUsageFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
-      select?: AIUsageCountAggregateInputType | true
-    }
-
-  export interface AIUsageDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AIUsage'], meta: { name: 'AIUsage' } }
-    /**
-     * Find zero or one AIUsage that matches the filter.
-     * @param {AIUsageFindUniqueArgs} args - Arguments to find a AIUsage
-     * @example
-     * // Get one AIUsage
-     * const aIUsage = await prisma.aIUsage.findUnique({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUnique<T extends AIUsageFindUniqueArgs>(args: SelectSubset<T, AIUsageFindUniqueArgs<ExtArgs>>): Prisma__AIUsageClient<$Result.GetResult<Prisma.$AIUsagePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find one AIUsage that matches the filter or throw an error with `error.code='P2025'`
-     * if no matches were found.
-     * @param {AIUsageFindUniqueOrThrowArgs} args - Arguments to find a AIUsage
-     * @example
-     * // Get one AIUsage
-     * const aIUsage = await prisma.aIUsage.findUniqueOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUniqueOrThrow<T extends AIUsageFindUniqueOrThrowArgs>(args: SelectSubset<T, AIUsageFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AIUsageClient<$Result.GetResult<Prisma.$AIUsagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find the first AIUsage that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {AIUsageFindFirstArgs} args - Arguments to find a AIUsage
-     * @example
-     * // Get one AIUsage
-     * const aIUsage = await prisma.aIUsage.findFirst({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirst<T extends AIUsageFindFirstArgs>(args?: SelectSubset<T, AIUsageFindFirstArgs<ExtArgs>>): Prisma__AIUsageClient<$Result.GetResult<Prisma.$AIUsagePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find the first AIUsage that matches the filter or
-     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {AIUsageFindFirstOrThrowArgs} args - Arguments to find a AIUsage
-     * @example
-     * // Get one AIUsage
-     * const aIUsage = await prisma.aIUsage.findFirstOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirstOrThrow<T extends AIUsageFindFirstOrThrowArgs>(args?: SelectSubset<T, AIUsageFindFirstOrThrowArgs<ExtArgs>>): Prisma__AIUsageClient<$Result.GetResult<Prisma.$AIUsagePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find zero or more AIUsages that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {AIUsageFindManyArgs} args - Arguments to filter and select certain fields only.
-     * @example
-     * // Get all AIUsages
-     * const aIUsages = await prisma.aIUsage.findMany()
-     * 
-     * // Get first 10 AIUsages
-     * const aIUsages = await prisma.aIUsage.findMany({ take: 10 })
-     * 
-     * // Only select the `id`
-     * const aIUsageWithIdOnly = await prisma.aIUsage.findMany({ select: { id: true } })
-     * 
-     */
-    findMany<T extends AIUsageFindManyArgs>(args?: SelectSubset<T, AIUsageFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AIUsagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
-
-    /**
-     * Create a AIUsage.
-     * @param {AIUsageCreateArgs} args - Arguments to create a AIUsage.
-     * @example
-     * // Create one AIUsage
-     * const AIUsage = await prisma.aIUsage.create({
-     *   data: {
-     *     // ... data to create a AIUsage
-     *   }
-     * })
-     * 
-     */
-    create<T extends AIUsageCreateArgs>(args: SelectSubset<T, AIUsageCreateArgs<ExtArgs>>): Prisma__AIUsageClient<$Result.GetResult<Prisma.$AIUsagePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Create many AIUsages.
-     * @param {AIUsageCreateManyArgs} args - Arguments to create many AIUsages.
-     * @example
-     * // Create many AIUsages
-     * const aIUsage = await prisma.aIUsage.createMany({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     *     
-     */
-    createMany<T extends AIUsageCreateManyArgs>(args?: SelectSubset<T, AIUsageCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Create many AIUsages and returns the data saved in the database.
-     * @param {AIUsageCreateManyAndReturnArgs} args - Arguments to create many AIUsages.
-     * @example
-     * // Create many AIUsages
-     * const aIUsage = await prisma.aIUsage.createManyAndReturn({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Create many AIUsages and only return the `id`
-     * const aIUsageWithIdOnly = await prisma.aIUsage.createManyAndReturn({
-     *   select: { id: true },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    createManyAndReturn<T extends AIUsageCreateManyAndReturnArgs>(args?: SelectSubset<T, AIUsageCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AIUsagePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-    /**
-     * Delete a AIUsage.
-     * @param {AIUsageDeleteArgs} args - Arguments to delete one AIUsage.
-     * @example
-     * // Delete one AIUsage
-     * const AIUsage = await prisma.aIUsage.delete({
-     *   where: {
-     *     // ... filter to delete one AIUsage
-     *   }
-     * })
-     * 
-     */
-    delete<T extends AIUsageDeleteArgs>(args: SelectSubset<T, AIUsageDeleteArgs<ExtArgs>>): Prisma__AIUsageClient<$Result.GetResult<Prisma.$AIUsagePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Update one AIUsage.
-     * @param {AIUsageUpdateArgs} args - Arguments to update one AIUsage.
-     * @example
-     * // Update one AIUsage
-     * const aIUsage = await prisma.aIUsage.update({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    update<T extends AIUsageUpdateArgs>(args: SelectSubset<T, AIUsageUpdateArgs<ExtArgs>>): Prisma__AIUsageClient<$Result.GetResult<Prisma.$AIUsagePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Delete zero or more AIUsages.
-     * @param {AIUsageDeleteManyArgs} args - Arguments to filter AIUsages to delete.
-     * @example
-     * // Delete a few AIUsages
-     * const { count } = await prisma.aIUsage.deleteMany({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     * 
-     */
-    deleteMany<T extends AIUsageDeleteManyArgs>(args?: SelectSubset<T, AIUsageDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more AIUsages.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {AIUsageUpdateManyArgs} args - Arguments to update one or more rows.
-     * @example
-     * // Update many AIUsages
-     * const aIUsage = await prisma.aIUsage.updateMany({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    updateMany<T extends AIUsageUpdateManyArgs>(args: SelectSubset<T, AIUsageUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more AIUsages and returns the data updated in the database.
-     * @param {AIUsageUpdateManyAndReturnArgs} args - Arguments to update many AIUsages.
-     * @example
-     * // Update many AIUsages
-     * const aIUsage = await prisma.aIUsage.updateManyAndReturn({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Update zero or more AIUsages and only return the `id`
-     * const aIUsageWithIdOnly = await prisma.aIUsage.updateManyAndReturn({
-     *   select: { id: true },
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    updateManyAndReturn<T extends AIUsageUpdateManyAndReturnArgs>(args: SelectSubset<T, AIUsageUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AIUsagePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
-
-    /**
-     * Create or update one AIUsage.
-     * @param {AIUsageUpsertArgs} args - Arguments to update or create a AIUsage.
-     * @example
-     * // Update or create a AIUsage
-     * const aIUsage = await prisma.aIUsage.upsert({
-     *   create: {
-     *     // ... data to create a AIUsage
-     *   },
-     *   update: {
-     *     // ... in case it already exists, update
-     *   },
-     *   where: {
-     *     // ... the filter for the AIUsage we want to update
-     *   }
-     * })
-     */
-    upsert<T extends AIUsageUpsertArgs>(args: SelectSubset<T, AIUsageUpsertArgs<ExtArgs>>): Prisma__AIUsageClient<$Result.GetResult<Prisma.$AIUsagePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-
-    /**
-     * Count the number of AIUsages.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {AIUsageCountArgs} args - Arguments to filter AIUsages to count.
-     * @example
-     * // Count the number of AIUsages
-     * const count = await prisma.aIUsage.count({
-     *   where: {
-     *     // ... the filter for the AIUsages we want to count
-     *   }
-     * })
-    **/
-    count<T extends AIUsageCountArgs>(
-      args?: Subset<T, AIUsageCountArgs>,
-    ): Prisma.PrismaPromise<
-      T extends $Utils.Record<'select', any>
-        ? T['select'] extends true
-          ? number
-          : GetScalarType<T['select'], AIUsageCountAggregateOutputType>
-        : number
-    >
-
-    /**
-     * Allows you to perform aggregations operations on a AIUsage.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {AIUsageAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
-     * @example
-     * // Ordered by age ascending
-     * // Where email contains prisma.io
-     * // Limited to the 10 users
-     * const aggregations = await prisma.user.aggregate({
-     *   _avg: {
-     *     age: true,
-     *   },
-     *   where: {
-     *     email: {
-     *       contains: "prisma.io",
-     *     },
-     *   },
-     *   orderBy: {
-     *     age: "asc",
-     *   },
-     *   take: 10,
-     * })
-    **/
-    aggregate<T extends AIUsageAggregateArgs>(args: Subset<T, AIUsageAggregateArgs>): Prisma.PrismaPromise<GetAIUsageAggregateType<T>>
-
-    /**
-     * Group by AIUsage.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {AIUsageGroupByArgs} args - Group by arguments.
-     * @example
-     * // Group by city, order by createdAt, get count
-     * const result = await prisma.user.groupBy({
-     *   by: ['city', 'createdAt'],
-     *   orderBy: {
-     *     createdAt: true
-     *   },
-     *   _count: {
-     *     _all: true
-     *   },
-     * })
-     * 
-    **/
-    groupBy<
-      T extends AIUsageGroupByArgs,
-      HasSelectOrTake extends Or<
-        Extends<'skip', Keys<T>>,
-        Extends<'take', Keys<T>>
-      >,
-      OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: AIUsageGroupByArgs['orderBy'] }
-        : { orderBy?: AIUsageGroupByArgs['orderBy'] },
-      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
-      ByFields extends MaybeTupleToUnion<T['by']>,
-      ByValid extends Has<ByFields, OrderFields>,
-      HavingFields extends GetHavingFields<T['having']>,
-      HavingValid extends Has<ByFields, HavingFields>,
-      ByEmpty extends T['by'] extends never[] ? True : False,
-      InputErrors extends ByEmpty extends True
-      ? `Error: "by" must not be empty.`
-      : HavingValid extends False
-      ? {
-          [P in HavingFields]: P extends ByFields
-            ? never
-            : P extends string
-            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
-            : [
-                Error,
-                'Field ',
-                P,
-                ` in "having" needs to be provided in "by"`,
-              ]
-        }[HavingFields]
-      : 'take' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "take", you also need to provide "orderBy"'
-      : 'skip' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "skip", you also need to provide "orderBy"'
-      : ByValid extends True
-      ? {}
-      : {
-          [P in OrderFields]: P extends ByFields
-            ? never
-            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-        }[OrderFields]
-    >(args: SubsetIntersection<T, AIUsageGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAIUsageGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
-  /**
-   * Fields of the AIUsage model
-   */
-  readonly fields: AIUsageFieldRefs;
-  }
-
-  /**
-   * The delegate class that acts as a "Promise-like" for AIUsage.
-   * Why is this prefixed with `Prisma__`?
-   * Because we want to prevent naming conflicts as mentioned in
-   * https://github.com/prisma/prisma-client-js/issues/707
-   */
-  export interface Prisma__AIUsageClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
-    readonly [Symbol.toStringTag]: "PrismaPromise"
-    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    /**
-     * Attaches callbacks for the resolution and/or rejection of the Promise.
-     * @param onfulfilled The callback to execute when the Promise is resolved.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of which ever callback is executed.
-     */
-    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
-    /**
-     * Attaches a callback for only the rejection of the Promise.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of the callback.
-     */
-    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
-    /**
-     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
-     * resolved value cannot be modified from the callback.
-     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
-     * @returns A Promise for the completion of the callback.
-     */
-    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
-  }
-
-
-
-
-  /**
-   * Fields of the AIUsage model
-   */
-  interface AIUsageFieldRefs {
-    readonly id: FieldRef<"AIUsage", 'String'>
-    readonly userId: FieldRef<"AIUsage", 'String'>
-    readonly totalTokensUsed: FieldRef<"AIUsage", 'Int'>
-    readonly lastUpdated: FieldRef<"AIUsage", 'DateTime'>
-  }
-    
-
-  // Custom InputTypes
-  /**
-   * AIUsage findUnique
-   */
-  export type AIUsageFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the AIUsage
-     */
-    select?: AIUsageSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the AIUsage
-     */
-    omit?: AIUsageOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AIUsageInclude<ExtArgs> | null
-    /**
-     * Filter, which AIUsage to fetch.
-     */
-    where: AIUsageWhereUniqueInput
-  }
-
-  /**
-   * AIUsage findUniqueOrThrow
-   */
-  export type AIUsageFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the AIUsage
-     */
-    select?: AIUsageSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the AIUsage
-     */
-    omit?: AIUsageOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AIUsageInclude<ExtArgs> | null
-    /**
-     * Filter, which AIUsage to fetch.
-     */
-    where: AIUsageWhereUniqueInput
-  }
-
-  /**
-   * AIUsage findFirst
-   */
-  export type AIUsageFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the AIUsage
-     */
-    select?: AIUsageSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the AIUsage
-     */
-    omit?: AIUsageOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AIUsageInclude<ExtArgs> | null
-    /**
-     * Filter, which AIUsage to fetch.
-     */
-    where?: AIUsageWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of AIUsages to fetch.
-     */
-    orderBy?: AIUsageOrderByWithRelationInput | AIUsageOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for AIUsages.
-     */
-    cursor?: AIUsageWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` AIUsages from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` AIUsages.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of AIUsages.
-     */
-    distinct?: AIUsageScalarFieldEnum | AIUsageScalarFieldEnum[]
-  }
-
-  /**
-   * AIUsage findFirstOrThrow
-   */
-  export type AIUsageFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the AIUsage
-     */
-    select?: AIUsageSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the AIUsage
-     */
-    omit?: AIUsageOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AIUsageInclude<ExtArgs> | null
-    /**
-     * Filter, which AIUsage to fetch.
-     */
-    where?: AIUsageWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of AIUsages to fetch.
-     */
-    orderBy?: AIUsageOrderByWithRelationInput | AIUsageOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for AIUsages.
-     */
-    cursor?: AIUsageWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` AIUsages from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` AIUsages.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of AIUsages.
-     */
-    distinct?: AIUsageScalarFieldEnum | AIUsageScalarFieldEnum[]
-  }
-
-  /**
-   * AIUsage findMany
-   */
-  export type AIUsageFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the AIUsage
-     */
-    select?: AIUsageSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the AIUsage
-     */
-    omit?: AIUsageOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AIUsageInclude<ExtArgs> | null
-    /**
-     * Filter, which AIUsages to fetch.
-     */
-    where?: AIUsageWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of AIUsages to fetch.
-     */
-    orderBy?: AIUsageOrderByWithRelationInput | AIUsageOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for listing AIUsages.
-     */
-    cursor?: AIUsageWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` AIUsages from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` AIUsages.
-     */
-    skip?: number
-    distinct?: AIUsageScalarFieldEnum | AIUsageScalarFieldEnum[]
-  }
-
-  /**
-   * AIUsage create
-   */
-  export type AIUsageCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the AIUsage
-     */
-    select?: AIUsageSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the AIUsage
-     */
-    omit?: AIUsageOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AIUsageInclude<ExtArgs> | null
-    /**
-     * The data needed to create a AIUsage.
-     */
-    data: XOR<AIUsageCreateInput, AIUsageUncheckedCreateInput>
-  }
-
-  /**
-   * AIUsage createMany
-   */
-  export type AIUsageCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to create many AIUsages.
-     */
-    data: AIUsageCreateManyInput | AIUsageCreateManyInput[]
-    skipDuplicates?: boolean
-  }
-
-  /**
-   * AIUsage createManyAndReturn
-   */
-  export type AIUsageCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the AIUsage
-     */
-    select?: AIUsageSelectCreateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the AIUsage
-     */
-    omit?: AIUsageOmit<ExtArgs> | null
-    /**
-     * The data used to create many AIUsages.
-     */
-    data: AIUsageCreateManyInput | AIUsageCreateManyInput[]
-    skipDuplicates?: boolean
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AIUsageIncludeCreateManyAndReturn<ExtArgs> | null
-  }
-
-  /**
-   * AIUsage update
-   */
-  export type AIUsageUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the AIUsage
-     */
-    select?: AIUsageSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the AIUsage
-     */
-    omit?: AIUsageOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AIUsageInclude<ExtArgs> | null
-    /**
-     * The data needed to update a AIUsage.
-     */
-    data: XOR<AIUsageUpdateInput, AIUsageUncheckedUpdateInput>
-    /**
-     * Choose, which AIUsage to update.
-     */
-    where: AIUsageWhereUniqueInput
-  }
-
-  /**
-   * AIUsage updateMany
-   */
-  export type AIUsageUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to update AIUsages.
-     */
-    data: XOR<AIUsageUpdateManyMutationInput, AIUsageUncheckedUpdateManyInput>
-    /**
-     * Filter which AIUsages to update
-     */
-    where?: AIUsageWhereInput
-    /**
-     * Limit how many AIUsages to update.
-     */
-    limit?: number
-  }
-
-  /**
-   * AIUsage updateManyAndReturn
-   */
-  export type AIUsageUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the AIUsage
-     */
-    select?: AIUsageSelectUpdateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the AIUsage
-     */
-    omit?: AIUsageOmit<ExtArgs> | null
-    /**
-     * The data used to update AIUsages.
-     */
-    data: XOR<AIUsageUpdateManyMutationInput, AIUsageUncheckedUpdateManyInput>
-    /**
-     * Filter which AIUsages to update
-     */
-    where?: AIUsageWhereInput
-    /**
-     * Limit how many AIUsages to update.
-     */
-    limit?: number
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AIUsageIncludeUpdateManyAndReturn<ExtArgs> | null
-  }
-
-  /**
-   * AIUsage upsert
-   */
-  export type AIUsageUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the AIUsage
-     */
-    select?: AIUsageSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the AIUsage
-     */
-    omit?: AIUsageOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AIUsageInclude<ExtArgs> | null
-    /**
-     * The filter to search for the AIUsage to update in case it exists.
-     */
-    where: AIUsageWhereUniqueInput
-    /**
-     * In case the AIUsage found by the `where` argument doesn't exist, create a new AIUsage with this data.
-     */
-    create: XOR<AIUsageCreateInput, AIUsageUncheckedCreateInput>
-    /**
-     * In case the AIUsage was found with the provided `where` argument, update it with this data.
-     */
-    update: XOR<AIUsageUpdateInput, AIUsageUncheckedUpdateInput>
-  }
-
-  /**
-   * AIUsage delete
-   */
-  export type AIUsageDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the AIUsage
-     */
-    select?: AIUsageSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the AIUsage
-     */
-    omit?: AIUsageOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AIUsageInclude<ExtArgs> | null
-    /**
-     * Filter which AIUsage to delete.
-     */
-    where: AIUsageWhereUniqueInput
-  }
-
-  /**
-   * AIUsage deleteMany
-   */
-  export type AIUsageDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which AIUsages to delete
-     */
-    where?: AIUsageWhereInput
-    /**
-     * Limit how many AIUsages to delete.
-     */
-    limit?: number
-  }
-
-  /**
-   * AIUsage without action
-   */
-  export type AIUsageDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the AIUsage
-     */
-    select?: AIUsageSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the AIUsage
-     */
-    omit?: AIUsageOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AIUsageInclude<ExtArgs> | null
   }
 
 
@@ -10532,6 +9567,2207 @@ export namespace Prisma {
 
 
   /**
+   * Model Credits
+   */
+
+  export type AggregateCredits = {
+    _count: CreditsCountAggregateOutputType | null
+    _avg: CreditsAvgAggregateOutputType | null
+    _sum: CreditsSumAggregateOutputType | null
+    _min: CreditsMinAggregateOutputType | null
+    _max: CreditsMaxAggregateOutputType | null
+  }
+
+  export type CreditsAvgAggregateOutputType = {
+    amount: number | null
+  }
+
+  export type CreditsSumAggregateOutputType = {
+    amount: number | null
+  }
+
+  export type CreditsMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    amount: number | null
+    lastUpdated: Date | null
+  }
+
+  export type CreditsMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    amount: number | null
+    lastUpdated: Date | null
+  }
+
+  export type CreditsCountAggregateOutputType = {
+    id: number
+    userId: number
+    amount: number
+    lastUpdated: number
+    _all: number
+  }
+
+
+  export type CreditsAvgAggregateInputType = {
+    amount?: true
+  }
+
+  export type CreditsSumAggregateInputType = {
+    amount?: true
+  }
+
+  export type CreditsMinAggregateInputType = {
+    id?: true
+    userId?: true
+    amount?: true
+    lastUpdated?: true
+  }
+
+  export type CreditsMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    amount?: true
+    lastUpdated?: true
+  }
+
+  export type CreditsCountAggregateInputType = {
+    id?: true
+    userId?: true
+    amount?: true
+    lastUpdated?: true
+    _all?: true
+  }
+
+  export type CreditsAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Credits to aggregate.
+     */
+    where?: CreditsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Credits to fetch.
+     */
+    orderBy?: CreditsOrderByWithRelationInput | CreditsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CreditsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Credits from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Credits.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Credits
+    **/
+    _count?: true | CreditsCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: CreditsAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: CreditsSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CreditsMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CreditsMaxAggregateInputType
+  }
+
+  export type GetCreditsAggregateType<T extends CreditsAggregateArgs> = {
+        [P in keyof T & keyof AggregateCredits]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCredits[P]>
+      : GetScalarType<T[P], AggregateCredits[P]>
+  }
+
+
+
+
+  export type CreditsGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CreditsWhereInput
+    orderBy?: CreditsOrderByWithAggregationInput | CreditsOrderByWithAggregationInput[]
+    by: CreditsScalarFieldEnum[] | CreditsScalarFieldEnum
+    having?: CreditsScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CreditsCountAggregateInputType | true
+    _avg?: CreditsAvgAggregateInputType
+    _sum?: CreditsSumAggregateInputType
+    _min?: CreditsMinAggregateInputType
+    _max?: CreditsMaxAggregateInputType
+  }
+
+  export type CreditsGroupByOutputType = {
+    id: string
+    userId: string
+    amount: number
+    lastUpdated: Date
+    _count: CreditsCountAggregateOutputType | null
+    _avg: CreditsAvgAggregateOutputType | null
+    _sum: CreditsSumAggregateOutputType | null
+    _min: CreditsMinAggregateOutputType | null
+    _max: CreditsMaxAggregateOutputType | null
+  }
+
+  type GetCreditsGroupByPayload<T extends CreditsGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CreditsGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CreditsGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CreditsGroupByOutputType[P]>
+            : GetScalarType<T[P], CreditsGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CreditsSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    amount?: boolean
+    lastUpdated?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["credits"]>
+
+  export type CreditsSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    amount?: boolean
+    lastUpdated?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["credits"]>
+
+  export type CreditsSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    amount?: boolean
+    lastUpdated?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["credits"]>
+
+  export type CreditsSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    amount?: boolean
+    lastUpdated?: boolean
+  }
+
+  export type CreditsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "amount" | "lastUpdated", ExtArgs["result"]["credits"]>
+  export type CreditsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type CreditsIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type CreditsIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $CreditsPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Credits"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      amount: number
+      lastUpdated: Date
+    }, ExtArgs["result"]["credits"]>
+    composites: {}
+  }
+
+  type CreditsGetPayload<S extends boolean | null | undefined | CreditsDefaultArgs> = $Result.GetResult<Prisma.$CreditsPayload, S>
+
+  type CreditsCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<CreditsFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: CreditsCountAggregateInputType | true
+    }
+
+  export interface CreditsDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Credits'], meta: { name: 'Credits' } }
+    /**
+     * Find zero or one Credits that matches the filter.
+     * @param {CreditsFindUniqueArgs} args - Arguments to find a Credits
+     * @example
+     * // Get one Credits
+     * const credits = await prisma.credits.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CreditsFindUniqueArgs>(args: SelectSubset<T, CreditsFindUniqueArgs<ExtArgs>>): Prisma__CreditsClient<$Result.GetResult<Prisma.$CreditsPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Credits that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {CreditsFindUniqueOrThrowArgs} args - Arguments to find a Credits
+     * @example
+     * // Get one Credits
+     * const credits = await prisma.credits.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CreditsFindUniqueOrThrowArgs>(args: SelectSubset<T, CreditsFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CreditsClient<$Result.GetResult<Prisma.$CreditsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Credits that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CreditsFindFirstArgs} args - Arguments to find a Credits
+     * @example
+     * // Get one Credits
+     * const credits = await prisma.credits.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CreditsFindFirstArgs>(args?: SelectSubset<T, CreditsFindFirstArgs<ExtArgs>>): Prisma__CreditsClient<$Result.GetResult<Prisma.$CreditsPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Credits that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CreditsFindFirstOrThrowArgs} args - Arguments to find a Credits
+     * @example
+     * // Get one Credits
+     * const credits = await prisma.credits.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CreditsFindFirstOrThrowArgs>(args?: SelectSubset<T, CreditsFindFirstOrThrowArgs<ExtArgs>>): Prisma__CreditsClient<$Result.GetResult<Prisma.$CreditsPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Credits that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CreditsFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Credits
+     * const credits = await prisma.credits.findMany()
+     * 
+     * // Get first 10 Credits
+     * const credits = await prisma.credits.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const creditsWithIdOnly = await prisma.credits.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends CreditsFindManyArgs>(args?: SelectSubset<T, CreditsFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CreditsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Credits.
+     * @param {CreditsCreateArgs} args - Arguments to create a Credits.
+     * @example
+     * // Create one Credits
+     * const Credits = await prisma.credits.create({
+     *   data: {
+     *     // ... data to create a Credits
+     *   }
+     * })
+     * 
+     */
+    create<T extends CreditsCreateArgs>(args: SelectSubset<T, CreditsCreateArgs<ExtArgs>>): Prisma__CreditsClient<$Result.GetResult<Prisma.$CreditsPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Credits.
+     * @param {CreditsCreateManyArgs} args - Arguments to create many Credits.
+     * @example
+     * // Create many Credits
+     * const credits = await prisma.credits.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CreditsCreateManyArgs>(args?: SelectSubset<T, CreditsCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Credits and returns the data saved in the database.
+     * @param {CreditsCreateManyAndReturnArgs} args - Arguments to create many Credits.
+     * @example
+     * // Create many Credits
+     * const credits = await prisma.credits.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Credits and only return the `id`
+     * const creditsWithIdOnly = await prisma.credits.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends CreditsCreateManyAndReturnArgs>(args?: SelectSubset<T, CreditsCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CreditsPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Credits.
+     * @param {CreditsDeleteArgs} args - Arguments to delete one Credits.
+     * @example
+     * // Delete one Credits
+     * const Credits = await prisma.credits.delete({
+     *   where: {
+     *     // ... filter to delete one Credits
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CreditsDeleteArgs>(args: SelectSubset<T, CreditsDeleteArgs<ExtArgs>>): Prisma__CreditsClient<$Result.GetResult<Prisma.$CreditsPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Credits.
+     * @param {CreditsUpdateArgs} args - Arguments to update one Credits.
+     * @example
+     * // Update one Credits
+     * const credits = await prisma.credits.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CreditsUpdateArgs>(args: SelectSubset<T, CreditsUpdateArgs<ExtArgs>>): Prisma__CreditsClient<$Result.GetResult<Prisma.$CreditsPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Credits.
+     * @param {CreditsDeleteManyArgs} args - Arguments to filter Credits to delete.
+     * @example
+     * // Delete a few Credits
+     * const { count } = await prisma.credits.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CreditsDeleteManyArgs>(args?: SelectSubset<T, CreditsDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Credits.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CreditsUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Credits
+     * const credits = await prisma.credits.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CreditsUpdateManyArgs>(args: SelectSubset<T, CreditsUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Credits and returns the data updated in the database.
+     * @param {CreditsUpdateManyAndReturnArgs} args - Arguments to update many Credits.
+     * @example
+     * // Update many Credits
+     * const credits = await prisma.credits.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Credits and only return the `id`
+     * const creditsWithIdOnly = await prisma.credits.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends CreditsUpdateManyAndReturnArgs>(args: SelectSubset<T, CreditsUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CreditsPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Credits.
+     * @param {CreditsUpsertArgs} args - Arguments to update or create a Credits.
+     * @example
+     * // Update or create a Credits
+     * const credits = await prisma.credits.upsert({
+     *   create: {
+     *     // ... data to create a Credits
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Credits we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CreditsUpsertArgs>(args: SelectSubset<T, CreditsUpsertArgs<ExtArgs>>): Prisma__CreditsClient<$Result.GetResult<Prisma.$CreditsPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Credits.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CreditsCountArgs} args - Arguments to filter Credits to count.
+     * @example
+     * // Count the number of Credits
+     * const count = await prisma.credits.count({
+     *   where: {
+     *     // ... the filter for the Credits we want to count
+     *   }
+     * })
+    **/
+    count<T extends CreditsCountArgs>(
+      args?: Subset<T, CreditsCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CreditsCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Credits.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CreditsAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CreditsAggregateArgs>(args: Subset<T, CreditsAggregateArgs>): Prisma.PrismaPromise<GetCreditsAggregateType<T>>
+
+    /**
+     * Group by Credits.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CreditsGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CreditsGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CreditsGroupByArgs['orderBy'] }
+        : { orderBy?: CreditsGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CreditsGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCreditsGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Credits model
+   */
+  readonly fields: CreditsFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Credits.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CreditsClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Credits model
+   */
+  interface CreditsFieldRefs {
+    readonly id: FieldRef<"Credits", 'String'>
+    readonly userId: FieldRef<"Credits", 'String'>
+    readonly amount: FieldRef<"Credits", 'Int'>
+    readonly lastUpdated: FieldRef<"Credits", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Credits findUnique
+   */
+  export type CreditsFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Credits
+     */
+    select?: CreditsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Credits
+     */
+    omit?: CreditsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CreditsInclude<ExtArgs> | null
+    /**
+     * Filter, which Credits to fetch.
+     */
+    where: CreditsWhereUniqueInput
+  }
+
+  /**
+   * Credits findUniqueOrThrow
+   */
+  export type CreditsFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Credits
+     */
+    select?: CreditsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Credits
+     */
+    omit?: CreditsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CreditsInclude<ExtArgs> | null
+    /**
+     * Filter, which Credits to fetch.
+     */
+    where: CreditsWhereUniqueInput
+  }
+
+  /**
+   * Credits findFirst
+   */
+  export type CreditsFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Credits
+     */
+    select?: CreditsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Credits
+     */
+    omit?: CreditsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CreditsInclude<ExtArgs> | null
+    /**
+     * Filter, which Credits to fetch.
+     */
+    where?: CreditsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Credits to fetch.
+     */
+    orderBy?: CreditsOrderByWithRelationInput | CreditsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Credits.
+     */
+    cursor?: CreditsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Credits from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Credits.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Credits.
+     */
+    distinct?: CreditsScalarFieldEnum | CreditsScalarFieldEnum[]
+  }
+
+  /**
+   * Credits findFirstOrThrow
+   */
+  export type CreditsFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Credits
+     */
+    select?: CreditsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Credits
+     */
+    omit?: CreditsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CreditsInclude<ExtArgs> | null
+    /**
+     * Filter, which Credits to fetch.
+     */
+    where?: CreditsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Credits to fetch.
+     */
+    orderBy?: CreditsOrderByWithRelationInput | CreditsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Credits.
+     */
+    cursor?: CreditsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Credits from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Credits.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Credits.
+     */
+    distinct?: CreditsScalarFieldEnum | CreditsScalarFieldEnum[]
+  }
+
+  /**
+   * Credits findMany
+   */
+  export type CreditsFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Credits
+     */
+    select?: CreditsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Credits
+     */
+    omit?: CreditsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CreditsInclude<ExtArgs> | null
+    /**
+     * Filter, which Credits to fetch.
+     */
+    where?: CreditsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Credits to fetch.
+     */
+    orderBy?: CreditsOrderByWithRelationInput | CreditsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Credits.
+     */
+    cursor?: CreditsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Credits from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Credits.
+     */
+    skip?: number
+    distinct?: CreditsScalarFieldEnum | CreditsScalarFieldEnum[]
+  }
+
+  /**
+   * Credits create
+   */
+  export type CreditsCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Credits
+     */
+    select?: CreditsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Credits
+     */
+    omit?: CreditsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CreditsInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Credits.
+     */
+    data: XOR<CreditsCreateInput, CreditsUncheckedCreateInput>
+  }
+
+  /**
+   * Credits createMany
+   */
+  export type CreditsCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Credits.
+     */
+    data: CreditsCreateManyInput | CreditsCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Credits createManyAndReturn
+   */
+  export type CreditsCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Credits
+     */
+    select?: CreditsSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Credits
+     */
+    omit?: CreditsOmit<ExtArgs> | null
+    /**
+     * The data used to create many Credits.
+     */
+    data: CreditsCreateManyInput | CreditsCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CreditsIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Credits update
+   */
+  export type CreditsUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Credits
+     */
+    select?: CreditsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Credits
+     */
+    omit?: CreditsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CreditsInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Credits.
+     */
+    data: XOR<CreditsUpdateInput, CreditsUncheckedUpdateInput>
+    /**
+     * Choose, which Credits to update.
+     */
+    where: CreditsWhereUniqueInput
+  }
+
+  /**
+   * Credits updateMany
+   */
+  export type CreditsUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Credits.
+     */
+    data: XOR<CreditsUpdateManyMutationInput, CreditsUncheckedUpdateManyInput>
+    /**
+     * Filter which Credits to update
+     */
+    where?: CreditsWhereInput
+    /**
+     * Limit how many Credits to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Credits updateManyAndReturn
+   */
+  export type CreditsUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Credits
+     */
+    select?: CreditsSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Credits
+     */
+    omit?: CreditsOmit<ExtArgs> | null
+    /**
+     * The data used to update Credits.
+     */
+    data: XOR<CreditsUpdateManyMutationInput, CreditsUncheckedUpdateManyInput>
+    /**
+     * Filter which Credits to update
+     */
+    where?: CreditsWhereInput
+    /**
+     * Limit how many Credits to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CreditsIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Credits upsert
+   */
+  export type CreditsUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Credits
+     */
+    select?: CreditsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Credits
+     */
+    omit?: CreditsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CreditsInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Credits to update in case it exists.
+     */
+    where: CreditsWhereUniqueInput
+    /**
+     * In case the Credits found by the `where` argument doesn't exist, create a new Credits with this data.
+     */
+    create: XOR<CreditsCreateInput, CreditsUncheckedCreateInput>
+    /**
+     * In case the Credits was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CreditsUpdateInput, CreditsUncheckedUpdateInput>
+  }
+
+  /**
+   * Credits delete
+   */
+  export type CreditsDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Credits
+     */
+    select?: CreditsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Credits
+     */
+    omit?: CreditsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CreditsInclude<ExtArgs> | null
+    /**
+     * Filter which Credits to delete.
+     */
+    where: CreditsWhereUniqueInput
+  }
+
+  /**
+   * Credits deleteMany
+   */
+  export type CreditsDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Credits to delete
+     */
+    where?: CreditsWhereInput
+    /**
+     * Limit how many Credits to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Credits without action
+   */
+  export type CreditsDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Credits
+     */
+    select?: CreditsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Credits
+     */
+    omit?: CreditsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CreditsInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Payment
+   */
+
+  export type AggregatePayment = {
+    _count: PaymentCountAggregateOutputType | null
+    _avg: PaymentAvgAggregateOutputType | null
+    _sum: PaymentSumAggregateOutputType | null
+    _min: PaymentMinAggregateOutputType | null
+    _max: PaymentMaxAggregateOutputType | null
+  }
+
+  export type PaymentAvgAggregateOutputType = {
+    amount: number | null
+    credits: number | null
+  }
+
+  export type PaymentSumAggregateOutputType = {
+    amount: number | null
+    credits: number | null
+  }
+
+  export type PaymentMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    amount: number | null
+    credits: number | null
+    stripePaymentId: string | null
+    status: string | null
+    createdAt: Date | null
+  }
+
+  export type PaymentMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    amount: number | null
+    credits: number | null
+    stripePaymentId: string | null
+    status: string | null
+    createdAt: Date | null
+  }
+
+  export type PaymentCountAggregateOutputType = {
+    id: number
+    userId: number
+    amount: number
+    credits: number
+    stripePaymentId: number
+    status: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type PaymentAvgAggregateInputType = {
+    amount?: true
+    credits?: true
+  }
+
+  export type PaymentSumAggregateInputType = {
+    amount?: true
+    credits?: true
+  }
+
+  export type PaymentMinAggregateInputType = {
+    id?: true
+    userId?: true
+    amount?: true
+    credits?: true
+    stripePaymentId?: true
+    status?: true
+    createdAt?: true
+  }
+
+  export type PaymentMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    amount?: true
+    credits?: true
+    stripePaymentId?: true
+    status?: true
+    createdAt?: true
+  }
+
+  export type PaymentCountAggregateInputType = {
+    id?: true
+    userId?: true
+    amount?: true
+    credits?: true
+    stripePaymentId?: true
+    status?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type PaymentAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Payment to aggregate.
+     */
+    where?: PaymentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Payments to fetch.
+     */
+    orderBy?: PaymentOrderByWithRelationInput | PaymentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PaymentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Payments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Payments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Payments
+    **/
+    _count?: true | PaymentCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: PaymentAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: PaymentSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PaymentMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PaymentMaxAggregateInputType
+  }
+
+  export type GetPaymentAggregateType<T extends PaymentAggregateArgs> = {
+        [P in keyof T & keyof AggregatePayment]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePayment[P]>
+      : GetScalarType<T[P], AggregatePayment[P]>
+  }
+
+
+
+
+  export type PaymentGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PaymentWhereInput
+    orderBy?: PaymentOrderByWithAggregationInput | PaymentOrderByWithAggregationInput[]
+    by: PaymentScalarFieldEnum[] | PaymentScalarFieldEnum
+    having?: PaymentScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PaymentCountAggregateInputType | true
+    _avg?: PaymentAvgAggregateInputType
+    _sum?: PaymentSumAggregateInputType
+    _min?: PaymentMinAggregateInputType
+    _max?: PaymentMaxAggregateInputType
+  }
+
+  export type PaymentGroupByOutputType = {
+    id: string
+    userId: string
+    amount: number
+    credits: number
+    stripePaymentId: string
+    status: string
+    createdAt: Date
+    _count: PaymentCountAggregateOutputType | null
+    _avg: PaymentAvgAggregateOutputType | null
+    _sum: PaymentSumAggregateOutputType | null
+    _min: PaymentMinAggregateOutputType | null
+    _max: PaymentMaxAggregateOutputType | null
+  }
+
+  type GetPaymentGroupByPayload<T extends PaymentGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PaymentGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PaymentGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PaymentGroupByOutputType[P]>
+            : GetScalarType<T[P], PaymentGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PaymentSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    amount?: boolean
+    credits?: boolean
+    stripePaymentId?: boolean
+    status?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["payment"]>
+
+  export type PaymentSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    amount?: boolean
+    credits?: boolean
+    stripePaymentId?: boolean
+    status?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["payment"]>
+
+  export type PaymentSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    amount?: boolean
+    credits?: boolean
+    stripePaymentId?: boolean
+    status?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["payment"]>
+
+  export type PaymentSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    amount?: boolean
+    credits?: boolean
+    stripePaymentId?: boolean
+    status?: boolean
+    createdAt?: boolean
+  }
+
+  export type PaymentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "amount" | "credits" | "stripePaymentId" | "status" | "createdAt", ExtArgs["result"]["payment"]>
+  export type PaymentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type PaymentIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type PaymentIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $PaymentPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Payment"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      amount: number
+      credits: number
+      stripePaymentId: string
+      status: string
+      createdAt: Date
+    }, ExtArgs["result"]["payment"]>
+    composites: {}
+  }
+
+  type PaymentGetPayload<S extends boolean | null | undefined | PaymentDefaultArgs> = $Result.GetResult<Prisma.$PaymentPayload, S>
+
+  type PaymentCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PaymentFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PaymentCountAggregateInputType | true
+    }
+
+  export interface PaymentDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Payment'], meta: { name: 'Payment' } }
+    /**
+     * Find zero or one Payment that matches the filter.
+     * @param {PaymentFindUniqueArgs} args - Arguments to find a Payment
+     * @example
+     * // Get one Payment
+     * const payment = await prisma.payment.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PaymentFindUniqueArgs>(args: SelectSubset<T, PaymentFindUniqueArgs<ExtArgs>>): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Payment that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {PaymentFindUniqueOrThrowArgs} args - Arguments to find a Payment
+     * @example
+     * // Get one Payment
+     * const payment = await prisma.payment.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PaymentFindUniqueOrThrowArgs>(args: SelectSubset<T, PaymentFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Payment that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentFindFirstArgs} args - Arguments to find a Payment
+     * @example
+     * // Get one Payment
+     * const payment = await prisma.payment.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PaymentFindFirstArgs>(args?: SelectSubset<T, PaymentFindFirstArgs<ExtArgs>>): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Payment that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentFindFirstOrThrowArgs} args - Arguments to find a Payment
+     * @example
+     * // Get one Payment
+     * const payment = await prisma.payment.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PaymentFindFirstOrThrowArgs>(args?: SelectSubset<T, PaymentFindFirstOrThrowArgs<ExtArgs>>): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Payments that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Payments
+     * const payments = await prisma.payment.findMany()
+     * 
+     * // Get first 10 Payments
+     * const payments = await prisma.payment.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const paymentWithIdOnly = await prisma.payment.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PaymentFindManyArgs>(args?: SelectSubset<T, PaymentFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Payment.
+     * @param {PaymentCreateArgs} args - Arguments to create a Payment.
+     * @example
+     * // Create one Payment
+     * const Payment = await prisma.payment.create({
+     *   data: {
+     *     // ... data to create a Payment
+     *   }
+     * })
+     * 
+     */
+    create<T extends PaymentCreateArgs>(args: SelectSubset<T, PaymentCreateArgs<ExtArgs>>): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Payments.
+     * @param {PaymentCreateManyArgs} args - Arguments to create many Payments.
+     * @example
+     * // Create many Payments
+     * const payment = await prisma.payment.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PaymentCreateManyArgs>(args?: SelectSubset<T, PaymentCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Payments and returns the data saved in the database.
+     * @param {PaymentCreateManyAndReturnArgs} args - Arguments to create many Payments.
+     * @example
+     * // Create many Payments
+     * const payment = await prisma.payment.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Payments and only return the `id`
+     * const paymentWithIdOnly = await prisma.payment.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PaymentCreateManyAndReturnArgs>(args?: SelectSubset<T, PaymentCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Payment.
+     * @param {PaymentDeleteArgs} args - Arguments to delete one Payment.
+     * @example
+     * // Delete one Payment
+     * const Payment = await prisma.payment.delete({
+     *   where: {
+     *     // ... filter to delete one Payment
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PaymentDeleteArgs>(args: SelectSubset<T, PaymentDeleteArgs<ExtArgs>>): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Payment.
+     * @param {PaymentUpdateArgs} args - Arguments to update one Payment.
+     * @example
+     * // Update one Payment
+     * const payment = await prisma.payment.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PaymentUpdateArgs>(args: SelectSubset<T, PaymentUpdateArgs<ExtArgs>>): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Payments.
+     * @param {PaymentDeleteManyArgs} args - Arguments to filter Payments to delete.
+     * @example
+     * // Delete a few Payments
+     * const { count } = await prisma.payment.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PaymentDeleteManyArgs>(args?: SelectSubset<T, PaymentDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Payments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Payments
+     * const payment = await prisma.payment.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PaymentUpdateManyArgs>(args: SelectSubset<T, PaymentUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Payments and returns the data updated in the database.
+     * @param {PaymentUpdateManyAndReturnArgs} args - Arguments to update many Payments.
+     * @example
+     * // Update many Payments
+     * const payment = await prisma.payment.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Payments and only return the `id`
+     * const paymentWithIdOnly = await prisma.payment.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends PaymentUpdateManyAndReturnArgs>(args: SelectSubset<T, PaymentUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Payment.
+     * @param {PaymentUpsertArgs} args - Arguments to update or create a Payment.
+     * @example
+     * // Update or create a Payment
+     * const payment = await prisma.payment.upsert({
+     *   create: {
+     *     // ... data to create a Payment
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Payment we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PaymentUpsertArgs>(args: SelectSubset<T, PaymentUpsertArgs<ExtArgs>>): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Payments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentCountArgs} args - Arguments to filter Payments to count.
+     * @example
+     * // Count the number of Payments
+     * const count = await prisma.payment.count({
+     *   where: {
+     *     // ... the filter for the Payments we want to count
+     *   }
+     * })
+    **/
+    count<T extends PaymentCountArgs>(
+      args?: Subset<T, PaymentCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PaymentCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Payment.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PaymentAggregateArgs>(args: Subset<T, PaymentAggregateArgs>): Prisma.PrismaPromise<GetPaymentAggregateType<T>>
+
+    /**
+     * Group by Payment.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PaymentGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PaymentGroupByArgs['orderBy'] }
+        : { orderBy?: PaymentGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PaymentGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPaymentGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Payment model
+   */
+  readonly fields: PaymentFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Payment.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PaymentClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Payment model
+   */
+  interface PaymentFieldRefs {
+    readonly id: FieldRef<"Payment", 'String'>
+    readonly userId: FieldRef<"Payment", 'String'>
+    readonly amount: FieldRef<"Payment", 'Float'>
+    readonly credits: FieldRef<"Payment", 'Int'>
+    readonly stripePaymentId: FieldRef<"Payment", 'String'>
+    readonly status: FieldRef<"Payment", 'String'>
+    readonly createdAt: FieldRef<"Payment", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Payment findUnique
+   */
+  export type PaymentFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Payment
+     */
+    omit?: PaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentInclude<ExtArgs> | null
+    /**
+     * Filter, which Payment to fetch.
+     */
+    where: PaymentWhereUniqueInput
+  }
+
+  /**
+   * Payment findUniqueOrThrow
+   */
+  export type PaymentFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Payment
+     */
+    omit?: PaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentInclude<ExtArgs> | null
+    /**
+     * Filter, which Payment to fetch.
+     */
+    where: PaymentWhereUniqueInput
+  }
+
+  /**
+   * Payment findFirst
+   */
+  export type PaymentFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Payment
+     */
+    omit?: PaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentInclude<ExtArgs> | null
+    /**
+     * Filter, which Payment to fetch.
+     */
+    where?: PaymentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Payments to fetch.
+     */
+    orderBy?: PaymentOrderByWithRelationInput | PaymentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Payments.
+     */
+    cursor?: PaymentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Payments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Payments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Payments.
+     */
+    distinct?: PaymentScalarFieldEnum | PaymentScalarFieldEnum[]
+  }
+
+  /**
+   * Payment findFirstOrThrow
+   */
+  export type PaymentFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Payment
+     */
+    omit?: PaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentInclude<ExtArgs> | null
+    /**
+     * Filter, which Payment to fetch.
+     */
+    where?: PaymentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Payments to fetch.
+     */
+    orderBy?: PaymentOrderByWithRelationInput | PaymentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Payments.
+     */
+    cursor?: PaymentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Payments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Payments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Payments.
+     */
+    distinct?: PaymentScalarFieldEnum | PaymentScalarFieldEnum[]
+  }
+
+  /**
+   * Payment findMany
+   */
+  export type PaymentFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Payment
+     */
+    omit?: PaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentInclude<ExtArgs> | null
+    /**
+     * Filter, which Payments to fetch.
+     */
+    where?: PaymentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Payments to fetch.
+     */
+    orderBy?: PaymentOrderByWithRelationInput | PaymentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Payments.
+     */
+    cursor?: PaymentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Payments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Payments.
+     */
+    skip?: number
+    distinct?: PaymentScalarFieldEnum | PaymentScalarFieldEnum[]
+  }
+
+  /**
+   * Payment create
+   */
+  export type PaymentCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Payment
+     */
+    omit?: PaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Payment.
+     */
+    data: XOR<PaymentCreateInput, PaymentUncheckedCreateInput>
+  }
+
+  /**
+   * Payment createMany
+   */
+  export type PaymentCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Payments.
+     */
+    data: PaymentCreateManyInput | PaymentCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Payment createManyAndReturn
+   */
+  export type PaymentCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Payment
+     */
+    omit?: PaymentOmit<ExtArgs> | null
+    /**
+     * The data used to create many Payments.
+     */
+    data: PaymentCreateManyInput | PaymentCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Payment update
+   */
+  export type PaymentUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Payment
+     */
+    omit?: PaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Payment.
+     */
+    data: XOR<PaymentUpdateInput, PaymentUncheckedUpdateInput>
+    /**
+     * Choose, which Payment to update.
+     */
+    where: PaymentWhereUniqueInput
+  }
+
+  /**
+   * Payment updateMany
+   */
+  export type PaymentUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Payments.
+     */
+    data: XOR<PaymentUpdateManyMutationInput, PaymentUncheckedUpdateManyInput>
+    /**
+     * Filter which Payments to update
+     */
+    where?: PaymentWhereInput
+    /**
+     * Limit how many Payments to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Payment updateManyAndReturn
+   */
+  export type PaymentUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Payment
+     */
+    omit?: PaymentOmit<ExtArgs> | null
+    /**
+     * The data used to update Payments.
+     */
+    data: XOR<PaymentUpdateManyMutationInput, PaymentUncheckedUpdateManyInput>
+    /**
+     * Filter which Payments to update
+     */
+    where?: PaymentWhereInput
+    /**
+     * Limit how many Payments to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Payment upsert
+   */
+  export type PaymentUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Payment
+     */
+    omit?: PaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Payment to update in case it exists.
+     */
+    where: PaymentWhereUniqueInput
+    /**
+     * In case the Payment found by the `where` argument doesn't exist, create a new Payment with this data.
+     */
+    create: XOR<PaymentCreateInput, PaymentUncheckedCreateInput>
+    /**
+     * In case the Payment was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PaymentUpdateInput, PaymentUncheckedUpdateInput>
+  }
+
+  /**
+   * Payment delete
+   */
+  export type PaymentDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Payment
+     */
+    omit?: PaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentInclude<ExtArgs> | null
+    /**
+     * Filter which Payment to delete.
+     */
+    where: PaymentWhereUniqueInput
+  }
+
+  /**
+   * Payment deleteMany
+   */
+  export type PaymentDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Payments to delete
+     */
+    where?: PaymentWhereInput
+    /**
+     * Limit how many Payments to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Payment without action
+   */
+  export type PaymentDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Payment
+     */
+    omit?: PaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -10583,16 +11819,6 @@ export namespace Prisma {
   export type TagScalarFieldEnum = (typeof TagScalarFieldEnum)[keyof typeof TagScalarFieldEnum]
 
 
-  export const AIUsageScalarFieldEnum: {
-    id: 'id',
-    userId: 'userId',
-    totalTokensUsed: 'totalTokensUsed',
-    lastUpdated: 'lastUpdated'
-  };
-
-  export type AIUsageScalarFieldEnum = (typeof AIUsageScalarFieldEnum)[keyof typeof AIUsageScalarFieldEnum]
-
-
   export const AccountScalarFieldEnum: {
     userId: 'userId',
     type: 'type',
@@ -10642,6 +11868,29 @@ export namespace Prisma {
   };
 
   export type NoteInteractionScalarFieldEnum = (typeof NoteInteractionScalarFieldEnum)[keyof typeof NoteInteractionScalarFieldEnum]
+
+
+  export const CreditsScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    amount: 'amount',
+    lastUpdated: 'lastUpdated'
+  };
+
+  export type CreditsScalarFieldEnum = (typeof CreditsScalarFieldEnum)[keyof typeof CreditsScalarFieldEnum]
+
+
+  export const PaymentScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    amount: 'amount',
+    credits: 'credits',
+    stripePaymentId: 'stripePaymentId',
+    status: 'status',
+    createdAt: 'createdAt'
+  };
+
+  export type PaymentScalarFieldEnum = (typeof PaymentScalarFieldEnum)[keyof typeof PaymentScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -10755,7 +12004,8 @@ export namespace Prisma {
     sessions?: SessionListRelationFilter
     notes?: NoteListRelationFilter
     tags?: TagListRelationFilter
-    aiUsage?: AIUsageListRelationFilter
+    credits?: XOR<CreditsNullableScalarRelationFilter, CreditsWhereInput> | null
+    payments?: PaymentListRelationFilter
     interactions?: NoteInteractionListRelationFilter
   }
 
@@ -10772,7 +12022,8 @@ export namespace Prisma {
     sessions?: SessionOrderByRelationAggregateInput
     notes?: NoteOrderByRelationAggregateInput
     tags?: TagOrderByRelationAggregateInput
-    aiUsage?: AIUsageOrderByRelationAggregateInput
+    credits?: CreditsOrderByWithRelationInput
+    payments?: PaymentOrderByRelationAggregateInput
     interactions?: NoteInteractionOrderByRelationAggregateInput
   }
 
@@ -10792,7 +12043,8 @@ export namespace Prisma {
     sessions?: SessionListRelationFilter
     notes?: NoteListRelationFilter
     tags?: TagListRelationFilter
-    aiUsage?: AIUsageListRelationFilter
+    credits?: XOR<CreditsNullableScalarRelationFilter, CreditsWhereInput> | null
+    payments?: PaymentListRelationFilter
     interactions?: NoteInteractionListRelationFilter
   }, "id" | "email">
 
@@ -10951,58 +12203,6 @@ export namespace Prisma {
     id?: StringWithAggregatesFilter<"Tag"> | string
     name?: StringWithAggregatesFilter<"Tag"> | string
     userId?: StringWithAggregatesFilter<"Tag"> | string
-  }
-
-  export type AIUsageWhereInput = {
-    AND?: AIUsageWhereInput | AIUsageWhereInput[]
-    OR?: AIUsageWhereInput[]
-    NOT?: AIUsageWhereInput | AIUsageWhereInput[]
-    id?: StringFilter<"AIUsage"> | string
-    userId?: StringFilter<"AIUsage"> | string
-    totalTokensUsed?: IntFilter<"AIUsage"> | number
-    lastUpdated?: DateTimeFilter<"AIUsage"> | Date | string
-    user?: XOR<UserScalarRelationFilter, UserWhereInput>
-  }
-
-  export type AIUsageOrderByWithRelationInput = {
-    id?: SortOrder
-    userId?: SortOrder
-    totalTokensUsed?: SortOrder
-    lastUpdated?: SortOrder
-    user?: UserOrderByWithRelationInput
-  }
-
-  export type AIUsageWhereUniqueInput = Prisma.AtLeast<{
-    id?: string
-    AND?: AIUsageWhereInput | AIUsageWhereInput[]
-    OR?: AIUsageWhereInput[]
-    NOT?: AIUsageWhereInput | AIUsageWhereInput[]
-    userId?: StringFilter<"AIUsage"> | string
-    totalTokensUsed?: IntFilter<"AIUsage"> | number
-    lastUpdated?: DateTimeFilter<"AIUsage"> | Date | string
-    user?: XOR<UserScalarRelationFilter, UserWhereInput>
-  }, "id">
-
-  export type AIUsageOrderByWithAggregationInput = {
-    id?: SortOrder
-    userId?: SortOrder
-    totalTokensUsed?: SortOrder
-    lastUpdated?: SortOrder
-    _count?: AIUsageCountOrderByAggregateInput
-    _avg?: AIUsageAvgOrderByAggregateInput
-    _max?: AIUsageMaxOrderByAggregateInput
-    _min?: AIUsageMinOrderByAggregateInput
-    _sum?: AIUsageSumOrderByAggregateInput
-  }
-
-  export type AIUsageScalarWhereWithAggregatesInput = {
-    AND?: AIUsageScalarWhereWithAggregatesInput | AIUsageScalarWhereWithAggregatesInput[]
-    OR?: AIUsageScalarWhereWithAggregatesInput[]
-    NOT?: AIUsageScalarWhereWithAggregatesInput | AIUsageScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"AIUsage"> | string
-    userId?: StringWithAggregatesFilter<"AIUsage"> | string
-    totalTokensUsed?: IntWithAggregatesFilter<"AIUsage"> | number
-    lastUpdated?: DateTimeWithAggregatesFilter<"AIUsage"> | Date | string
   }
 
   export type AccountWhereInput = {
@@ -11265,6 +12465,125 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"NoteInteraction"> | Date | string
   }
 
+  export type CreditsWhereInput = {
+    AND?: CreditsWhereInput | CreditsWhereInput[]
+    OR?: CreditsWhereInput[]
+    NOT?: CreditsWhereInput | CreditsWhereInput[]
+    id?: StringFilter<"Credits"> | string
+    userId?: StringFilter<"Credits"> | string
+    amount?: IntFilter<"Credits"> | number
+    lastUpdated?: DateTimeFilter<"Credits"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type CreditsOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    amount?: SortOrder
+    lastUpdated?: SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type CreditsWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    userId?: string
+    AND?: CreditsWhereInput | CreditsWhereInput[]
+    OR?: CreditsWhereInput[]
+    NOT?: CreditsWhereInput | CreditsWhereInput[]
+    amount?: IntFilter<"Credits"> | number
+    lastUpdated?: DateTimeFilter<"Credits"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id" | "userId">
+
+  export type CreditsOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    amount?: SortOrder
+    lastUpdated?: SortOrder
+    _count?: CreditsCountOrderByAggregateInput
+    _avg?: CreditsAvgOrderByAggregateInput
+    _max?: CreditsMaxOrderByAggregateInput
+    _min?: CreditsMinOrderByAggregateInput
+    _sum?: CreditsSumOrderByAggregateInput
+  }
+
+  export type CreditsScalarWhereWithAggregatesInput = {
+    AND?: CreditsScalarWhereWithAggregatesInput | CreditsScalarWhereWithAggregatesInput[]
+    OR?: CreditsScalarWhereWithAggregatesInput[]
+    NOT?: CreditsScalarWhereWithAggregatesInput | CreditsScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Credits"> | string
+    userId?: StringWithAggregatesFilter<"Credits"> | string
+    amount?: IntWithAggregatesFilter<"Credits"> | number
+    lastUpdated?: DateTimeWithAggregatesFilter<"Credits"> | Date | string
+  }
+
+  export type PaymentWhereInput = {
+    AND?: PaymentWhereInput | PaymentWhereInput[]
+    OR?: PaymentWhereInput[]
+    NOT?: PaymentWhereInput | PaymentWhereInput[]
+    id?: StringFilter<"Payment"> | string
+    userId?: StringFilter<"Payment"> | string
+    amount?: FloatFilter<"Payment"> | number
+    credits?: IntFilter<"Payment"> | number
+    stripePaymentId?: StringFilter<"Payment"> | string
+    status?: StringFilter<"Payment"> | string
+    createdAt?: DateTimeFilter<"Payment"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type PaymentOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    amount?: SortOrder
+    credits?: SortOrder
+    stripePaymentId?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type PaymentWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    stripePaymentId?: string
+    AND?: PaymentWhereInput | PaymentWhereInput[]
+    OR?: PaymentWhereInput[]
+    NOT?: PaymentWhereInput | PaymentWhereInput[]
+    userId?: StringFilter<"Payment"> | string
+    amount?: FloatFilter<"Payment"> | number
+    credits?: IntFilter<"Payment"> | number
+    status?: StringFilter<"Payment"> | string
+    createdAt?: DateTimeFilter<"Payment"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id" | "stripePaymentId">
+
+  export type PaymentOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    amount?: SortOrder
+    credits?: SortOrder
+    stripePaymentId?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    _count?: PaymentCountOrderByAggregateInput
+    _avg?: PaymentAvgOrderByAggregateInput
+    _max?: PaymentMaxOrderByAggregateInput
+    _min?: PaymentMinOrderByAggregateInput
+    _sum?: PaymentSumOrderByAggregateInput
+  }
+
+  export type PaymentScalarWhereWithAggregatesInput = {
+    AND?: PaymentScalarWhereWithAggregatesInput | PaymentScalarWhereWithAggregatesInput[]
+    OR?: PaymentScalarWhereWithAggregatesInput[]
+    NOT?: PaymentScalarWhereWithAggregatesInput | PaymentScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Payment"> | string
+    userId?: StringWithAggregatesFilter<"Payment"> | string
+    amount?: FloatWithAggregatesFilter<"Payment"> | number
+    credits?: IntWithAggregatesFilter<"Payment"> | number
+    stripePaymentId?: StringWithAggregatesFilter<"Payment"> | string
+    status?: StringWithAggregatesFilter<"Payment"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"Payment"> | Date | string
+  }
+
   export type UserCreateInput = {
     id?: string
     email?: string | null
@@ -11278,7 +12597,8 @@ export namespace Prisma {
     sessions?: SessionCreateNestedManyWithoutUserInput
     notes?: NoteCreateNestedManyWithoutUserInput
     tags?: TagCreateNestedManyWithoutUserInput
-    aiUsage?: AIUsageCreateNestedManyWithoutUserInput
+    credits?: CreditsCreateNestedOneWithoutUserInput
+    payments?: PaymentCreateNestedManyWithoutUserInput
     interactions?: NoteInteractionCreateNestedManyWithoutUserInput
   }
 
@@ -11295,7 +12615,8 @@ export namespace Prisma {
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
     notes?: NoteUncheckedCreateNestedManyWithoutUserInput
     tags?: TagUncheckedCreateNestedManyWithoutUserInput
-    aiUsage?: AIUsageUncheckedCreateNestedManyWithoutUserInput
+    credits?: CreditsUncheckedCreateNestedOneWithoutUserInput
+    payments?: PaymentUncheckedCreateNestedManyWithoutUserInput
     interactions?: NoteInteractionUncheckedCreateNestedManyWithoutUserInput
   }
 
@@ -11312,7 +12633,8 @@ export namespace Prisma {
     sessions?: SessionUpdateManyWithoutUserNestedInput
     notes?: NoteUpdateManyWithoutUserNestedInput
     tags?: TagUpdateManyWithoutUserNestedInput
-    aiUsage?: AIUsageUpdateManyWithoutUserNestedInput
+    credits?: CreditsUpdateOneWithoutUserNestedInput
+    payments?: PaymentUpdateManyWithoutUserNestedInput
     interactions?: NoteInteractionUpdateManyWithoutUserNestedInput
   }
 
@@ -11329,7 +12651,8 @@ export namespace Prisma {
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     notes?: NoteUncheckedUpdateManyWithoutUserNestedInput
     tags?: TagUncheckedUpdateManyWithoutUserNestedInput
-    aiUsage?: AIUsageUncheckedUpdateManyWithoutUserNestedInput
+    credits?: CreditsUncheckedUpdateOneWithoutUserNestedInput
+    payments?: PaymentUncheckedUpdateManyWithoutUserNestedInput
     interactions?: NoteInteractionUncheckedUpdateManyWithoutUserNestedInput
   }
 
@@ -11500,54 +12823,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     userId?: StringFieldUpdateOperationsInput | string
-  }
-
-  export type AIUsageCreateInput = {
-    id?: string
-    totalTokensUsed?: number
-    lastUpdated?: Date | string
-    user: UserCreateNestedOneWithoutAiUsageInput
-  }
-
-  export type AIUsageUncheckedCreateInput = {
-    id?: string
-    userId: string
-    totalTokensUsed?: number
-    lastUpdated?: Date | string
-  }
-
-  export type AIUsageUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    totalTokensUsed?: IntFieldUpdateOperationsInput | number
-    lastUpdated?: DateTimeFieldUpdateOperationsInput | Date | string
-    user?: UserUpdateOneRequiredWithoutAiUsageNestedInput
-  }
-
-  export type AIUsageUncheckedUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    userId?: StringFieldUpdateOperationsInput | string
-    totalTokensUsed?: IntFieldUpdateOperationsInput | number
-    lastUpdated?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type AIUsageCreateManyInput = {
-    id?: string
-    userId: string
-    totalTokensUsed?: number
-    lastUpdated?: Date | string
-  }
-
-  export type AIUsageUpdateManyMutationInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    totalTokensUsed?: IntFieldUpdateOperationsInput | number
-    lastUpdated?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type AIUsageUncheckedUpdateManyInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    userId?: StringFieldUpdateOperationsInput | string
-    totalTokensUsed?: IntFieldUpdateOperationsInput | number
-    lastUpdated?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AccountCreateInput = {
@@ -11819,6 +13094,123 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type CreditsCreateInput = {
+    id?: string
+    amount?: number
+    lastUpdated?: Date | string
+    user: UserCreateNestedOneWithoutCreditsInput
+  }
+
+  export type CreditsUncheckedCreateInput = {
+    id?: string
+    userId: string
+    amount?: number
+    lastUpdated?: Date | string
+  }
+
+  export type CreditsUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    lastUpdated?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutCreditsNestedInput
+  }
+
+  export type CreditsUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    lastUpdated?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CreditsCreateManyInput = {
+    id?: string
+    userId: string
+    amount?: number
+    lastUpdated?: Date | string
+  }
+
+  export type CreditsUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    lastUpdated?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CreditsUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    lastUpdated?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PaymentCreateInput = {
+    id?: string
+    amount: number
+    credits: number
+    stripePaymentId: string
+    status: string
+    createdAt?: Date | string
+    user: UserCreateNestedOneWithoutPaymentsInput
+  }
+
+  export type PaymentUncheckedCreateInput = {
+    id?: string
+    userId: string
+    amount: number
+    credits: number
+    stripePaymentId: string
+    status: string
+    createdAt?: Date | string
+  }
+
+  export type PaymentUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    credits?: IntFieldUpdateOperationsInput | number
+    stripePaymentId?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutPaymentsNestedInput
+  }
+
+  export type PaymentUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    credits?: IntFieldUpdateOperationsInput | number
+    stripePaymentId?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PaymentCreateManyInput = {
+    id?: string
+    userId: string
+    amount: number
+    credits: number
+    stripePaymentId: string
+    status: string
+    createdAt?: Date | string
+  }
+
+  export type PaymentUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    credits?: IntFieldUpdateOperationsInput | number
+    stripePaymentId?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PaymentUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    credits?: IntFieldUpdateOperationsInput | number
+    stripePaymentId?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -11895,10 +13287,15 @@ export namespace Prisma {
     none?: TagWhereInput
   }
 
-  export type AIUsageListRelationFilter = {
-    every?: AIUsageWhereInput
-    some?: AIUsageWhereInput
-    none?: AIUsageWhereInput
+  export type CreditsNullableScalarRelationFilter = {
+    is?: CreditsWhereInput | null
+    isNot?: CreditsWhereInput | null
+  }
+
+  export type PaymentListRelationFilter = {
+    every?: PaymentWhereInput
+    some?: PaymentWhereInput
+    none?: PaymentWhereInput
   }
 
   export type NoteInteractionListRelationFilter = {
@@ -11928,7 +13325,7 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
-  export type AIUsageOrderByRelationAggregateInput = {
+  export type PaymentOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -12103,62 +13500,6 @@ export namespace Prisma {
     id?: SortOrder
     name?: SortOrder
     userId?: SortOrder
-  }
-
-  export type IntFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntFilter<$PrismaModel> | number
-  }
-
-  export type AIUsageCountOrderByAggregateInput = {
-    id?: SortOrder
-    userId?: SortOrder
-    totalTokensUsed?: SortOrder
-    lastUpdated?: SortOrder
-  }
-
-  export type AIUsageAvgOrderByAggregateInput = {
-    totalTokensUsed?: SortOrder
-  }
-
-  export type AIUsageMaxOrderByAggregateInput = {
-    id?: SortOrder
-    userId?: SortOrder
-    totalTokensUsed?: SortOrder
-    lastUpdated?: SortOrder
-  }
-
-  export type AIUsageMinOrderByAggregateInput = {
-    id?: SortOrder
-    userId?: SortOrder
-    totalTokensUsed?: SortOrder
-    lastUpdated?: SortOrder
-  }
-
-  export type AIUsageSumOrderByAggregateInput = {
-    totalTokensUsed?: SortOrder
-  }
-
-  export type IntWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedIntFilter<$PrismaModel>
-    _min?: NestedIntFilter<$PrismaModel>
-    _max?: NestedIntFilter<$PrismaModel>
   }
 
   export type IntNullableFilter<$PrismaModel = never> = {
@@ -12339,6 +13680,129 @@ export namespace Prisma {
     createdAt?: SortOrder
   }
 
+  export type IntFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntFilter<$PrismaModel> | number
+  }
+
+  export type CreditsCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    amount?: SortOrder
+    lastUpdated?: SortOrder
+  }
+
+  export type CreditsAvgOrderByAggregateInput = {
+    amount?: SortOrder
+  }
+
+  export type CreditsMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    amount?: SortOrder
+    lastUpdated?: SortOrder
+  }
+
+  export type CreditsMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    amount?: SortOrder
+    lastUpdated?: SortOrder
+  }
+
+  export type CreditsSumOrderByAggregateInput = {
+    amount?: SortOrder
+  }
+
+  export type IntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
+  }
+
+  export type FloatFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatFilter<$PrismaModel> | number
+  }
+
+  export type PaymentCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    amount?: SortOrder
+    credits?: SortOrder
+    stripePaymentId?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type PaymentAvgOrderByAggregateInput = {
+    amount?: SortOrder
+    credits?: SortOrder
+  }
+
+  export type PaymentMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    amount?: SortOrder
+    credits?: SortOrder
+    stripePaymentId?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type PaymentMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    amount?: SortOrder
+    credits?: SortOrder
+    stripePaymentId?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type PaymentSumOrderByAggregateInput = {
+    amount?: SortOrder
+    credits?: SortOrder
+  }
+
+  export type FloatWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedFloatFilter<$PrismaModel>
+    _min?: NestedFloatFilter<$PrismaModel>
+    _max?: NestedFloatFilter<$PrismaModel>
+  }
+
   export type AccountCreateNestedManyWithoutUserInput = {
     create?: XOR<AccountCreateWithoutUserInput, AccountUncheckedCreateWithoutUserInput> | AccountCreateWithoutUserInput[] | AccountUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AccountCreateOrConnectWithoutUserInput | AccountCreateOrConnectWithoutUserInput[]
@@ -12367,11 +13831,17 @@ export namespace Prisma {
     connect?: TagWhereUniqueInput | TagWhereUniqueInput[]
   }
 
-  export type AIUsageCreateNestedManyWithoutUserInput = {
-    create?: XOR<AIUsageCreateWithoutUserInput, AIUsageUncheckedCreateWithoutUserInput> | AIUsageCreateWithoutUserInput[] | AIUsageUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: AIUsageCreateOrConnectWithoutUserInput | AIUsageCreateOrConnectWithoutUserInput[]
-    createMany?: AIUsageCreateManyUserInputEnvelope
-    connect?: AIUsageWhereUniqueInput | AIUsageWhereUniqueInput[]
+  export type CreditsCreateNestedOneWithoutUserInput = {
+    create?: XOR<CreditsCreateWithoutUserInput, CreditsUncheckedCreateWithoutUserInput>
+    connectOrCreate?: CreditsCreateOrConnectWithoutUserInput
+    connect?: CreditsWhereUniqueInput
+  }
+
+  export type PaymentCreateNestedManyWithoutUserInput = {
+    create?: XOR<PaymentCreateWithoutUserInput, PaymentUncheckedCreateWithoutUserInput> | PaymentCreateWithoutUserInput[] | PaymentUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: PaymentCreateOrConnectWithoutUserInput | PaymentCreateOrConnectWithoutUserInput[]
+    createMany?: PaymentCreateManyUserInputEnvelope
+    connect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
   }
 
   export type NoteInteractionCreateNestedManyWithoutUserInput = {
@@ -12409,11 +13879,17 @@ export namespace Prisma {
     connect?: TagWhereUniqueInput | TagWhereUniqueInput[]
   }
 
-  export type AIUsageUncheckedCreateNestedManyWithoutUserInput = {
-    create?: XOR<AIUsageCreateWithoutUserInput, AIUsageUncheckedCreateWithoutUserInput> | AIUsageCreateWithoutUserInput[] | AIUsageUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: AIUsageCreateOrConnectWithoutUserInput | AIUsageCreateOrConnectWithoutUserInput[]
-    createMany?: AIUsageCreateManyUserInputEnvelope
-    connect?: AIUsageWhereUniqueInput | AIUsageWhereUniqueInput[]
+  export type CreditsUncheckedCreateNestedOneWithoutUserInput = {
+    create?: XOR<CreditsCreateWithoutUserInput, CreditsUncheckedCreateWithoutUserInput>
+    connectOrCreate?: CreditsCreateOrConnectWithoutUserInput
+    connect?: CreditsWhereUniqueInput
+  }
+
+  export type PaymentUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<PaymentCreateWithoutUserInput, PaymentUncheckedCreateWithoutUserInput> | PaymentCreateWithoutUserInput[] | PaymentUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: PaymentCreateOrConnectWithoutUserInput | PaymentCreateOrConnectWithoutUserInput[]
+    createMany?: PaymentCreateManyUserInputEnvelope
+    connect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
   }
 
   export type NoteInteractionUncheckedCreateNestedManyWithoutUserInput = {
@@ -12495,18 +13971,28 @@ export namespace Prisma {
     deleteMany?: TagScalarWhereInput | TagScalarWhereInput[]
   }
 
-  export type AIUsageUpdateManyWithoutUserNestedInput = {
-    create?: XOR<AIUsageCreateWithoutUserInput, AIUsageUncheckedCreateWithoutUserInput> | AIUsageCreateWithoutUserInput[] | AIUsageUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: AIUsageCreateOrConnectWithoutUserInput | AIUsageCreateOrConnectWithoutUserInput[]
-    upsert?: AIUsageUpsertWithWhereUniqueWithoutUserInput | AIUsageUpsertWithWhereUniqueWithoutUserInput[]
-    createMany?: AIUsageCreateManyUserInputEnvelope
-    set?: AIUsageWhereUniqueInput | AIUsageWhereUniqueInput[]
-    disconnect?: AIUsageWhereUniqueInput | AIUsageWhereUniqueInput[]
-    delete?: AIUsageWhereUniqueInput | AIUsageWhereUniqueInput[]
-    connect?: AIUsageWhereUniqueInput | AIUsageWhereUniqueInput[]
-    update?: AIUsageUpdateWithWhereUniqueWithoutUserInput | AIUsageUpdateWithWhereUniqueWithoutUserInput[]
-    updateMany?: AIUsageUpdateManyWithWhereWithoutUserInput | AIUsageUpdateManyWithWhereWithoutUserInput[]
-    deleteMany?: AIUsageScalarWhereInput | AIUsageScalarWhereInput[]
+  export type CreditsUpdateOneWithoutUserNestedInput = {
+    create?: XOR<CreditsCreateWithoutUserInput, CreditsUncheckedCreateWithoutUserInput>
+    connectOrCreate?: CreditsCreateOrConnectWithoutUserInput
+    upsert?: CreditsUpsertWithoutUserInput
+    disconnect?: CreditsWhereInput | boolean
+    delete?: CreditsWhereInput | boolean
+    connect?: CreditsWhereUniqueInput
+    update?: XOR<XOR<CreditsUpdateToOneWithWhereWithoutUserInput, CreditsUpdateWithoutUserInput>, CreditsUncheckedUpdateWithoutUserInput>
+  }
+
+  export type PaymentUpdateManyWithoutUserNestedInput = {
+    create?: XOR<PaymentCreateWithoutUserInput, PaymentUncheckedCreateWithoutUserInput> | PaymentCreateWithoutUserInput[] | PaymentUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: PaymentCreateOrConnectWithoutUserInput | PaymentCreateOrConnectWithoutUserInput[]
+    upsert?: PaymentUpsertWithWhereUniqueWithoutUserInput | PaymentUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: PaymentCreateManyUserInputEnvelope
+    set?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    disconnect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    delete?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    connect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    update?: PaymentUpdateWithWhereUniqueWithoutUserInput | PaymentUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: PaymentUpdateManyWithWhereWithoutUserInput | PaymentUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: PaymentScalarWhereInput | PaymentScalarWhereInput[]
   }
 
   export type NoteInteractionUpdateManyWithoutUserNestedInput = {
@@ -12579,18 +14065,28 @@ export namespace Prisma {
     deleteMany?: TagScalarWhereInput | TagScalarWhereInput[]
   }
 
-  export type AIUsageUncheckedUpdateManyWithoutUserNestedInput = {
-    create?: XOR<AIUsageCreateWithoutUserInput, AIUsageUncheckedCreateWithoutUserInput> | AIUsageCreateWithoutUserInput[] | AIUsageUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: AIUsageCreateOrConnectWithoutUserInput | AIUsageCreateOrConnectWithoutUserInput[]
-    upsert?: AIUsageUpsertWithWhereUniqueWithoutUserInput | AIUsageUpsertWithWhereUniqueWithoutUserInput[]
-    createMany?: AIUsageCreateManyUserInputEnvelope
-    set?: AIUsageWhereUniqueInput | AIUsageWhereUniqueInput[]
-    disconnect?: AIUsageWhereUniqueInput | AIUsageWhereUniqueInput[]
-    delete?: AIUsageWhereUniqueInput | AIUsageWhereUniqueInput[]
-    connect?: AIUsageWhereUniqueInput | AIUsageWhereUniqueInput[]
-    update?: AIUsageUpdateWithWhereUniqueWithoutUserInput | AIUsageUpdateWithWhereUniqueWithoutUserInput[]
-    updateMany?: AIUsageUpdateManyWithWhereWithoutUserInput | AIUsageUpdateManyWithWhereWithoutUserInput[]
-    deleteMany?: AIUsageScalarWhereInput | AIUsageScalarWhereInput[]
+  export type CreditsUncheckedUpdateOneWithoutUserNestedInput = {
+    create?: XOR<CreditsCreateWithoutUserInput, CreditsUncheckedCreateWithoutUserInput>
+    connectOrCreate?: CreditsCreateOrConnectWithoutUserInput
+    upsert?: CreditsUpsertWithoutUserInput
+    disconnect?: CreditsWhereInput | boolean
+    delete?: CreditsWhereInput | boolean
+    connect?: CreditsWhereUniqueInput
+    update?: XOR<XOR<CreditsUpdateToOneWithWhereWithoutUserInput, CreditsUpdateWithoutUserInput>, CreditsUncheckedUpdateWithoutUserInput>
+  }
+
+  export type PaymentUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<PaymentCreateWithoutUserInput, PaymentUncheckedCreateWithoutUserInput> | PaymentCreateWithoutUserInput[] | PaymentUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: PaymentCreateOrConnectWithoutUserInput | PaymentCreateOrConnectWithoutUserInput[]
+    upsert?: PaymentUpsertWithWhereUniqueWithoutUserInput | PaymentUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: PaymentCreateManyUserInputEnvelope
+    set?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    disconnect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    delete?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    connect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    update?: PaymentUpdateWithWhereUniqueWithoutUserInput | PaymentUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: PaymentUpdateManyWithWhereWithoutUserInput | PaymentUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: PaymentScalarWhereInput | PaymentScalarWhereInput[]
   }
 
   export type NoteInteractionUncheckedUpdateManyWithoutUserNestedInput = {
@@ -12757,28 +14253,6 @@ export namespace Prisma {
     deleteMany?: NoteScalarWhereInput | NoteScalarWhereInput[]
   }
 
-  export type UserCreateNestedOneWithoutAiUsageInput = {
-    create?: XOR<UserCreateWithoutAiUsageInput, UserUncheckedCreateWithoutAiUsageInput>
-    connectOrCreate?: UserCreateOrConnectWithoutAiUsageInput
-    connect?: UserWhereUniqueInput
-  }
-
-  export type IntFieldUpdateOperationsInput = {
-    set?: number
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
-  }
-
-  export type UserUpdateOneRequiredWithoutAiUsageNestedInput = {
-    create?: XOR<UserCreateWithoutAiUsageInput, UserUncheckedCreateWithoutAiUsageInput>
-    connectOrCreate?: UserCreateOrConnectWithoutAiUsageInput
-    upsert?: UserUpsertWithoutAiUsageInput
-    connect?: UserWhereUniqueInput
-    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutAiUsageInput, UserUpdateWithoutAiUsageInput>, UserUncheckedUpdateWithoutAiUsageInput>
-  }
-
   export type UserCreateNestedOneWithoutAccountsInput = {
     create?: XOR<UserCreateWithoutAccountsInput, UserUncheckedCreateWithoutAccountsInput>
     connectOrCreate?: UserCreateOrConnectWithoutAccountsInput
@@ -12843,6 +14317,50 @@ export namespace Prisma {
     delete?: UserWhereInput | boolean
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutInteractionsInput, UserUpdateWithoutInteractionsInput>, UserUncheckedUpdateWithoutInteractionsInput>
+  }
+
+  export type UserCreateNestedOneWithoutCreditsInput = {
+    create?: XOR<UserCreateWithoutCreditsInput, UserUncheckedCreateWithoutCreditsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutCreditsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type IntFieldUpdateOperationsInput = {
+    set?: number
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
+  export type UserUpdateOneRequiredWithoutCreditsNestedInput = {
+    create?: XOR<UserCreateWithoutCreditsInput, UserUncheckedCreateWithoutCreditsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutCreditsInput
+    upsert?: UserUpsertWithoutCreditsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutCreditsInput, UserUpdateWithoutCreditsInput>, UserUncheckedUpdateWithoutCreditsInput>
+  }
+
+  export type UserCreateNestedOneWithoutPaymentsInput = {
+    create?: XOR<UserCreateWithoutPaymentsInput, UserUncheckedCreateWithoutPaymentsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutPaymentsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type FloatFieldUpdateOperationsInput = {
+    set?: number
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
+  export type UserUpdateOneRequiredWithoutPaymentsNestedInput = {
+    create?: XOR<UserCreateWithoutPaymentsInput, UserUncheckedCreateWithoutPaymentsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutPaymentsInput
+    upsert?: UserUpsertWithoutPaymentsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutPaymentsInput, UserUpdateWithoutPaymentsInput>, UserUncheckedUpdateWithoutPaymentsInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -12992,6 +14510,33 @@ export namespace Prisma {
     _max?: NestedBoolFilter<$PrismaModel>
   }
 
+  export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
+  }
+
+  export type NestedFloatNullableFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
+  }
+
   export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[] | ListIntFieldRefInput<$PrismaModel>
@@ -13019,31 +14564,20 @@ export namespace Prisma {
     not?: NestedFloatFilter<$PrismaModel> | number
   }
 
-  export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _avg?: NestedFloatNullableFilter<$PrismaModel>
-    _sum?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedIntNullableFilter<$PrismaModel>
-    _max?: NestedIntNullableFilter<$PrismaModel>
-  }
-
-  export type NestedFloatNullableFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+  export type NestedFloatWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
     lt?: number | FloatFieldRefInput<$PrismaModel>
     lte?: number | FloatFieldRefInput<$PrismaModel>
     gt?: number | FloatFieldRefInput<$PrismaModel>
     gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
+    not?: NestedFloatWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedFloatFilter<$PrismaModel>
+    _min?: NestedFloatFilter<$PrismaModel>
+    _max?: NestedFloatFilter<$PrismaModel>
   }
 
   export type AccountCreateWithoutUserInput = {
@@ -13168,25 +14702,48 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type AIUsageCreateWithoutUserInput = {
+  export type CreditsCreateWithoutUserInput = {
     id?: string
-    totalTokensUsed?: number
+    amount?: number
     lastUpdated?: Date | string
   }
 
-  export type AIUsageUncheckedCreateWithoutUserInput = {
+  export type CreditsUncheckedCreateWithoutUserInput = {
     id?: string
-    totalTokensUsed?: number
+    amount?: number
     lastUpdated?: Date | string
   }
 
-  export type AIUsageCreateOrConnectWithoutUserInput = {
-    where: AIUsageWhereUniqueInput
-    create: XOR<AIUsageCreateWithoutUserInput, AIUsageUncheckedCreateWithoutUserInput>
+  export type CreditsCreateOrConnectWithoutUserInput = {
+    where: CreditsWhereUniqueInput
+    create: XOR<CreditsCreateWithoutUserInput, CreditsUncheckedCreateWithoutUserInput>
   }
 
-  export type AIUsageCreateManyUserInputEnvelope = {
-    data: AIUsageCreateManyUserInput | AIUsageCreateManyUserInput[]
+  export type PaymentCreateWithoutUserInput = {
+    id?: string
+    amount: number
+    credits: number
+    stripePaymentId: string
+    status: string
+    createdAt?: Date | string
+  }
+
+  export type PaymentUncheckedCreateWithoutUserInput = {
+    id?: string
+    amount: number
+    credits: number
+    stripePaymentId: string
+    status: string
+    createdAt?: Date | string
+  }
+
+  export type PaymentCreateOrConnectWithoutUserInput = {
+    where: PaymentWhereUniqueInput
+    create: XOR<PaymentCreateWithoutUserInput, PaymentUncheckedCreateWithoutUserInput>
+  }
+
+  export type PaymentCreateManyUserInputEnvelope = {
+    data: PaymentCreateManyUserInput | PaymentCreateManyUserInput[]
     skipDuplicates?: boolean
   }
 
@@ -13334,30 +14891,56 @@ export namespace Prisma {
     userId?: StringFilter<"Tag"> | string
   }
 
-  export type AIUsageUpsertWithWhereUniqueWithoutUserInput = {
-    where: AIUsageWhereUniqueInput
-    update: XOR<AIUsageUpdateWithoutUserInput, AIUsageUncheckedUpdateWithoutUserInput>
-    create: XOR<AIUsageCreateWithoutUserInput, AIUsageUncheckedCreateWithoutUserInput>
+  export type CreditsUpsertWithoutUserInput = {
+    update: XOR<CreditsUpdateWithoutUserInput, CreditsUncheckedUpdateWithoutUserInput>
+    create: XOR<CreditsCreateWithoutUserInput, CreditsUncheckedCreateWithoutUserInput>
+    where?: CreditsWhereInput
   }
 
-  export type AIUsageUpdateWithWhereUniqueWithoutUserInput = {
-    where: AIUsageWhereUniqueInput
-    data: XOR<AIUsageUpdateWithoutUserInput, AIUsageUncheckedUpdateWithoutUserInput>
+  export type CreditsUpdateToOneWithWhereWithoutUserInput = {
+    where?: CreditsWhereInput
+    data: XOR<CreditsUpdateWithoutUserInput, CreditsUncheckedUpdateWithoutUserInput>
   }
 
-  export type AIUsageUpdateManyWithWhereWithoutUserInput = {
-    where: AIUsageScalarWhereInput
-    data: XOR<AIUsageUpdateManyMutationInput, AIUsageUncheckedUpdateManyWithoutUserInput>
+  export type CreditsUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    lastUpdated?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type AIUsageScalarWhereInput = {
-    AND?: AIUsageScalarWhereInput | AIUsageScalarWhereInput[]
-    OR?: AIUsageScalarWhereInput[]
-    NOT?: AIUsageScalarWhereInput | AIUsageScalarWhereInput[]
-    id?: StringFilter<"AIUsage"> | string
-    userId?: StringFilter<"AIUsage"> | string
-    totalTokensUsed?: IntFilter<"AIUsage"> | number
-    lastUpdated?: DateTimeFilter<"AIUsage"> | Date | string
+  export type CreditsUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    lastUpdated?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PaymentUpsertWithWhereUniqueWithoutUserInput = {
+    where: PaymentWhereUniqueInput
+    update: XOR<PaymentUpdateWithoutUserInput, PaymentUncheckedUpdateWithoutUserInput>
+    create: XOR<PaymentCreateWithoutUserInput, PaymentUncheckedCreateWithoutUserInput>
+  }
+
+  export type PaymentUpdateWithWhereUniqueWithoutUserInput = {
+    where: PaymentWhereUniqueInput
+    data: XOR<PaymentUpdateWithoutUserInput, PaymentUncheckedUpdateWithoutUserInput>
+  }
+
+  export type PaymentUpdateManyWithWhereWithoutUserInput = {
+    where: PaymentScalarWhereInput
+    data: XOR<PaymentUpdateManyMutationInput, PaymentUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type PaymentScalarWhereInput = {
+    AND?: PaymentScalarWhereInput | PaymentScalarWhereInput[]
+    OR?: PaymentScalarWhereInput[]
+    NOT?: PaymentScalarWhereInput | PaymentScalarWhereInput[]
+    id?: StringFilter<"Payment"> | string
+    userId?: StringFilter<"Payment"> | string
+    amount?: FloatFilter<"Payment"> | number
+    credits?: IntFilter<"Payment"> | number
+    stripePaymentId?: StringFilter<"Payment"> | string
+    status?: StringFilter<"Payment"> | string
+    createdAt?: DateTimeFilter<"Payment"> | Date | string
   }
 
   export type NoteInteractionUpsertWithWhereUniqueWithoutUserInput = {
@@ -13400,7 +14983,8 @@ export namespace Prisma {
     accounts?: AccountCreateNestedManyWithoutUserInput
     sessions?: SessionCreateNestedManyWithoutUserInput
     tags?: TagCreateNestedManyWithoutUserInput
-    aiUsage?: AIUsageCreateNestedManyWithoutUserInput
+    credits?: CreditsCreateNestedOneWithoutUserInput
+    payments?: PaymentCreateNestedManyWithoutUserInput
     interactions?: NoteInteractionCreateNestedManyWithoutUserInput
   }
 
@@ -13416,7 +15000,8 @@ export namespace Prisma {
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
     tags?: TagUncheckedCreateNestedManyWithoutUserInput
-    aiUsage?: AIUsageUncheckedCreateNestedManyWithoutUserInput
+    credits?: CreditsUncheckedCreateNestedOneWithoutUserInput
+    payments?: PaymentUncheckedCreateNestedManyWithoutUserInput
     interactions?: NoteInteractionUncheckedCreateNestedManyWithoutUserInput
   }
 
@@ -13491,7 +15076,8 @@ export namespace Prisma {
     accounts?: AccountUpdateManyWithoutUserNestedInput
     sessions?: SessionUpdateManyWithoutUserNestedInput
     tags?: TagUpdateManyWithoutUserNestedInput
-    aiUsage?: AIUsageUpdateManyWithoutUserNestedInput
+    credits?: CreditsUpdateOneWithoutUserNestedInput
+    payments?: PaymentUpdateManyWithoutUserNestedInput
     interactions?: NoteInteractionUpdateManyWithoutUserNestedInput
   }
 
@@ -13507,7 +15093,8 @@ export namespace Prisma {
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     tags?: TagUncheckedUpdateManyWithoutUserNestedInput
-    aiUsage?: AIUsageUncheckedUpdateManyWithoutUserNestedInput
+    credits?: CreditsUncheckedUpdateOneWithoutUserNestedInput
+    payments?: PaymentUncheckedUpdateManyWithoutUserNestedInput
     interactions?: NoteInteractionUncheckedUpdateManyWithoutUserNestedInput
   }
 
@@ -13555,7 +15142,8 @@ export namespace Prisma {
     accounts?: AccountCreateNestedManyWithoutUserInput
     sessions?: SessionCreateNestedManyWithoutUserInput
     notes?: NoteCreateNestedManyWithoutUserInput
-    aiUsage?: AIUsageCreateNestedManyWithoutUserInput
+    credits?: CreditsCreateNestedOneWithoutUserInput
+    payments?: PaymentCreateNestedManyWithoutUserInput
     interactions?: NoteInteractionCreateNestedManyWithoutUserInput
   }
 
@@ -13571,7 +15159,8 @@ export namespace Prisma {
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
     notes?: NoteUncheckedCreateNestedManyWithoutUserInput
-    aiUsage?: AIUsageUncheckedCreateNestedManyWithoutUserInput
+    credits?: CreditsUncheckedCreateNestedOneWithoutUserInput
+    payments?: PaymentUncheckedCreateNestedManyWithoutUserInput
     interactions?: NoteInteractionUncheckedCreateNestedManyWithoutUserInput
   }
 
@@ -13634,7 +15223,8 @@ export namespace Prisma {
     accounts?: AccountUpdateManyWithoutUserNestedInput
     sessions?: SessionUpdateManyWithoutUserNestedInput
     notes?: NoteUpdateManyWithoutUserNestedInput
-    aiUsage?: AIUsageUpdateManyWithoutUserNestedInput
+    credits?: CreditsUpdateOneWithoutUserNestedInput
+    payments?: PaymentUpdateManyWithoutUserNestedInput
     interactions?: NoteInteractionUpdateManyWithoutUserNestedInput
   }
 
@@ -13650,7 +15240,8 @@ export namespace Prisma {
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     notes?: NoteUncheckedUpdateManyWithoutUserNestedInput
-    aiUsage?: AIUsageUncheckedUpdateManyWithoutUserNestedInput
+    credits?: CreditsUncheckedUpdateOneWithoutUserNestedInput
+    payments?: PaymentUncheckedUpdateManyWithoutUserNestedInput
     interactions?: NoteInteractionUncheckedUpdateManyWithoutUserNestedInput
   }
 
@@ -13670,86 +15261,6 @@ export namespace Prisma {
     data: XOR<NoteUpdateManyMutationInput, NoteUncheckedUpdateManyWithoutTagsInput>
   }
 
-  export type UserCreateWithoutAiUsageInput = {
-    id?: string
-    email?: string | null
-    name?: string | null
-    emailVerified?: Date | string | null
-    password?: string | null
-    image?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    accounts?: AccountCreateNestedManyWithoutUserInput
-    sessions?: SessionCreateNestedManyWithoutUserInput
-    notes?: NoteCreateNestedManyWithoutUserInput
-    tags?: TagCreateNestedManyWithoutUserInput
-    interactions?: NoteInteractionCreateNestedManyWithoutUserInput
-  }
-
-  export type UserUncheckedCreateWithoutAiUsageInput = {
-    id?: string
-    email?: string | null
-    name?: string | null
-    emailVerified?: Date | string | null
-    password?: string | null
-    image?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
-    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
-    notes?: NoteUncheckedCreateNestedManyWithoutUserInput
-    tags?: TagUncheckedCreateNestedManyWithoutUserInput
-    interactions?: NoteInteractionUncheckedCreateNestedManyWithoutUserInput
-  }
-
-  export type UserCreateOrConnectWithoutAiUsageInput = {
-    where: UserWhereUniqueInput
-    create: XOR<UserCreateWithoutAiUsageInput, UserUncheckedCreateWithoutAiUsageInput>
-  }
-
-  export type UserUpsertWithoutAiUsageInput = {
-    update: XOR<UserUpdateWithoutAiUsageInput, UserUncheckedUpdateWithoutAiUsageInput>
-    create: XOR<UserCreateWithoutAiUsageInput, UserUncheckedCreateWithoutAiUsageInput>
-    where?: UserWhereInput
-  }
-
-  export type UserUpdateToOneWithWhereWithoutAiUsageInput = {
-    where?: UserWhereInput
-    data: XOR<UserUpdateWithoutAiUsageInput, UserUncheckedUpdateWithoutAiUsageInput>
-  }
-
-  export type UserUpdateWithoutAiUsageInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    email?: NullableStringFieldUpdateOperationsInput | string | null
-    name?: NullableStringFieldUpdateOperationsInput | string | null
-    emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    password?: NullableStringFieldUpdateOperationsInput | string | null
-    image?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    accounts?: AccountUpdateManyWithoutUserNestedInput
-    sessions?: SessionUpdateManyWithoutUserNestedInput
-    notes?: NoteUpdateManyWithoutUserNestedInput
-    tags?: TagUpdateManyWithoutUserNestedInput
-    interactions?: NoteInteractionUpdateManyWithoutUserNestedInput
-  }
-
-  export type UserUncheckedUpdateWithoutAiUsageInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    email?: NullableStringFieldUpdateOperationsInput | string | null
-    name?: NullableStringFieldUpdateOperationsInput | string | null
-    emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    password?: NullableStringFieldUpdateOperationsInput | string | null
-    image?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
-    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
-    notes?: NoteUncheckedUpdateManyWithoutUserNestedInput
-    tags?: TagUncheckedUpdateManyWithoutUserNestedInput
-    interactions?: NoteInteractionUncheckedUpdateManyWithoutUserNestedInput
-  }
-
   export type UserCreateWithoutAccountsInput = {
     id?: string
     email?: string | null
@@ -13762,7 +15273,8 @@ export namespace Prisma {
     sessions?: SessionCreateNestedManyWithoutUserInput
     notes?: NoteCreateNestedManyWithoutUserInput
     tags?: TagCreateNestedManyWithoutUserInput
-    aiUsage?: AIUsageCreateNestedManyWithoutUserInput
+    credits?: CreditsCreateNestedOneWithoutUserInput
+    payments?: PaymentCreateNestedManyWithoutUserInput
     interactions?: NoteInteractionCreateNestedManyWithoutUserInput
   }
 
@@ -13778,7 +15290,8 @@ export namespace Prisma {
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
     notes?: NoteUncheckedCreateNestedManyWithoutUserInput
     tags?: TagUncheckedCreateNestedManyWithoutUserInput
-    aiUsage?: AIUsageUncheckedCreateNestedManyWithoutUserInput
+    credits?: CreditsUncheckedCreateNestedOneWithoutUserInput
+    payments?: PaymentUncheckedCreateNestedManyWithoutUserInput
     interactions?: NoteInteractionUncheckedCreateNestedManyWithoutUserInput
   }
 
@@ -13810,7 +15323,8 @@ export namespace Prisma {
     sessions?: SessionUpdateManyWithoutUserNestedInput
     notes?: NoteUpdateManyWithoutUserNestedInput
     tags?: TagUpdateManyWithoutUserNestedInput
-    aiUsage?: AIUsageUpdateManyWithoutUserNestedInput
+    credits?: CreditsUpdateOneWithoutUserNestedInput
+    payments?: PaymentUpdateManyWithoutUserNestedInput
     interactions?: NoteInteractionUpdateManyWithoutUserNestedInput
   }
 
@@ -13826,7 +15340,8 @@ export namespace Prisma {
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     notes?: NoteUncheckedUpdateManyWithoutUserNestedInput
     tags?: TagUncheckedUpdateManyWithoutUserNestedInput
-    aiUsage?: AIUsageUncheckedUpdateManyWithoutUserNestedInput
+    credits?: CreditsUncheckedUpdateOneWithoutUserNestedInput
+    payments?: PaymentUncheckedUpdateManyWithoutUserNestedInput
     interactions?: NoteInteractionUncheckedUpdateManyWithoutUserNestedInput
   }
 
@@ -13842,7 +15357,8 @@ export namespace Prisma {
     accounts?: AccountCreateNestedManyWithoutUserInput
     notes?: NoteCreateNestedManyWithoutUserInput
     tags?: TagCreateNestedManyWithoutUserInput
-    aiUsage?: AIUsageCreateNestedManyWithoutUserInput
+    credits?: CreditsCreateNestedOneWithoutUserInput
+    payments?: PaymentCreateNestedManyWithoutUserInput
     interactions?: NoteInteractionCreateNestedManyWithoutUserInput
   }
 
@@ -13858,7 +15374,8 @@ export namespace Prisma {
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     notes?: NoteUncheckedCreateNestedManyWithoutUserInput
     tags?: TagUncheckedCreateNestedManyWithoutUserInput
-    aiUsage?: AIUsageUncheckedCreateNestedManyWithoutUserInput
+    credits?: CreditsUncheckedCreateNestedOneWithoutUserInput
+    payments?: PaymentUncheckedCreateNestedManyWithoutUserInput
     interactions?: NoteInteractionUncheckedCreateNestedManyWithoutUserInput
   }
 
@@ -13890,7 +15407,8 @@ export namespace Prisma {
     accounts?: AccountUpdateManyWithoutUserNestedInput
     notes?: NoteUpdateManyWithoutUserNestedInput
     tags?: TagUpdateManyWithoutUserNestedInput
-    aiUsage?: AIUsageUpdateManyWithoutUserNestedInput
+    credits?: CreditsUpdateOneWithoutUserNestedInput
+    payments?: PaymentUpdateManyWithoutUserNestedInput
     interactions?: NoteInteractionUpdateManyWithoutUserNestedInput
   }
 
@@ -13906,7 +15424,8 @@ export namespace Prisma {
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     notes?: NoteUncheckedUpdateManyWithoutUserNestedInput
     tags?: TagUncheckedUpdateManyWithoutUserNestedInput
-    aiUsage?: AIUsageUncheckedUpdateManyWithoutUserNestedInput
+    credits?: CreditsUncheckedUpdateOneWithoutUserNestedInput
+    payments?: PaymentUncheckedUpdateManyWithoutUserNestedInput
     interactions?: NoteInteractionUncheckedUpdateManyWithoutUserNestedInput
   }
 
@@ -13954,7 +15473,8 @@ export namespace Prisma {
     sessions?: SessionCreateNestedManyWithoutUserInput
     notes?: NoteCreateNestedManyWithoutUserInput
     tags?: TagCreateNestedManyWithoutUserInput
-    aiUsage?: AIUsageCreateNestedManyWithoutUserInput
+    credits?: CreditsCreateNestedOneWithoutUserInput
+    payments?: PaymentCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutInteractionsInput = {
@@ -13970,7 +15490,8 @@ export namespace Prisma {
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
     notes?: NoteUncheckedCreateNestedManyWithoutUserInput
     tags?: TagUncheckedCreateNestedManyWithoutUserInput
-    aiUsage?: AIUsageUncheckedCreateNestedManyWithoutUserInput
+    credits?: CreditsUncheckedCreateNestedOneWithoutUserInput
+    payments?: PaymentUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutInteractionsInput = {
@@ -14039,7 +15560,8 @@ export namespace Prisma {
     sessions?: SessionUpdateManyWithoutUserNestedInput
     notes?: NoteUpdateManyWithoutUserNestedInput
     tags?: TagUpdateManyWithoutUserNestedInput
-    aiUsage?: AIUsageUpdateManyWithoutUserNestedInput
+    credits?: CreditsUpdateOneWithoutUserNestedInput
+    payments?: PaymentUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutInteractionsInput = {
@@ -14055,7 +15577,176 @@ export namespace Prisma {
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     notes?: NoteUncheckedUpdateManyWithoutUserNestedInput
     tags?: TagUncheckedUpdateManyWithoutUserNestedInput
-    aiUsage?: AIUsageUncheckedUpdateManyWithoutUserNestedInput
+    credits?: CreditsUncheckedUpdateOneWithoutUserNestedInput
+    payments?: PaymentUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserCreateWithoutCreditsInput = {
+    id?: string
+    email?: string | null
+    name?: string | null
+    emailVerified?: Date | string | null
+    password?: string | null
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    notes?: NoteCreateNestedManyWithoutUserInput
+    tags?: TagCreateNestedManyWithoutUserInput
+    payments?: PaymentCreateNestedManyWithoutUserInput
+    interactions?: NoteInteractionCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutCreditsInput = {
+    id?: string
+    email?: string | null
+    name?: string | null
+    emailVerified?: Date | string | null
+    password?: string | null
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    notes?: NoteUncheckedCreateNestedManyWithoutUserInput
+    tags?: TagUncheckedCreateNestedManyWithoutUserInput
+    payments?: PaymentUncheckedCreateNestedManyWithoutUserInput
+    interactions?: NoteInteractionUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutCreditsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutCreditsInput, UserUncheckedCreateWithoutCreditsInput>
+  }
+
+  export type UserUpsertWithoutCreditsInput = {
+    update: XOR<UserUpdateWithoutCreditsInput, UserUncheckedUpdateWithoutCreditsInput>
+    create: XOR<UserCreateWithoutCreditsInput, UserUncheckedCreateWithoutCreditsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutCreditsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutCreditsInput, UserUncheckedUpdateWithoutCreditsInput>
+  }
+
+  export type UserUpdateWithoutCreditsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    notes?: NoteUpdateManyWithoutUserNestedInput
+    tags?: TagUpdateManyWithoutUserNestedInput
+    payments?: PaymentUpdateManyWithoutUserNestedInput
+    interactions?: NoteInteractionUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutCreditsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    notes?: NoteUncheckedUpdateManyWithoutUserNestedInput
+    tags?: TagUncheckedUpdateManyWithoutUserNestedInput
+    payments?: PaymentUncheckedUpdateManyWithoutUserNestedInput
+    interactions?: NoteInteractionUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserCreateWithoutPaymentsInput = {
+    id?: string
+    email?: string | null
+    name?: string | null
+    emailVerified?: Date | string | null
+    password?: string | null
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    notes?: NoteCreateNestedManyWithoutUserInput
+    tags?: TagCreateNestedManyWithoutUserInput
+    credits?: CreditsCreateNestedOneWithoutUserInput
+    interactions?: NoteInteractionCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutPaymentsInput = {
+    id?: string
+    email?: string | null
+    name?: string | null
+    emailVerified?: Date | string | null
+    password?: string | null
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    notes?: NoteUncheckedCreateNestedManyWithoutUserInput
+    tags?: TagUncheckedCreateNestedManyWithoutUserInput
+    credits?: CreditsUncheckedCreateNestedOneWithoutUserInput
+    interactions?: NoteInteractionUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutPaymentsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutPaymentsInput, UserUncheckedCreateWithoutPaymentsInput>
+  }
+
+  export type UserUpsertWithoutPaymentsInput = {
+    update: XOR<UserUpdateWithoutPaymentsInput, UserUncheckedUpdateWithoutPaymentsInput>
+    create: XOR<UserCreateWithoutPaymentsInput, UserUncheckedCreateWithoutPaymentsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutPaymentsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutPaymentsInput, UserUncheckedUpdateWithoutPaymentsInput>
+  }
+
+  export type UserUpdateWithoutPaymentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    notes?: NoteUpdateManyWithoutUserNestedInput
+    tags?: TagUpdateManyWithoutUserNestedInput
+    credits?: CreditsUpdateOneWithoutUserNestedInput
+    interactions?: NoteInteractionUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutPaymentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    notes?: NoteUncheckedUpdateManyWithoutUserNestedInput
+    tags?: TagUncheckedUpdateManyWithoutUserNestedInput
+    credits?: CreditsUncheckedUpdateOneWithoutUserNestedInput
+    interactions?: NoteInteractionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type AccountCreateManyUserInput = {
@@ -14096,10 +15787,13 @@ export namespace Prisma {
     name: string
   }
 
-  export type AIUsageCreateManyUserInput = {
+  export type PaymentCreateManyUserInput = {
     id?: string
-    totalTokensUsed?: number
-    lastUpdated?: Date | string
+    amount: number
+    credits: number
+    stripePaymentId: string
+    status: string
+    createdAt?: Date | string
   }
 
   export type NoteInteractionCreateManyUserInput = {
@@ -14230,22 +15924,31 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
   }
 
-  export type AIUsageUpdateWithoutUserInput = {
+  export type PaymentUpdateWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
-    totalTokensUsed?: IntFieldUpdateOperationsInput | number
-    lastUpdated?: DateTimeFieldUpdateOperationsInput | Date | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    credits?: IntFieldUpdateOperationsInput | number
+    stripePaymentId?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type AIUsageUncheckedUpdateWithoutUserInput = {
+  export type PaymentUncheckedUpdateWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
-    totalTokensUsed?: IntFieldUpdateOperationsInput | number
-    lastUpdated?: DateTimeFieldUpdateOperationsInput | Date | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    credits?: IntFieldUpdateOperationsInput | number
+    stripePaymentId?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type AIUsageUncheckedUpdateManyWithoutUserInput = {
+  export type PaymentUncheckedUpdateManyWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
-    totalTokensUsed?: IntFieldUpdateOperationsInput | number
-    lastUpdated?: DateTimeFieldUpdateOperationsInput | Date | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    credits?: IntFieldUpdateOperationsInput | number
+    stripePaymentId?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type NoteInteractionUpdateWithoutUserInput = {

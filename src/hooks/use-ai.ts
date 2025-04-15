@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { toast } from "sonner";
+import { useRouter } from "next/navigation";
 
 export function useAI() {
+  const router = useRouter();
   const [loadingTitle, setLoadingTitle] = useState(false);
   const [loadingRephrase, setLoadingRephrase] = useState(false);
   const [loadingSummarize, setLoadingSummarize] = useState(false);
@@ -11,6 +13,12 @@ export function useAI() {
   const [loadingKeyPoints, setLoadingKeyPoints] = useState(false);
   const [loadingFixGrammar, setLoadingFixGrammar] = useState(false);
   const [loadingCustomPrompt, setLoadingCustomPrompt] = useState(false);
+
+  // Helper function to refresh the UI to update credit count
+  const refreshCredits = () => {
+    // Use router.refresh() to refresh the server components
+    router.refresh();
+  };
 
   // Generate a title based on content
   const generateTitle = async (content: string) => {
@@ -37,6 +45,8 @@ export function useAI() {
       }
 
       const data = await response.json();
+      // Refresh to update credit count
+      refreshCredits();
       return data.result;
     } catch (error) {
       console.error("Error generating title:", error);
@@ -72,6 +82,8 @@ export function useAI() {
       }
 
       const data = await response.json();
+      // Refresh to update credit count
+      refreshCredits();
       return data.result;
     } catch (error) {
       console.error("Error rephrasing content:", error);
@@ -107,6 +119,8 @@ export function useAI() {
       }
 
       const data = await response.json();
+      // Refresh to update credit count
+      refreshCredits();
       return data.result;
     } catch (error) {
       console.error("Error summarizing content:", error);
@@ -142,6 +156,8 @@ export function useAI() {
       }
 
       const data = await response.json();
+      // Refresh to update credit count
+      refreshCredits();
       return data.result;
     } catch (error) {
       console.error("Error expanding content:", error);
@@ -178,6 +194,8 @@ export function useAI() {
       }
 
       const data = await response.json();
+      // Refresh to update credit count
+      refreshCredits();
       return data.result;
     } catch (error) {
       console.error("Error translating content:", error);
@@ -213,6 +231,8 @@ export function useAI() {
       }
 
       const data = await response.json();
+      // Refresh to update credit count
+      refreshCredits();
       return data.result;
     } catch (error) {
       console.error("Error analyzing sentiment:", error);
@@ -248,6 +268,8 @@ export function useAI() {
       }
 
       const data = await response.json();
+      // Refresh to update credit count
+      refreshCredits();
       return data.result;
     } catch (error) {
       console.error("Error extracting key points:", error);
@@ -283,6 +305,8 @@ export function useAI() {
       }
 
       const data = await response.json();
+      // Refresh to update credit count
+      refreshCredits();
       return data.result;
     } catch (error) {
       console.error("Error fixing grammar and spelling:", error);
@@ -323,6 +347,8 @@ export function useAI() {
       }
 
       const data = await response.json();
+      // Refresh to update credit count
+      refreshCredits();
       return data.result;
     } catch (error) {
       console.error("Error processing custom prompt:", error);

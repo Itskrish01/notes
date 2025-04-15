@@ -11,17 +11,28 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
-import { Search, LogOut, User, X } from "lucide-react";
+import { Search, LogOut, User, X, Coins, AlertCircle } from "lucide-react";
 import { signOut } from "next-auth/react";
 import { ModeToggle } from "../theme/theme-toggle";
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import { motion } from "framer-motion";
+import { useRouter } from "next/navigation";
 
 interface TopBarProps {
   user: {
     name?: string | null;
     email?: string | null;
     image?: string | null;
+    credits?: {
+      amount: number;
+    } | null;
   };
 }
 
@@ -29,6 +40,10 @@ export function TopBar({ user }: TopBarProps) {
   const [isSearchVisible, setIsSearchVisible] = useState(false);
   const searchRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const router = useRouter();
+
+  // Consider credits low if less than 10
+  const isLowCredits = user.credits && user.credits.amount < 10;
 
   const handleSignOut = () => {
     signOut({ callbackUrl: "/login" });
@@ -74,6 +89,10 @@ export function TopBar({ user }: TopBarProps) {
     };
   }, [isSearchVisible]);
 
+  const goToSettings = () => {
+    router.push("/dashboard/settings");
+  };
+
   return (
     <div className="flex h-14 items-center justify-between border-b px-2 sm:px-4">
       {/* Space for the sidebar toggle on mobile */}
@@ -81,6 +100,62 @@ export function TopBar({ user }: TopBarProps) {
 
       {/* Right side icons */}
       <div className="flex items-center gap-1 sm:gap-2 ml-auto">
+        {user.credits && (
+          <TooltipProvider>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                {isLowCredits ? (
+                  <motion.div
+                    initial={{ scale: 1 }}
+                    animate={{ scale: [1, 1.05, 1] }}
+                    transition={{
+                      repeat: Infinity,
+                      repeatType: "loop",
+                      duration: 2,
+                      repeatDelay: 1,
+                    }}
+                    onClick={goToSettings}
+                    className="flex items-center gap-1.5 text-sm font-medium mr-1.5 px-3 py-1.5 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800/30 text-red-600 dark:text-red-400 rounded-full shadow-sm hover:bg-red-100 dark:hover:bg-red-900/30 transition-all cursor-pointer"
+                  >
+                    <AlertCircle className="h-3.5 w-3.5" />
+                    <span className="font-semibold tracking-tight">
+                      {user.credits.amount}
+                    </span>
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    whileHover={{ scale: 1.05 }}
+                    className="flex items-center gap-1.5 text-sm font-medium mr-1.5 px-3 py-1.5 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-full shadow-sm hover:border-zinc-300 dark:hover:border-zinc-700 transition-all cursor-default"
+                  >
+                    <Coins className="h-3.5 w-3.5 text-zinc-800 dark:text-zinc-200" />
+                    <span className="font-semibold tracking-tight">
+                      {user.credits.amount}
+                    </span>
+                  </motion.div>
+                )}
+              </TooltipTrigger>
+              <TooltipContent className="z-[200]">
+                {isLowCredits ? (
+                  <div className="space-y-1">
+                    <p className="text-xs font-medium text-red-600 dark:text-red-400">
+                      Low Credits!
+                    </p>
+                    <p className="text-xs text-muted-foreground">
+                      Click to purchase more credits
+                    </p>
+                  </div>
+                ) : (
+                  <div>
+                    <p className="text-xs font-medium">AI Credits Available</p>
+                    <p className="text-xs text-muted-foreground">
+                      Used for AI-powered features
+                    </p>
+                  </div>
+                )}
+              </TooltipContent>
+            </Tooltip>
+          </TooltipProvider>
+        )}
         <ModeToggle />
         <DropdownMenu>
           <DropdownMenuTrigger asChild>

@@ -134,12 +134,7 @@ async function SettingsContent() {
     },
     include: {
       accounts: true,
-      aiUsage: {
-        orderBy: {
-          lastUpdated: "desc",
-        },
-        take: 1,
-      },
+      credits: true,
     },
   });
 
@@ -152,10 +147,6 @@ async function SettingsContent() {
     ...userData,
     createdAt: userData.createdAt.toISOString(),
     updatedAt: userData.updatedAt.toISOString(),
-    aiUsage: userData.aiUsage.map((usage) => ({
-      ...usage,
-      lastUpdated: usage.lastUpdated.toISOString(),
-    })),
   };
 
   return (
