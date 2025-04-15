@@ -103,4 +103,24 @@ export const authOptions: NextAuthOptions = {
       return token;
     },
   },
+  events: {
+    async createUser({ user }) {
+      // Create initial credits for users created through OAuth
+      if (user.id) {
+        const existingCredits = await prisma.credits.findUnique({
+          where: { userId: user.id },
+        });
+
+        // Only create credits if the user doesn't already have them
+        if (!existingCredits) {
+          await prisma.credits.create({
+            data: {
+              userId: user.id,
+              amount: 50, // Default 50 credits
+            },
+          });
+        }
+      }
+    },
+  },
 };
