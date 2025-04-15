@@ -87,6 +87,7 @@ export function TiptapEditor({
       CodeBlock,
     ],
     content: cleanAIContent(content),
+    immediatelyRender: false,
     editorProps: {
       attributes: {
         class:
