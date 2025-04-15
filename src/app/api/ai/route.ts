@@ -32,7 +32,7 @@ export async function POST(req: Request) {
     const requestData = await req.json();
     const { action, content } = requestData;
 
-    if (!action || !content) {
+    if (!action || (!content && action !== "customPrompt")) {
       return new NextResponse("Missing required fields", { status: 400 });
     }
 

@@ -295,11 +295,6 @@ export function useAI() {
 
   // Process custom prompt
   const processCustomPrompt = async (content: string, userPrompt: string) => {
-    if (!content) {
-      toast.error("Please add some content first");
-      return null;
-    }
-
     if (!userPrompt) {
       toast.error("Please provide a prompt");
       return null;
@@ -314,7 +309,7 @@ export function useAI() {
         },
         body: JSON.stringify({
           action: "customPrompt",
-          content,
+          content: content || "",
           userPrompt,
         }),
       });

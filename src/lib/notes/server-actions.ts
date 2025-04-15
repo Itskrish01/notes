@@ -2,6 +2,7 @@
 
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/session";
+import { revalidatePath } from "next/cache";
 
 /**
  * Get notes with filtering options
@@ -114,4 +115,49 @@ export async function getNoteCount() {
       userId: user.id,
     },
   });
+}
+
+/**
+ * Create a new note
+ */
+export async function createNote({
+  title,
+  content,
+  tagIds,
+}: {
+  title: string;
+  content: string;
+  tagIds?: string[];
+}) {
+  const user = await getCurrentUser();
+
+  if (!user) {
+    throw new Error("Not authenticated");
+  }
+
+  const note = await prisma.note.create({
+    data: {
+      title: title || "Untitled Note",
+      content: content || "",
+      userId: user.id,
+      tags: tagIds?.length
+        ? {
+            connect: tagIds.map((id: string) => ({ id })),
+          }
+        : undefined,
+    },
+    include: {
+      tags: true,
+    },
+  });
+
+  // Revalidate the notes list so ServerNotesList component updates
+  revalidatePath("/dashboard");
+  revalidatePath("/dashboard/notes");
+
+  return {
+    ...note,
+    createdAt: note.createdAt.toISOString(),
+    updatedAt: note.updatedAt.toISOString(),
+  };
 }
