@@ -44,6 +44,11 @@ export async function POST(request: Request) {
         name,
         email,
         password: hashedPassword,
+        credits: {
+          create: {
+            amount: 50,
+          },
+        },
       },
     });
 
