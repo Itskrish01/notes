@@ -1,8 +1,9 @@
-import { TopBar } from "@/components/layout/top-bar";
-import { ServerSidebar } from "@/components/layout/server-sidebar";
 import { ClientSidebarWrapper } from "@/components/layout/client-sidebar-wrapper";
 import { getCurrentUser } from "@/lib/session";
 import { redirect } from "next/navigation";
+import { prisma } from "@/lib/prisma";
+import { ServerSidebar } from "@/components/layout/server-sidebar";
+import { TopBar } from "@/components/layout/top-bar";
 
 export default async function DashboardLayout({
   children,
@@ -14,6 +15,22 @@ export default async function DashboardLayout({
   if (!user) {
     redirect("/login");
   }
+
+  // Get user's credits
+  const userWithCredits = await prisma.user.findUnique({
+    where: {
+      id: user.id,
+    },
+    select: {
+      credits: true,
+    },
+  });
+
+  // Add credits to user object
+  const enhancedUser = {
+    ...user,
+    credits: userWithCredits?.credits,
+  };
 
   return (
     <div className="flex flex-col md:flex-row h-screen bg-background overflow-hidden">
@@ -30,7 +47,7 @@ export default async function DashboardLayout({
           </ClientSidebarWrapper>
         </div>
 
-        <TopBar user={user} />
+        <TopBar user={enhancedUser} />
         <main className="flex-1 overflow-auto">{children}</main>
       </div>
     </div>

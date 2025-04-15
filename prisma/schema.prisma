@@ -27,7 +27,8 @@ model User {
   updatedAt     DateTime          @updatedAt
   notes         Note[]
   tags          Tag[]
-  aiUsage       AIUsage[]
+  credits       Credits?
+  payments      Payment[]
   interactions  NoteInteraction[]
 }
 
@@ -52,14 +53,6 @@ model Tag {
   userId String
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
   notes  Note[]
-}
-
-model AIUsage {
-  id              String   @id @default(uuid())
-  userId          String
-  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  totalTokensUsed Int      @default(0)
-  lastUpdated     DateTime @default(now()) @updatedAt
 }
 
 model Account {
@@ -112,4 +105,23 @@ model NoteInteraction {
   createdAt DateTime @default(now())
 
   @@unique([noteId, userId, sessionId])
+}
+
+model Credits {
+  id          String   @id @default(uuid())
+  userId      String   @unique
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  amount      Int      @default(50) // Default 50 credits
+  lastUpdated DateTime @default(now()) @updatedAt
+}
+
+model Payment {
+  id              String   @id @default(uuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  amount          Float // Amount in dollars
+  credits         Int // Number of credits purchased
+  stripePaymentId String   @unique
+  status          String // "succeeded", "pending", "failed"
+  createdAt       DateTime @default(now())
 }

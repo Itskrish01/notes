@@ -2,7 +2,7 @@ import { getCurrentUser } from "@/lib/session";
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
 
-// Get user data including AI usage
+// Get user data including credits
 export async function GET() {
   try {
     const user = await getCurrentUser();
@@ -11,13 +11,19 @@ export async function GET() {
       return NextResponse.json({ error: "Not authenticated" }, { status: 401 });
     }
 
-    // Fetch user with AI usage details
+    // Fetch user with credits and payment history
     const userData = await prisma.user.findUnique({
       where: {
         id: user.id,
       },
       include: {
-        aiUsage: true,
+        credits: true,
+        payments: {
+          orderBy: {
+            createdAt: "desc",
+          },
+          take: 5, // Get the 5 most recent payments
+        },
         accounts: {
           select: {
             provider: true,

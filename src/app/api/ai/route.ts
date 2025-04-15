@@ -3,6 +3,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import { prisma } from "@/lib/prisma";
+import { revalidatePath } from "next/cache";
 
 // We would use the Google Generative AI SDK here
 // import { GoogleGenerativeAI } from "@google/generative-ai";
@@ -42,89 +43,55 @@ export async function POST(req: Request) {
       return new NextResponse("API key not configured", { status: 500 });
     }
 
-    // Check if user has exceeded the token limit
-    const aiUsage = await prisma.aIUsage.findFirst({
+    // Check if user has available credits
+    const userCredits = await prisma.credits.findUnique({
       where: {
         userId: session.user.id,
       },
     });
 
-    if (aiUsage && aiUsage.totalTokensUsed >= TOKEN_LIMIT) {
-      return new NextResponse(
-        JSON.stringify({
-          error: "Token limit exceeded",
-          message: "You have reached your token usage limit.",
-          currentUsage: aiUsage.totalTokensUsed,
-        }),
-        {
-          status: 403,
-          headers: { "Content-Type": "application/json" },
-        }
-      );
-    }
-
-    // Track AI usage - estimate token count based on content length
-    // This is a very simplified estimation (actual models have proper tokenizers)
-    // A very rough estimate is ~4 characters per token
-    const estimatedInputTokens = Math.ceil(content.length / 4);
-
-    // Different actions might generate different amounts of output
-    let estimatedOutputTokens = 0;
-    switch (action) {
-      case "generateTitle":
-        estimatedOutputTokens = 10; // Titles are short
-        break;
-      case "summarizeContent":
-        estimatedOutputTokens = Math.ceil(estimatedInputTokens / 3); // Summaries are ~1/3 of original
-        break;
-      case "expandContent":
-        estimatedOutputTokens = estimatedInputTokens * 2; // Expanded content is ~2x original
-        break;
-      default:
-        estimatedOutputTokens = estimatedInputTokens; // Default to same as input
-    }
-
-    const totalTokens = estimatedInputTokens + estimatedOutputTokens;
-
-    // Calculate total usage including this request
-    const currentTotalUsage = (aiUsage?.totalTokensUsed || 0) + totalTokens;
-
-    // Check if this request would exceed the limit
-    if (currentTotalUsage > TOKEN_LIMIT) {
-      return new NextResponse(
-        JSON.stringify({
-          error: "Token limit would be exceeded",
-          message: "This request would exceed your token usage limit.",
-          currentUsage: aiUsage?.totalTokensUsed || 0,
-          requestTokens: totalTokens,
-          limit: TOKEN_LIMIT,
-        }),
-        {
-          status: 403,
-          headers: { "Content-Type": "application/json" },
-        }
-      );
-    }
-
-    // Update user's AI usage in the database
-    if (aiUsage) {
-      await prisma.aIUsage.update({
-        where: {
-          id: aiUsage.id,
-        },
-        data: {
-          totalTokensUsed: aiUsage.totalTokensUsed + totalTokens,
-          lastUpdated: new Date(),
-        },
-      });
-    } else {
-      await prisma.aIUsage.create({
+    // If no credits record exists, create one with default 50 credits
+    if (!userCredits) {
+      await prisma.credits.create({
         data: {
           userId: session.user.id,
-          totalTokensUsed: totalTokens,
+          amount: 50,
         },
       });
+    } else if (userCredits.amount <= 0) {
+      return new NextResponse(
+        JSON.stringify({
+          error: "No credits available",
+          message:
+            "You have run out of credits. Please purchase more to continue using AI features.",
+        }),
+        {
+          status: 403,
+          headers: { "Content-Type": "application/json" },
+        }
+      );
     }
+
+    // Deduct 1 credit for the AI operation
+    await prisma.credits.upsert({
+      where: {
+        userId: session.user.id,
+      },
+      update: {
+        amount: {
+          decrement: 1,
+        },
+        lastUpdated: new Date(),
+      },
+      create: {
+        userId: session.user.id,
+        amount: 49, // 50 default - 1 for this operation
+      },
+    });
+
+    // Revalidate dashboard to update UI with new credit count
+    revalidatePath("/dashboard");
+
 
     const genAI = new GoogleGenerativeAI(apiKey);
     const model = genAI.getGenerativeModel({
