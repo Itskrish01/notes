@@ -57,6 +57,11 @@ interface NoteEditorProps {
   noteId?: string;
   isCreating?: boolean;
   onCancel?: () => void;
+  serverCreateNote?: (data: {
+    title: string;
+    content: string;
+    tagIds?: string[];
+  }) => Promise<any>;
   initialNote?: {
     id: string;
     title: string;
@@ -79,6 +84,7 @@ export function NoteEditor({
   noteId,
   isCreating = false,
   onCancel,
+  serverCreateNote,
   initialNote,
 }: NoteEditorProps) {
   const [title, setTitle] = useState(initialNote?.title ?? "");
@@ -143,15 +149,30 @@ export function NoteEditor({
 
     try {
       if (isCreating) {
-        const newNote = await createNote({
-          title,
-          content,
-          tagIds: selectedTagIds,
-        });
+        if (serverCreateNote) {
+          // Use server action if provided
+          const newNote = await serverCreateNote({
+            title,
+            content,
+            tagIds: selectedTagIds,
+          });
 
-        if (newNote) {
-          router.push(`/dashboard/notes/${newNote.id}`);
-          toast.success("Note created successfully");
+          if (newNote) {
+            router.push(`/dashboard/notes/${newNote.id}`);
+            toast.success("Note created successfully");
+          }
+        } else {
+          // Fall back to client-side function
+          const newNote = await createNote({
+            title,
+            content,
+            tagIds: selectedTagIds,
+          });
+
+          if (newNote) {
+            router.push(`/dashboard/notes/${newNote.id}`);
+            toast.success("Note created successfully");
+          }
         }
       } else if (noteId) {
         await updateNote(noteId, {
@@ -174,6 +195,7 @@ export function NoteEditor({
     createNote,
     updateNote,
     router,
+    serverCreateNote,
   ]);
 
   const handleTagSelect = (tagId: string) => {
