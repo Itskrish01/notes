@@ -17,7 +17,7 @@ export async function POST(req: Request) {
       return new NextResponse("Invalid package type", { status: 400 });
     }
 
-    const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+    const baseUrl = process.env.NEXTAUTH_URL || "http://localhost:3000";
     const successUrl = `${baseUrl}/dashboard/payment/success`;
     const cancelUrl = `${baseUrl}/dashboard/payment/cancelled`;
 
