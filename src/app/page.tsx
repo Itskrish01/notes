@@ -44,7 +44,6 @@ type BentoFeature = {
   description: string;
   href: string;
   cta: string;
-  background: ReactNode;
   className: string;
 };
 
@@ -107,21 +106,9 @@ export default async function LandingPage() {
       name: "Custom AI Prompts",
       description:
         "Create and save your own AI prompts to quickly generate content tailored to your specific needs.",
-      href: "/",
+      href: "/dashboard",
       cta: "Learn more",
-      background: (
-        <div className="absolute inset-0 overflow-hidden opacity-30">
-          <div className="absolute -right-5 -bottom-5 w-[120%] h-[120%] rotate-12 transform-gpu opacity-30">
-            <Image
-              src="/images/ai-prompt.jpg"
-              alt="AI Prompts"
-              fill
-              className="object-cover scale-125 grayscale"
-              style={{ objectPosition: "20% 80%" }}
-            />
-          </div>
-        </div>
-      ),
+
       className: "lg:row-start-1 lg:row-end-4 lg:col-start-2 lg:col-end-3",
     },
     {
@@ -129,21 +116,8 @@ export default async function LandingPage() {
       name: "Full text search",
       description:
         "Search through all your notes in one place with powerful filtering options.",
-      href: "/",
+      href: "/dashboard",
       cta: "Learn more",
-      background: (
-        <div className="absolute inset-0 overflow-hidden opacity-30">
-          <div className="absolute -left-10 -top-5 w-[130%] h-[130%] -rotate-6 transform-gpu opacity-30">
-            <Image
-              src="/images/search.jpg"
-              alt="Search functionality"
-              fill
-              className="object-cover scale-110 grayscale"
-              style={{ objectPosition: "30% 40%" }}
-            />
-          </div>
-        </div>
-      ),
       className: "lg:col-start-1 lg:col-end-2 lg:row-start-1 lg:row-end-3",
     },
     {
@@ -151,21 +125,8 @@ export default async function LandingPage() {
       name: "Multilingual",
       description:
         "Supports 100+ languages and can translate your notes with one click.",
-      href: "/",
+      href: "/dashboard/notes/new",
       cta: "Learn more",
-      background: (
-        <div className="absolute inset-0 overflow-hidden opacity-30">
-          <div className="absolute -right-20 -bottom-10 w-[140%] h-[140%] rotate-[-8deg] transform-gpu opacity-30">
-            <Image
-              src="/images/languages.jpg"
-              alt="Multiple languages"
-              fill
-              className="object-cover scale-130 grayscale"
-              style={{ objectPosition: "60% 70%" }}
-            />
-          </div>
-        </div>
-      ),
       className: "lg:col-start-1 lg:col-end-2 lg:row-start-3 lg:row-end-4",
     },
     {
@@ -173,21 +134,8 @@ export default async function LandingPage() {
       name: "Share Your Notes",
       description:
         "Collaborate with others by sharing your notes with specific people or making them public.",
-      href: "/",
+      href: "/dashboard",
       cta: "Learn more",
-      background: (
-        <div className="absolute inset-0 overflow-hidden opacity-30">
-          <div className="absolute -left-5 -top-5 w-[125%] h-[125%] rotate-[10deg] transform-gpu opacity-30">
-            <Image
-              src="/images/sharing.jpg"
-              alt="Sharing content"
-              fill
-              className="object-cover scale-115 grayscale"
-              style={{ objectPosition: "35% 25%" }}
-            />
-          </div>
-        </div>
-      ),
       className: "lg:col-start-3 lg:col-end-3 lg:row-start-1 lg:row-end-2",
     },
     {
@@ -195,21 +143,8 @@ export default async function LandingPage() {
       name: "AI Credits",
       description:
         "Purchase credits to unlock even more AI features and enhance your note-taking experience.",
-      href: "/",
+      href: "/dashboard/settings",
       cta: "Learn more",
-      background: (
-        <div className="absolute inset-0 overflow-hidden opacity-30">
-          <div className="absolute -right-10 -top-15 w-[135%] h-[135%] -rotate-[5deg] transform-gpu opacity-30">
-            <Image
-              src="/images/credits.jpg"
-              alt="AI Credits"
-              fill
-              className="object-cover scale-120 grayscale"
-              style={{ objectPosition: "70% 30%" }}
-            />
-          </div>
-        </div>
-      ),
       className: "lg:col-start-3 lg:col-end-3 lg:row-start-2 lg:row-end-4",
     },
   ];
@@ -268,7 +203,7 @@ export default async function LandingPage() {
       </header>
 
       {/* Hero Section */}
-      <section className="relative py-32 md:py-48 overflow-hidden flex items-center">
+      <section className=" py-32 md:py-48 overflow-hidden flex items-center">
         <div className="absolute inset-0 bg-grid-white-pattern opacity-[0.03] z-0"></div>
         <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-white/5 rounded-full blur-[150px] z-0"></div>
         <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-white/5 rounded-full blur-[150px] z-0"></div>
