@@ -1,35 +1,16 @@
-// app/dashboard/page.tsx
-import { formatDistanceToNow } from "date-fns";
 import { Suspense } from "react";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import {
-  Plus,
-  BookOpen,
-  Clock,
-  ScrollText,
-  Search,
-  Tag as TagIcon,
-  Sparkles,
-  X,
-} from "lucide-react";
+import { Card, CardDescription, CardTitle } from "@/components/ui/card";
+import { Plus, ScrollText, Search, Tag as TagIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
-import { Input } from "@/components/ui/input";
 import Link from "next/link";
-import { ArrowUp } from "lucide-react";
 import ClientSearch from "@/components/client-search";
 import { getNotes, getTags, getNoteCount } from "@/lib/notes/server-actions";
 import { getCurrentUser } from "@/lib/session";
 import { redirect } from "next/navigation";
+import { NoteCard } from "@/components/note/NoteCard";
 
 // Loading component for Suspense fallback
 function LoadingNotes() {
@@ -214,82 +195,13 @@ async function NoteContent({ tab, tag }: { tab: string; tag?: string }) {
             );
           }
 
-          return notes.map((note) => {
-            const isRecent =
-              Date.now() - new Date(note.updatedAt).getTime() <
-              24 * 60 * 60 * 1000;
-
-            return (
-              <Link href={`/dashboard/notes/${note.id}`} key={note.id}>
-                <div className="group relative flex flex-col h-full overflow-hidden rounded-lg border border-border/50 bg-background transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-[0_10px_40px_-25px_rgba(0,0,0,0.15)]">
-                  {/* Gradient line animation on hover */}
-
-                  {/* Recent badge */}
-                  {isRecent && (
-                    <div className="absolute right-3 bottom-3 z-10">
-                      <div className="flex items-center gap-1 rounded-full border border-border/50 bg-background/80 px-2.5 py-1 shadow-sm backdrop-blur-sm">
-                        <Sparkles className="h-3 w-3 text-primary" />
-                        <span className="text-[10px] font-medium text-primary">
-                          Recent
-                        </span>
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Header */}
-                  <div className="p-4 pb-2">
-                    <div className="flex items-start justify-between gap-3">
-                      <h3 className="line-clamp-1 text-base font-medium leading-tight text-foreground transition-colors group-hover:text-primary">
-                        {note.title || "Untitled Note"}
-                      </h3>
-                      <BookOpen className="h-4 w-4 flex-shrink-0 text-muted-foreground/70 transition-all group-hover:scale-110 group-hover:text-primary" />
-                    </div>
-                    <p className="mt-1.5 text-[11px] font-medium tracking-wide text-muted-foreground/70">
-                      {formatDistanceToNow(new Date(note.updatedAt), {
-                        addSuffix: true,
-                      })}
-                    </p>
-                  </div>
-
-                  {/* Content */}
-                  <div className="flex-grow px-4 pb-3 pt-0">
-                    <div className="min-h-[4.5rem] leading-relaxed">
-                      {note.content ? (
-                        <p
-                          className="line-clamp-3 text-sm text-muted-foreground/90"
-                          dangerouslySetInnerHTML={{
-                            __html:
-                              note.content
-                                .replace(/<[^>]*>/g, " ")
-                                .substring(0, 120) +
-                              (note.content.length > 120 ? "\u2026" : ""),
-                          }}
-                        />
-                      ) : (
-                        <p className="text-sm italic text-muted-foreground/50">
-                          No content
-                        </p>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Tags */}
-                  {note.tags.length > 0 && (
-                    <div className="mt-auto flex flex-wrap gap-1.5 px-4 pb-4 pt-0">
-                      {note.tags.map((tag) => (
-                        <span
-                          key={tag.id}
-                          className="inline-flex rounded-md bg-secondary px-2 py-0.5 text-[10px] font-medium tracking-wide text-secondary-foreground transition-colors hover:bg-primary/10 hover:text-primary"
-                        >
-                          {tag.name}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </Link>
-            );
-          });
+          return notes.map((note) => (
+            <NoteCard
+              key={note.id}
+              note={note}
+              showFavoriteBadge={note.isFavorite}
+            />
+          ));
         })()}
       </div>
     </div>

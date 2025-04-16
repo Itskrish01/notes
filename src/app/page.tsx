@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { getCurrentUser } from "@/lib/session";
 import { UserAvatar } from "@/components/layout";
 import Link from "next/link";
+import Image from "next/image";
 import {
   Edit3,
   Sparkles,
@@ -9,6 +10,10 @@ import {
   Tag,
   LayoutDashboard,
   ArrowRight,
+  ChevronRight,
+  Share2,
+  CreditCard,
+  MessageSquare,
 } from "lucide-react";
 import {
   Card,
@@ -17,14 +22,202 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { ReactNode } from "react";
+import { BentoCard, BentoGrid } from "@/components/ui/bento-grid";
+
+type Feature = {
+  title: string;
+  description: string;
+  icon: ReactNode;
+  svgPath: string;
+};
+
+type Step = {
+  number: number;
+  title: string;
+  description: string;
+};
+
+type BentoFeature = {
+  Icon: any;
+  name: string;
+  description: string;
+  href: string;
+  cta: string;
+  background: ReactNode;
+  className: string;
+};
 
 export default async function LandingPage() {
   const user = await getCurrentUser();
 
+  // Features data
+  const features: Feature[] = [
+    {
+      title: "Smart Content Enhancement",
+      description:
+        "Improve your writing with AI-powered grammar fixes, rephrasing, and content expansion.",
+      icon: <Sparkles className="h-8 w-8 text-white" />,
+      svgPath:
+        "M18.5 2h-12c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 18h-12V4h12v16zM9 8h6v2H9V8zm0 3h6v2H9v-2zm0 3h6v2H9v-2z",
+    },
+    {
+      title: "AI-Powered Analysis",
+      description:
+        "Extract key points, summarize content, and generate titles automatically.",
+      icon: <Brain className="h-8 w-8 text-white" />,
+      svgPath:
+        "M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-14h2v7h-2zm0 8h2v2h-2z",
+    },
+    {
+      title: "Efficient Organization",
+      description:
+        "Keep your notes organized with tags, favorites, and archiving features.",
+      icon: <Tag className="h-8 w-8 text-white" />,
+      svgPath: "M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z",
+    },
+  ];
+
+  // Steps data
+  const steps: Step[] = [
+    {
+      number: 1,
+      title: "Create a Note",
+      description:
+        "Start writing your thoughts, ideas, or information in our clean, distraction-free editor.",
+    },
+    {
+      number: 2,
+      title: "Enhance with AI",
+      description:
+        "Use our AI features to summarize, expand, translate, or improve your content with one click.",
+    },
+    {
+      number: 3,
+      title: "Organize & Find",
+      description:
+        "Tag, archive, or favorite your notes for easy organization and retrieval when needed.",
+    },
+  ];
+
+  // Bento features
+  const bentoFeatures: BentoFeature[] = [
+    {
+      Icon: MessageSquare,
+      name: "Custom AI Prompts",
+      description:
+        "Create and save your own AI prompts to quickly generate content tailored to your specific needs.",
+      href: "/",
+      cta: "Learn more",
+      background: (
+        <div className="absolute inset-0 overflow-hidden opacity-30">
+          <div className="absolute -right-5 -bottom-5 w-[120%] h-[120%] rotate-12 transform-gpu opacity-30">
+            <Image
+              src="/images/ai-prompt.jpg"
+              alt="AI Prompts"
+              fill
+              className="object-cover scale-125 grayscale"
+              style={{ objectPosition: "20% 80%" }}
+            />
+          </div>
+        </div>
+      ),
+      className: "lg:row-start-1 lg:row-end-4 lg:col-start-2 lg:col-end-3",
+    },
+    {
+      Icon: Brain,
+      name: "Full text search",
+      description:
+        "Search through all your notes in one place with powerful filtering options.",
+      href: "/",
+      cta: "Learn more",
+      background: (
+        <div className="absolute inset-0 overflow-hidden opacity-30">
+          <div className="absolute -left-10 -top-5 w-[130%] h-[130%] -rotate-6 transform-gpu opacity-30">
+            <Image
+              src="/images/search.jpg"
+              alt="Search functionality"
+              fill
+              className="object-cover scale-110 grayscale"
+              style={{ objectPosition: "30% 40%" }}
+            />
+          </div>
+        </div>
+      ),
+      className: "lg:col-start-1 lg:col-end-2 lg:row-start-1 lg:row-end-3",
+    },
+    {
+      Icon: Edit3,
+      name: "Multilingual",
+      description:
+        "Supports 100+ languages and can translate your notes with one click.",
+      href: "/",
+      cta: "Learn more",
+      background: (
+        <div className="absolute inset-0 overflow-hidden opacity-30">
+          <div className="absolute -right-20 -bottom-10 w-[140%] h-[140%] rotate-[-8deg] transform-gpu opacity-30">
+            <Image
+              src="/images/languages.jpg"
+              alt="Multiple languages"
+              fill
+              className="object-cover scale-130 grayscale"
+              style={{ objectPosition: "60% 70%" }}
+            />
+          </div>
+        </div>
+      ),
+      className: "lg:col-start-1 lg:col-end-2 lg:row-start-3 lg:row-end-4",
+    },
+    {
+      Icon: Share2,
+      name: "Share Your Notes",
+      description:
+        "Collaborate with others by sharing your notes with specific people or making them public.",
+      href: "/",
+      cta: "Learn more",
+      background: (
+        <div className="absolute inset-0 overflow-hidden opacity-30">
+          <div className="absolute -left-5 -top-5 w-[125%] h-[125%] rotate-[10deg] transform-gpu opacity-30">
+            <Image
+              src="/images/sharing.jpg"
+              alt="Sharing content"
+              fill
+              className="object-cover scale-115 grayscale"
+              style={{ objectPosition: "35% 25%" }}
+            />
+          </div>
+        </div>
+      ),
+      className: "lg:col-start-3 lg:col-end-3 lg:row-start-1 lg:row-end-2",
+    },
+    {
+      Icon: CreditCard,
+      name: "AI Credits",
+      description:
+        "Purchase credits to unlock even more AI features and enhance your note-taking experience.",
+      href: "/",
+      cta: "Learn more",
+      background: (
+        <div className="absolute inset-0 overflow-hidden opacity-30">
+          <div className="absolute -right-10 -top-15 w-[135%] h-[135%] -rotate-[5deg] transform-gpu opacity-30">
+            <Image
+              src="/images/credits.jpg"
+              alt="AI Credits"
+              fill
+              className="object-cover scale-120 grayscale"
+              style={{ objectPosition: "70% 30%" }}
+            />
+          </div>
+        </div>
+      ),
+      className: "lg:col-start-3 lg:col-end-3 lg:row-start-2 lg:row-end-4",
+    },
+  ];
+
   return (
     <div className="min-h-screen flex flex-col bg-black text-white overflow-hidden">
       {/* Header/Navigation */}
-      <header className="border-b border-white/10 backdrop-blur-sm bg-black/80 sticky top-0 z-50">
+      <header className="border-b border-white/10 backdrop-blur-md bg-black/90 sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4 flex justify-between items-center max-w-6xl">
           <div className="flex items-center gap-2">
             <div className="relative">
@@ -40,7 +233,7 @@ export default async function LandingPage() {
                   <Button
                     variant="outline"
                     size="sm"
-                    className="gap-2 transition-all hover:shadow-[0_0_15px_rgba(255,255,255,0.2)] hover:bg-white/5 border-white/20 text-white"
+                    className="gap-2 transition-all hover:shadow-[0_0_20px_rgba(255,255,255,0.25)] hover:bg-white/5 border-white/20 text-white rounded-full px-5"
                   >
                     <LayoutDashboard className="h-4 w-4" />
                     Dashboard
@@ -54,7 +247,7 @@ export default async function LandingPage() {
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="transition-all hover:shadow-[0_0_15px_rgba(255,255,255,0.2)] hover:bg-white/5 text-white"
+                    className="transition-all hover:shadow-[0_0_20px_rgba(255,255,255,0.25)] hover:bg-white/5 text-white rounded-full px-5"
                   >
                     Sign in
                   </Button>
@@ -63,7 +256,7 @@ export default async function LandingPage() {
                   <Button
                     variant="default"
                     size="sm"
-                    className="transition-all hover:scale-105 hover:shadow-[0_0_15px_rgba(255,255,255,0.4)] bg-white text-black"
+                    className="transition-all hover:scale-105 hover:shadow-[0_0_20px_rgba(255,255,255,0.4)] bg-white text-black rounded-full font-medium px-5"
                   >
                     Sign up
                   </Button>
@@ -75,70 +268,46 @@ export default async function LandingPage() {
       </header>
 
       {/* Hero Section */}
-      <section className="relative py-24 md:py-36 overflow-hidden">
-        <div className="absolute inset-0 bg-grid-white-pattern opacity-[0.03]"></div>
-        <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full blur-[100px]"></div>
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-white/5 rounded-full blur-[100px]"></div>
+      <section className="relative py-32 md:py-48 overflow-hidden flex items-center">
+        <div className="absolute inset-0 bg-grid-white-pattern opacity-[0.03] z-0"></div>
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-white/5 rounded-full blur-[150px] z-0"></div>
+        <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-white/5 rounded-full blur-[150px] z-0"></div>
+        <div className="absolute -top-20 -left-20 w-[400px] h-[400px] bg-white/3 rounded-full blur-[120px] z-0 opacity-30"></div>
+        <div className="absolute -bottom-40 right-0 w-[500px] h-[500px] bg-white/3 rounded-full blur-[130px] z-0 opacity-30"></div>
+        <div className="absolute top-1/3 right-1/3 w-[300px] h-[300px] bg-white/2 rounded-full blur-[80px] z-0 opacity-20"></div>
 
-        <div className="container mx-auto px-4 md:px-6 relative">
-          <div className="grid gap-12 md:grid-cols-2 items-center max-w-6xl mx-auto">
-            <div className="flex flex-col justify-center space-y-8 text-center md:text-left order-2 md:order-1">
-              <div className="space-y-4">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-white text-sm font-medium mb-2 mx-auto md:mx-0 backdrop-blur-sm">
-                  <Sparkles className="h-3.5 w-3.5" />
-                  <span>AI-Powered Note Taking</span>
-                </div>
-                <h1 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
-                  Note-taking,{" "}
-                  <span className="bg-gradient-to-r from-white via-white/90 to-white/70 bg-clip-text text-transparent">
-                    supercharged
-                  </span>
-                </h1>
-                <p className="text-white/70 text-lg md:text-xl leading-relaxed mt-2 max-w-[600px] mx-auto md:mx-0">
-                  Elevate your note-taking experience with powerful AI features.
-                  Organize, transform, and enhance your notes like never before.
-                </p>
+        <div className="container mx-auto px-4 md:px-6 relative z-10">
+          <div className="max-w-4xl mx-auto text-center backdrop-blur-[2px]">
+            <div className="space-y-7">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 text-white text-sm font-medium mb-3 backdrop-blur-sm border border-white/10 shadow-[0_0_10px_rgba(255,255,255,0.1)]">
+                <Sparkles className="h-3.5 w-3.5 text-white" />
+                <span>AI-Powered Note Taking</span>
               </div>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start pt-4">
-                <Link href="/register" className="w-full sm:w-auto">
+              <h1 className="text-5xl font-bold tracking-tight sm:text-6xl md:text-7xl">
+                Note-taking,{" "}
+                <span className="bg-gradient-to-r from-white via-white/90 to-white/70 bg-clip-text text-transparent">
+                  supercharged
+                </span>
+              </h1>
+              <p className="text-white/80 text-lg md:text-xl leading-relaxed max-w-[700px] mx-auto">
+                Elevate your note-taking experience with powerful AI features.
+                Organize, transform, and enhance your notes like never before.
+              </p>
+
+              <div className="flex justify-center pt-10">
+                <Link href="/register">
                   <Button
                     size="lg"
-                    className="h-12 px-8 font-medium transition-all hover:scale-105 hover:shadow-[0_0_30px_rgba(255,255,255,0.3)] group w-full sm:w-auto bg-white text-black border-0"
+                    className="h-16 px-14 font-medium text-base rounded-full transition-all hover:scale-105 hover:shadow-[0_0_40px_rgba(255,255,255,0.5)] bg-white text-black border-0 group relative overflow-hidden"
                   >
-                    Get Started
-                    <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    <span className="absolute inset-0 rounded-full bg-white opacity-0 group-hover:opacity-40 blur-xl transition-opacity"></span>
+                    <span className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-10 bg-black transition-opacity"></span>
+                    <span className="relative flex items-center gap-2 text-lg font-semibold">
+                      Get Started
+                      <ChevronRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+                    </span>
                   </Button>
                 </Link>
-                <Link href="/login" className="w-full sm:w-auto">
-                  <Button
-                    size="lg"
-                    variant="outline"
-                    className="h-12 px-8 font-medium transition-all hover:shadow-[0_0_20px_rgba(255,255,255,0.2)] w-full sm:w-auto border-white/20 text-white hover:bg-white/5"
-                  >
-                    Sign In
-                  </Button>
-                </Link>
-              </div>
-            </div>
-            <div className="flex items-center justify-center order-1 md:order-2">
-              <div className="relative aspect-square w-full max-w-[420px] overflow-hidden rounded-2xl border border-white/10 bg-black/50 backdrop-blur-sm shadow-[0_0_25px_rgba(255,255,255,0.1)]">
-                <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent"></div>
-                <div className="glowing-dots">
-                  <span className="glowing-dot"></span>
-                  <span className="glowing-dot"></span>
-                  <span className="glowing-dot"></span>
-                  <span className="glowing-dot"></span>
-                  <span className="glowing-dot"></span>
-                </div>
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="flex items-center flex-col gap-3 relative">
-                    <div className="rounded-full bg-white/10 p-4 relative">
-                      <div className="absolute inset-0 rounded-full pulse-ring"></div>
-                      <Edit3 className="h-14 w-14 text-white" />
-                    </div>
-                    <span className="text-xl font-medium mt-2">Notes AI</span>
-                  </div>
-                </div>
               </div>
             </div>
           </div>
@@ -151,109 +320,26 @@ export default async function LandingPage() {
         <div className="absolute top-40 right-0 w-96 h-96 bg-white/5 rounded-full blur-[100px]"></div>
         <div className="container px-4 md:px-6 relative max-w-6xl mx-auto">
           <div className="flex flex-col items-center justify-center space-y-4 text-center mb-16">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-white text-sm font-medium mb-2 backdrop-blur-sm">
-              <Sparkles className="h-3.5 w-3.5" />
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 text-white text-sm font-medium mb-3 backdrop-blur-sm border border-white/10">
+              <Sparkles className="h-3.5 w-3.5 text-white" />
               <span>Feature-rich</span>
             </div>
-            <div className="space-y-2 max-w-[800px]">
+            <div className="space-y-3 max-w-[800px]">
               <h2 className="text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
                 Powerful AI Features
               </h2>
-              <p className="text-white/70 text-lg md:text-xl leading-relaxed mx-auto max-w-[800px]">
+              <p className="text-white/80 text-lg md:text-xl leading-relaxed mx-auto max-w-[800px]">
                 Transform your note-taking with our suite of AI-powered tools
                 designed to save time and enhance your content.
               </p>
             </div>
           </div>
 
-          <div className="grid gap-8 py-8 md:grid-cols-3">
-            {/* Feature 1 */}
-            <Card className="feature-card border border-white/10 bg-black/50 backdrop-blur-sm rounded-xl shadow-[0_0_25px_rgba(255,255,255,0.05)] overflow-hidden group h-full hover:shadow-[0_0_30px_rgba(255,255,255,0.1)] transition-all">
-              <CardHeader>
-                <div className="h-14 w-14 rounded-full bg-white/10 flex items-center justify-center mb-5 transition-transform group-hover:scale-110 mx-auto glow-sm">
-                  <Sparkles className="h-7 w-7 text-white" />
-                </div>
-                <CardTitle className="text-xl text-center text-white">
-                  Smart Content Enhancement
-                </CardTitle>
-                <CardDescription className="text-base mt-2 text-center text-white/70">
-                  Improve your writing with AI-powered grammar fixes,
-                  rephrasing, and content expansion.
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="flex justify-center">
-                <div className="h-48 w-full max-w-[280px] rounded-md bg-white/5 flex items-center justify-center overflow-hidden">
-                  <div className="text-sm text-white/50">
-                    <svg
-                      className="h-16 w-16 text-white/20"
-                      fill="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path d="M18.5 2h-12c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 18h-12V4h12v16zM9 8h6v2H9V8zm0 3h6v2H9v-2zm0 3h6v2H9v-2z" />
-                    </svg>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Feature 2 */}
-            <Card className="feature-card border border-white/10 bg-black/50 backdrop-blur-sm rounded-xl shadow-[0_0_25px_rgba(255,255,255,0.05)] overflow-hidden group h-full hover:shadow-[0_0_30px_rgba(255,255,255,0.1)] transition-all">
-              <CardHeader>
-                <div className="h-14 w-14 rounded-full bg-white/10 flex items-center justify-center mb-5 transition-transform group-hover:scale-110 mx-auto glow-sm">
-                  <Brain className="h-7 w-7 text-white" />
-                </div>
-                <CardTitle className="text-xl text-center text-white">
-                  AI-Powered Analysis
-                </CardTitle>
-                <CardDescription className="text-base mt-2 text-center text-white/70">
-                  Extract key points, summarize content, and generate titles
-                  automatically.
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="flex justify-center">
-                <div className="h-48 w-full max-w-[280px] rounded-md bg-white/5 flex items-center justify-center overflow-hidden">
-                  <div className="text-sm text-white/50">
-                    <svg
-                      className="h-16 w-16 text-white/20"
-                      fill="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-14h2v7h-2zm0 8h2v2h-2z" />
-                    </svg>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Feature 3 */}
-            <Card className="feature-card border border-white/10 bg-black/50 backdrop-blur-sm rounded-xl shadow-[0_0_25px_rgba(255,255,255,0.05)] overflow-hidden group h-full hover:shadow-[0_0_30px_rgba(255,255,255,0.1)] transition-all">
-              <CardHeader>
-                <div className="h-14 w-14 rounded-full bg-white/10 flex items-center justify-center mb-5 transition-transform group-hover:scale-110 mx-auto glow-sm">
-                  <Tag className="h-7 w-7 text-white" />
-                </div>
-                <CardTitle className="text-xl text-center text-white">
-                  Efficient Organization
-                </CardTitle>
-                <CardDescription className="text-base mt-2 text-center text-white/70">
-                  Keep your notes organized with tags, favorites, and archiving
-                  features.
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="flex justify-center">
-                <div className="h-48 w-full max-w-[280px] rounded-md bg-white/5 flex items-center justify-center overflow-hidden">
-                  <div className="text-sm text-white/50">
-                    <svg
-                      className="h-16 w-16 text-white/20"
-                      fill="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" />
-                    </svg>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
+          <BentoGrid className="lg:grid-rows-3">
+            {bentoFeatures.map((feature) => (
+              <BentoCard key={feature.name} {...feature} />
+            ))}
+          </BentoGrid>
         </div>
       </section>
 
@@ -263,15 +349,15 @@ export default async function LandingPage() {
         <div className="absolute -top-40 -right-40 w-80 h-80 bg-white/5 rounded-full blur-[100px]"></div>
         <div className="container px-4 md:px-6 relative max-w-6xl mx-auto">
           <div className="flex flex-col items-center justify-center space-y-4 text-center mb-16">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-white text-sm font-medium mb-2 backdrop-blur-sm">
-              <Sparkles className="h-3.5 w-3.5" />
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 text-white text-sm font-medium mb-3 backdrop-blur-sm border border-white/10">
+              <Sparkles className="h-3.5 w-3.5 text-white" />
               <span>Simple Process</span>
             </div>
-            <div className="space-y-2 max-w-[800px]">
+            <div className="space-y-3 max-w-[800px]">
               <h2 className="text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
                 How It Works
               </h2>
-              <p className="text-white/70 text-lg md:text-xl leading-relaxed mx-auto">
+              <p className="text-white/80 text-lg md:text-xl leading-relaxed mx-auto">
                 Getting started with Notes AI is simple. Create, enhance, and
                 organize your notes in just a few steps.
               </p>
@@ -279,49 +365,24 @@ export default async function LandingPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10 py-8 relative">
-            <div className="absolute top-1/2 left-0 right-0 h-1 bg-white/10 hidden md:block -z-10 transform -translate-y-1/2"></div>
+            <div className="absolute top-1/2 left-0 right-0 h-0.5 bg-white/10 hidden md:block -z-10 transform -translate-y-1/2"></div>
 
-            {/* Step 1 */}
-            <div className="flex flex-col items-center text-center relative group">
-              <div className="h-16 w-16 rounded-full bg-white text-black flex items-center justify-center mb-6 font-bold text-xl shadow-[0_0_20px_rgba(255,255,255,0.3)] relative z-10 transition-transform group-hover:scale-110">
-                1
+            {steps.map((step, index) => (
+              <div
+                key={index}
+                className="flex flex-col items-center text-center relative group"
+              >
+                <div className="h-16 w-16 rounded-full bg-white text-black flex items-center justify-center mb-6 font-bold text-xl shadow-[0_0_20px_rgba(255,255,255,0.3)] relative z-10 transition-transform group-hover:scale-110">
+                  {step.number}
+                </div>
+                <h3 className="text-xl font-semibold mb-3 text-white">
+                  {step.title}
+                </h3>
+                <p className="text-white/80 text-base leading-relaxed max-w-[300px] mx-auto">
+                  {step.description}
+                </p>
               </div>
-              <h3 className="text-xl font-semibold mb-3 text-white">
-                Create a Note
-              </h3>
-              <p className="text-white/70 text-base leading-relaxed max-w-[300px] mx-auto">
-                Start writing your thoughts, ideas, or information in our clean,
-                distraction-free editor.
-              </p>
-            </div>
-
-            {/* Step 2 */}
-            <div className="flex flex-col items-center text-center relative group">
-              <div className="h-16 w-16 rounded-full bg-white text-black flex items-center justify-center mb-6 font-bold text-xl shadow-[0_0_20px_rgba(255,255,255,0.3)] relative z-10 transition-transform group-hover:scale-110">
-                2
-              </div>
-              <h3 className="text-xl font-semibold mb-3 text-white">
-                Enhance with AI
-              </h3>
-              <p className="text-white/70 text-base leading-relaxed max-w-[300px] mx-auto">
-                Use our AI features to summarize, expand, translate, or improve
-                your content with one click.
-              </p>
-            </div>
-
-            {/* Step 3 */}
-            <div className="flex flex-col items-center text-center relative group">
-              <div className="h-16 w-16 rounded-full bg-white text-black flex items-center justify-center mb-6 font-bold text-xl shadow-[0_0_20px_rgba(255,255,255,0.3)] relative z-10 transition-transform group-hover:scale-110">
-                3
-              </div>
-              <h3 className="text-xl font-semibold mb-3 text-white">
-                Organize & Find
-              </h3>
-              <p className="text-white/70 text-base leading-relaxed max-w-[300px] mx-auto">
-                Tag, archive, or favorite your notes for easy organization and
-                retrieval when needed.
-              </p>
-            </div>
+            ))}
           </div>
         </div>
       </section>
@@ -333,17 +394,17 @@ export default async function LandingPage() {
         <div className="absolute bottom-0 left-0 w-96 h-96 bg-white/5 rounded-full blur-[100px]"></div>
 
         <div className="container px-4 md:px-6 relative">
-          <div className="max-w-[800px] mx-auto bg-white/[0.03] backdrop-blur-md border border-white/10 rounded-2xl p-8 md:p-12 shadow-[0_0_50px_rgba(255,255,255,0.05)]">
+          <div className="max-w-[800px] mx-auto bg-white/[0.03] backdrop-blur-md border border-white/10 rounded-2xl p-10 md:p-14 shadow-[0_0_50px_rgba(255,255,255,0.08)]">
             <div className="flex flex-col items-center justify-center space-y-6 text-center">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-white text-sm font-medium mb-2 backdrop-blur-sm">
-                <Sparkles className="h-3.5 w-3.5" />
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 text-white text-sm font-medium mb-3 backdrop-blur-sm border border-white/10">
+                <Sparkles className="h-3.5 w-3.5 text-white" />
                 <span>Start Today</span>
               </div>
               <div className="space-y-3">
                 <h2 className="text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
                   Ready to Transform Your Note-Taking?
                 </h2>
-                <p className="max-w-[600px] mx-auto text-white/70 text-lg leading-relaxed">
+                <p className="max-w-[600px] mx-auto text-white/80 text-lg leading-relaxed">
                   Join thousands of users who've upgraded their note-taking
                   experience with our AI-powered tools.
                 </p>
@@ -352,17 +413,20 @@ export default async function LandingPage() {
                 <Link href="/register" className="w-full">
                   <Button
                     size="lg"
-                    className="h-12 w-full font-medium transition-all hover:scale-105 hover:shadow-[0_0_30px_rgba(255,255,255,0.3)] group bg-white text-black border-0 glow-btn"
+                    className="h-14 w-full text-base font-medium transition-all hover:scale-105 hover:shadow-[0_0_30px_rgba(255,255,255,0.45)] group bg-white text-black border-0 rounded-full relative"
                   >
-                    Sign Up Now
-                    <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    <span className="absolute inset-0 rounded-full bg-white opacity-0 group-hover:opacity-25 blur-lg transition-opacity"></span>
+                    <span className="relative flex items-center gap-2">
+                      Sign Up Now
+                      <ArrowRight className="ml-1 h-5 w-5 transition-transform group-hover:translate-x-1" />
+                    </span>
                   </Button>
                 </Link>
                 <Link href="/dashboard" className="w-full">
                   <Button
                     size="lg"
                     variant="outline"
-                    className="h-12 w-full font-medium transition-all hover:shadow-[0_0_20px_rgba(255,255,255,0.2)] border-white/20 text-white hover:bg-white/5"
+                    className="h-14 w-full text-base font-medium transition-all hover:shadow-[0_0_20px_rgba(255,255,255,0.3)] hover:bg-white/5 border-white/20 text-white rounded-full"
                   >
                     Take a Tour
                   </Button>
