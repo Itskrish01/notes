@@ -19,24 +19,14 @@ import {
   Star,
   ArrowUp,
 } from "lucide-react";
-import { formatDistanceToNow } from "date-fns";
 import { Badge } from "@/components/ui/badge";
 import { useRouter } from "next/navigation";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import Link from "next/link";
-
-interface Note {
-  id: string;
-  title: string;
-  content: string;
-  createdAt: string;
-  updatedAt: string;
-  isFavorite: boolean;
-  isArchived: boolean;
-  tags: Array<{ id: string; name: string }>;
-}
+import { NoteCard } from "@/components/note/NoteCard";
+import { Note } from "@/lib/notes/types";
 
 interface Tag {
   id: string;
@@ -79,10 +69,6 @@ export function ClientFavorites({
 
     return matchesSearch && matchesTag;
   });
-
-  const handleNoteSelect = (noteId: string) => {
-    router.push(`/dashboard/notes/${noteId}`);
-  };
 
   const handleTagSelect = (tagId: string) => {
     setSelectedTag(tagId === selectedTag ? null : tagId);
@@ -227,80 +213,21 @@ export function ClientFavorites({
 
         {/* Show notes */}
         {displayedNotes.map((note) => (
-          <div
-            key={note.id}
-            className="flex flex-col overflow-hidden hover:shadow-md transition-shadow cursor-pointer border border-border rounded-lg bg-card text-card-foreground group"
-            onClick={() => handleNoteSelect(note.id)}
-          >
-            {/* Header */}
-            <div className="p-3 pb-1.5 border-b border-border/40">
-              <div className="flex justify-between items-start">
-                <h3 className="text-base font-medium line-clamp-1 group-hover:text-primary transition-colors">
-                  {note.title || "Untitled Note"}
-                </h3>
-                <Star className="h-4 w-4 text-yellow-400 fill-yellow-400 flex-shrink-0 ml-2" />
-              </div>
-              <p className="text-xs text-muted-foreground mt-1">
-                {formatDistanceToNow(new Date(note.updatedAt), {
-                  addSuffix: true,
-                })}
-              </p>
-            </div>
-
-            {/* Content */}
-            <div className="p-3 pt-2 flex-grow">
-              <p className="text-sm text-muted-foreground line-clamp-3">
-                {note.content ? (
-                  <span
-                    dangerouslySetInnerHTML={{
-                      __html:
-                        note.content
-                          .replace(/<[^>]*>/g, " ")
-                          .substring(0, 120) +
-                        (note.content.length > 120 ? "\u2026" : ""),
-                    }}
-                  />
-                ) : (
-                  <span className="italic text-muted-foreground/70">
-                    No content
-                  </span>
-                )}
-              </p>
-            </div>
-
-            {/* Footer */}
-            {note.tags.length > 0 && (
-              <div className="px-3 pb-3 pt-0 flex flex-wrap gap-1.5">
-                {note.tags.map((tag) => (
-                  <Badge
-                    key={tag.id}
-                    variant="secondary"
-                    className="text-xs py-0"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleTagSelect(tag.id);
-                    }}
-                  >
-                    {tag.name}
-                  </Badge>
-                ))}
-              </div>
-            )}
+          <div key={note.id}>
+            <NoteCard note={note} showFavoriteBadge={true} />
           </div>
         ))}
       </div>
 
       {/* Scroll to top button */}
       {showScrollTop && (
-        <Button
-          variant="outline"
-          size="icon"
-          className="fixed bottom-4 right-4 z-50 bg-background/80 backdrop-blur-sm shadow-md"
+        <button
           onClick={scrollToTop}
+          className="fixed bottom-6 right-6 p-2 bg-primary/90 text-primary-foreground rounded-full shadow-lg hover:bg-primary transition-colors z-50"
           aria-label="Scroll to top"
         >
-          <ArrowUp className="h-4 w-4" />
-        </Button>
+          <ArrowUp className="h-5 w-5" />
+        </button>
       )}
     </div>
   );

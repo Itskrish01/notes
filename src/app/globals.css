@@ -135,14 +135,18 @@
   }
 }
 
-/* Custom animations */
 @keyframes shimmer {
   0% {
-    background-position: 200% 0;
+    transform: translateX(-100%) skewX(-12deg);
   }
   100% {
-    background-position: -200% 0;
+    transform: translateX(200%) skewX(-12deg);
   }
+}
+
+/* Add more specific animation for the shimmer to override Tailwind defaults */
+.group:hover .group-hover\:animate-\[shimmer_2s_infinite\] {
+  animation: shimmer 2s infinite;
 }
 
 .animate-shimmer {

@@ -95,8 +95,8 @@ export async function ServerSidebar() {
         <Link href="/dashboard" className="flex items-center font-semibold">
           <div className="flex items-center gap-2">
             <div className="relative">
-              <div className="absolute -inset-1 bg-white/20 rounded-full blur-sm" />
-              <Edit3 className="h-6 w-6 text-white relative" />
+              <div className="absolute -inset-1 bg-black/20 dark:bg-white/20 rounded-full blur-sm" />
+              <Edit3 className="h-6 w-6 dark:text-white text-black relative" />
             </div>
             <span className="font-bold text-xl tracking-tight">Notes AI</span>
           </div>
