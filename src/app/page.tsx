@@ -331,7 +331,7 @@ export default async function LandingPage() {
         <div className="container px-4 md:px-6 relative">
           <div className="max-w-[800px] mx-auto bg-white/[0.03] backdrop-blur-md border border-white/10 rounded-2xl p-10 md:p-14 shadow-[0_0_50px_rgba(255,255,255,0.08)]">
             <div className="flex flex-col items-center justify-center space-y-6 text-center">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 text-white text-sm font-medium mb-3 backdrop-blur-sm border border-white/10">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full  text-white text-sm font-medium mb-3 backdrop-blur-sm border border-white/10">
                 <Sparkles className="h-3.5 w-3.5 text-white" />
                 <span>Start Today</span>
               </div>
@@ -355,15 +355,6 @@ export default async function LandingPage() {
                       Sign Up Now
                       <ArrowRight className="ml-1 h-5 w-5 transition-transform group-hover:translate-x-1" />
                     </span>
-                  </Button>
-                </Link>
-                <Link href="/dashboard" className="w-full">
-                  <Button
-                    size="lg"
-                    variant="outline"
-                    className="h-14 w-full text-base font-medium transition-all hover:shadow-[0_0_20px_rgba(255,255,255,0.3)] hover:bg-white/5 border-white/20 text-white rounded-full"
-                  >
-                    Take a Tour
                   </Button>
                 </Link>
               </div>
