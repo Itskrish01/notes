@@ -14,8 +14,11 @@ export function ClientSidebarWrapper({
   const pathname = usePathname();
   const [isMobile, setIsMobile] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
+    setIsMounted(true);
+
     // Check if window is available (client-side)
     if (typeof window !== "undefined") {
       const checkScreenSize = () => {
@@ -56,6 +59,12 @@ export function ClientSidebarWrapper({
       document.body.style.overflow = "";
     };
   }, [isOpen, isMobile]);
+
+  // Don't render anything until we've mounted
+  // This prevents hydration mismatch and initial flicker
+  if (!isMounted) {
+    return null;
+  }
 
   return (
     <>

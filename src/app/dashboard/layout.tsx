@@ -34,6 +34,7 @@ export default async function DashboardLayout({
 
   return (
     <div className="flex flex-col md:flex-row h-screen bg-background overflow-hidden">
+      {/* Desktop sidebar - visible on md breakpoint and up */}
       <div className="hidden md:block w-64 flex-shrink-0 h-screen border-r">
         <ClientSidebarWrapper>
           <ServerSidebar />
@@ -41,7 +42,8 @@ export default async function DashboardLayout({
       </div>
 
       <div className="flex flex-col w-full h-screen overflow-hidden relative">
-        <div className="md:hidden absolute z-[120]">
+        {/* Mobile sidebar - hidden by default until toggled */}
+        <div className="md:hidden">
           <ClientSidebarWrapper>
             <ServerSidebar />
           </ClientSidebarWrapper>
