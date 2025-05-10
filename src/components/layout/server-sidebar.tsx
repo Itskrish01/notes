@@ -118,7 +118,7 @@ export async function ServerSidebar() {
                   <Link
                     href={item.href}
                     className="flex items-center gap-3 w-full"
-                    prefetch={false}
+                    prefetch={true}
                   >
                     {item.icon}
                     {item.title}
