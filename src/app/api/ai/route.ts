@@ -5,6 +5,41 @@ import { GoogleGenerativeAI } from "@google/generative-ai";
 import { prisma } from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
 
+// Rate limiter configuration
+const RATE_LIMIT_WINDOW = 60 * 1000; // 1 minute in milliseconds
+const MAX_REQUESTS_PER_WINDOW = 10; // Maximum requests per minute
+
+// In-memory store for rate limiting
+const rateLimitStore = new Map<string, { count: number; resetTime: number }>();
+
+// Rate limiter middleware
+function rateLimiter(userId: string): { success: boolean; message?: string } {
+  const now = Date.now();
+  const userLimit = rateLimitStore.get(userId);
+
+  if (!userLimit || now > userLimit.resetTime) {
+    // First request or window expired
+    rateLimitStore.set(userId, {
+      count: 1,
+      resetTime: now + RATE_LIMIT_WINDOW,
+    });
+    return { success: true };
+  }
+
+  if (userLimit.count >= MAX_REQUESTS_PER_WINDOW) {
+    return {
+      success: false,
+      message: `Rate limit exceeded. Please try again in ${Math.ceil(
+        (userLimit.resetTime - now) / 1000
+      )} seconds.`,
+    };
+  }
+
+  // Increment request count
+  userLimit.count++;
+  return { success: true };
+}
+
 // We would use the Google Generative AI SDK here
 // import { GoogleGenerativeAI } from "@google/generative-ai";
 
@@ -28,6 +63,15 @@ export async function POST(req: Request) {
 
     if (!session?.user) {
       return new NextResponse("Unauthorized", { status: 401 });
+    }
+
+    // Apply rate limiting
+    const rateLimitResult = rateLimiter(session.user.id);
+    if (!rateLimitResult.success) {
+      return new NextResponse(
+        JSON.stringify({ error: rateLimitResult.message }),
+        { status: 429 }
+      );
     }
 
     const requestData = await req.json();
@@ -91,7 +135,6 @@ export async function POST(req: Request) {
 
     // Revalidate dashboard to update UI with new credit count
     revalidatePath("/dashboard");
-
 
     const genAI = new GoogleGenerativeAI(apiKey);
     const model = genAI.getGenerativeModel({
