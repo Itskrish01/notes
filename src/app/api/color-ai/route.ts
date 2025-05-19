@@ -51,6 +51,105 @@ export async function OPTIONS() {
   });
 }
 
+// Allowed color-related words and patterns
+const ALLOWED_WORDS = [
+  "color",
+  "colors",
+  "colour",
+  "colours",
+  "red",
+  "blue",
+  "green",
+  "yellow",
+  "purple",
+  "orange",
+  "pink",
+  "brown",
+  "black",
+  "white",
+  "light",
+  "dark",
+  "bright",
+  "muted",
+  "pastel",
+  "vibrant",
+  "warm",
+  "cool",
+  "spring",
+  "summer",
+  "autumn",
+  "winter",
+  "sunset",
+  "sunrise",
+  "ocean",
+  "sky",
+  "forest",
+  "desert",
+  "mountain",
+  "beach",
+  "flower",
+  "flowers",
+  "nature",
+  "natural",
+  "art",
+  "artistic",
+  "modern",
+  "classic",
+  "vintage",
+  "retro",
+  "minimal",
+  "minimalist",
+  "bold",
+  "soft",
+  "gentle",
+  "strong",
+];
+
+// Validate if prompt contains only allowed words
+function isValidPrompt(prompt: string): { isValid: boolean; message?: string } {
+  const words = prompt.toLowerCase().trim().split(/\s+/);
+
+  // Check if all words are in the allowed list
+  const invalidWords = words.filter((word) => !ALLOWED_WORDS.includes(word));
+
+  if (invalidWords.length > 0) {
+    return {
+      isValid: false,
+      message: `Invalid words found: ${invalidWords.join(
+        ", "
+      )}. Please use only color-related terms.`,
+    };
+  }
+
+  // Check if prompt contains at least one color-related word
+  const hasColorWord = words.some(
+    (word) =>
+      word.includes("color") ||
+      word.includes("colour") ||
+      [
+        "red",
+        "blue",
+        "green",
+        "yellow",
+        "purple",
+        "orange",
+        "pink",
+        "brown",
+        "black",
+        "white",
+      ].includes(word)
+  );
+
+  if (!hasColorWord) {
+    return {
+      isValid: false,
+      message: "Prompt must include at least one color-related term.",
+    };
+  }
+
+  return { isValid: true };
+}
+
 export async function POST(req: Request) {
   try {
     // Get client IP for rate limiting
@@ -84,6 +183,58 @@ export async function POST(req: Request) {
       });
     }
 
+    // Validate prompt length
+    const promptLength = prompt.trim().length;
+    if (promptLength < 5) {
+      return new NextResponse(
+        JSON.stringify({
+          error: "Prompt too short",
+          message: "Prompt must be at least 5 characters long",
+        }),
+        {
+          status: 400,
+          headers: {
+            ...corsHeaders,
+            "Content-Type": "application/json",
+          },
+        }
+      );
+    }
+
+    if (promptLength > 15) {
+      return new NextResponse(
+        JSON.stringify({
+          error: "Prompt too long",
+          message: "Prompt must not exceed 15 characters",
+        }),
+        {
+          status: 400,
+          headers: {
+            ...corsHeaders,
+            "Content-Type": "application/json",
+          },
+        }
+      );
+    }
+
+    // Validate prompt content
+    const promptValidation = isValidPrompt(prompt);
+    if (!promptValidation.isValid) {
+      return new NextResponse(
+        JSON.stringify({
+          error: "Invalid prompt",
+          message: promptValidation.message,
+        }),
+        {
+          status: 400,
+          headers: {
+            ...corsHeaders,
+            "Content-Type": "application/json",
+          },
+        }
+      );
+    }
+
     // Initialize the Gemini AI client
     const apiKey = process.env.GEMINI_API_KEY;
     if (!apiKey) {
@@ -104,8 +255,13 @@ export async function POST(req: Request) {
       model: "gemini-2.0-flash-thinking-exp-01-21",
     });
 
+    // Use a more specific prompt template
     const result = await model.generateContent(
-      `Generate a list of hex color codes that represent colors commonly associated with "${prompt}". Format the response as a JSON array of hex codes. For example: ["#FF0000", "#00FF00"]. Generate between 4-8 colors.`
+      `Generate a list of hex color codes that represent colors commonly associated with "${prompt}". 
+      The colors should be harmonious and aesthetically pleasing.
+      Format the response as a JSON array of hex codes. For example: ["#FF0000", "#00FF00"].
+      Generate between 4-8 colors.
+      Only respond with the JSON array, no other text.`
     );
 
     const response = result.response;
@@ -116,7 +272,9 @@ export async function POST(req: Request) {
     const colorArray = JSON.parse(sanitizedText);
     if (
       Array.isArray(colorArray) &&
-      colorArray.every((color) => typeof color === "string")
+      colorArray.every(
+        (color) => typeof color === "string" && /^#[0-9A-Fa-f]{6}$/.test(color)
+      )
     ) {
       return NextResponse.json(
         { colors: colorArray },
