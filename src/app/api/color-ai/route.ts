@@ -255,13 +255,8 @@ export async function POST(req: Request) {
       model: "gemini-2.0-flash-thinking-exp-01-21",
     });
 
-    // Use a more specific prompt template
     const result = await model.generateContent(
-      `Generate a list of hex color codes that represent colors commonly associated with "${prompt}". 
-      The colors should be harmonious and aesthetically pleasing.
-      Format the response as a JSON array of hex codes. For example: ["#FF0000", "#00FF00"].
-      Generate between 4-8 colors.
-      Only respond with the JSON array, no other text.`
+      `Generate a list of hex color codes that represent colors commonly associated with "${prompt}". Format the response as a JSON array of hex codes. For example: ["#FF0000", "#00FF00"]. Generate between 4-8 colors.`
     );
 
     const response = result.response;
@@ -272,9 +267,7 @@ export async function POST(req: Request) {
     const colorArray = JSON.parse(sanitizedText);
     if (
       Array.isArray(colorArray) &&
-      colorArray.every(
-        (color) => typeof color === "string" && /^#[0-9A-Fa-f]{6}$/.test(color)
-      )
+      colorArray.every((color) => typeof color === "string")
     ) {
       return NextResponse.json(
         { colors: colorArray },
