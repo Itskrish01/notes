@@ -141,7 +141,7 @@ export async function POST(req: Request) {
     const result = await model.generateContent(
       `Generate a list of hex color codes that represent colors commonly associated with "${prompt}". 
       Format the response as a JSON array of hex codes. For example: ["#FF0000", "#00FF00"].
-      Generate between 4-8 colors.
+      Generate between 15-20 colors.
       Only respond with the JSON array, no other text.`
     );
     const response = result.response;
