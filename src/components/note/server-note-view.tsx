@@ -6,6 +6,7 @@ import Link from "next/link";
 import { NoteActionButtons } from "@/components/note/note-action-buttons";
 import { formatDate } from "@/lib/utils";
 import { prisma } from "@/lib/prisma";
+import HighlightedContent from "@/components/common/highlighted-content";
 
 interface ServerNoteViewProps {
   noteId: string;
@@ -123,14 +124,18 @@ export async function ServerNoteView({ noteId }: ServerNoteViewProps) {
           prose-strong:text-foreground
           prose-strong:font-semibold"
         >
-          <div
-            dangerouslySetInnerHTML={{
-              __html: note.content
-                .replace(/```(\w*)\n/g, '<pre class="language-$1">')
-                .replace(/```/g, "</pre>")
-                .replace(/\$\$(.*?)\$\$/g, '<div class="math-block">$1</div>')
-                .replace(/\$(.*?)\$/g, '<span class="math-inline">$1</span>'),
-            }}
+          <HighlightedContent
+            html={note.content
+              .replace(
+                /```(\w*)\n/g,
+                '<pre class="language-$1"><code class="language-$1">'
+              )
+              .replace(/```/g, "</code></pre>")
+              .replace(
+                /\$\$([\s\S]*?)\$\$/g,
+                '<div class="math-block">$1</div>'
+              )
+              .replace(/\$(.*?)\$/g, '<span class="math-inline">$1</span>')}
           />
         </div>
       </div>
