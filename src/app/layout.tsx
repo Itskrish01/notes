@@ -109,7 +109,7 @@ export default function RootLayout({
           }}
         ></script>
       </head>
-      <body className={inter.className}>
+      <body className={inter.className} suppressHydrationWarning>
         <NextAuthProvider>
           <ThemeProvider
             attribute="class"
