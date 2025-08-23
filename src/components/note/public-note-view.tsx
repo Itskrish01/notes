@@ -9,6 +9,7 @@ import { formatDate } from "@/lib/utils";
 import Image from "next/image";
 import katex from "katex";
 import "katex/dist/katex.min.css";
+import HighlightedContent from "@/components/common/highlighted-content";
 
 interface PublicNoteViewProps {
   note: {
@@ -41,10 +42,13 @@ export function PublicNoteView({
   // Process note content with KaTeX
   useEffect(() => {
     try {
-      // Process code blocks
+      // Process code blocks -> <pre><code class="language-xyz">
       let content = note.content
-        .replace(/```(\w*)\n/g, '<pre class="language-$1">')
-        .replace(/```/g, "</pre>");
+        .replace(
+          /```(\w*)\n/g,
+          '<pre class="language-$1"><code class="language-$1">'
+        )
+        .replace(/```/g, "</code></pre>");
 
       // Process math blocks with KaTeX
       content = content.replace(/\$\$([\s\S]*?)\$\$/g, (match, formula) => {
@@ -226,7 +230,7 @@ export function PublicNoteView({
           prose-strong:text-foreground
           prose-strong:font-semibold"
         >
-          <div dangerouslySetInnerHTML={{ __html: processedContent }} />
+          <HighlightedContent html={processedContent} />
         </div>
 
         {/* Like/Dislike buttons */}

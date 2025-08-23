@@ -5,7 +5,8 @@ import StarterKit from "@tiptap/starter-kit";
 import Link from "@tiptap/extension-link";
 import Placeholder from "@tiptap/extension-placeholder";
 import Underline from "@tiptap/extension-underline";
-import CodeBlock from "@tiptap/extension-code-block";
+import CodeBlockLowlight from "@tiptap/extension-code-block-lowlight";
+import { common, createLowlight } from "lowlight";
 import { Mathematics } from "@tiptap-pro/extension-mathematics";
 import { useState, useEffect, useCallback } from "react";
 import { Toggle } from "@/components/ui/toggle";
@@ -69,9 +70,13 @@ export function TiptapEditor({
     [onChange]
   );
 
+  const lowlight = createLowlight(common);
+
   const editor = useEditor({
     extensions: [
-      StarterKit,
+      StarterKit.configure({
+        codeBlock: false,
+      }),
       Mathematics,
       Link.configure({
         openOnClick: false,
@@ -84,7 +89,7 @@ export function TiptapEditor({
         placeholder,
       }),
       Underline,
-      CodeBlock,
+      CodeBlockLowlight.configure({ lowlight }),
     ],
     content: cleanAIContent(content),
     immediatelyRender: false,
