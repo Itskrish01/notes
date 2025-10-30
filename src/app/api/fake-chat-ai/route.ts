@@ -38,7 +38,7 @@ function rateLimiter(ip: string): { success: boolean; message?: string } {
 
 // CORS headers
 const corsHeaders = {
-  "Access-Control-Allow-Origin": "https://fake-whatsapp-chat.netlify.app", // Adjust based on your needs
+  "Access-Control-Allow-Origin": "https://ai-chat-generator.netlify.app", // Adjust based on your needs
   "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type, Authorization",
 };
