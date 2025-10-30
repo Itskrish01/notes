@@ -72,7 +72,7 @@ export async function POST(req: Request) {
     }
 
     // Get the prompt from request body
-    const { prompt, contactName, existingMessagesCount } = await req.json();
+    const { prompt, contactName, existingMessagesCount, messageCount, style } = await req.json();
 
     if (!prompt) {
       return new NextResponse(JSON.stringify({ error: "Prompt is required" }), {
@@ -82,6 +82,43 @@ export async function POST(req: Request) {
           "Content-Type": "application/json",
         },
       });
+    }
+
+    // Validate messageCount if provided
+    const requestedMessageCount = messageCount || 10; // Default to 10 messages
+    if (requestedMessageCount < 3 || requestedMessageCount > 20) {
+      return new NextResponse(
+        JSON.stringify({
+          error: "Invalid message count",
+          message: "Message count must be between 3 and 20",
+        }),
+        {
+          status: 400,
+          headers: {
+            ...corsHeaders,
+            "Content-Type": "application/json",
+          },
+        }
+      );
+    }
+
+    // Validate style if provided
+    const allowedStyles = ["friendly", "professional", "genz", "formal", "casual", "elderly"];
+    const requestedStyle = style || "friendly"; // Default to friendly
+    if (!allowedStyles.includes(requestedStyle.toLowerCase())) {
+      return new NextResponse(
+        JSON.stringify({
+          error: "Invalid style",
+          message: `Style must be one of: ${allowedStyles.join(", ")}`,
+        }),
+        {
+          status: 400,
+          headers: {
+            ...corsHeaders,
+            "Content-Type": "application/json",
+          },
+        }
+      );
     }
 
     // Validate prompt length
@@ -145,12 +182,20 @@ Generate a conversation based on the user's prompt. The conversation should feel
 IMPORTANT: Return ONLY a valid JSON object, nothing else. No markdown, no explanations, no additional text.
 
 Follow these guidelines:
-1. Use casual, natural language typical of WhatsApp chats
-2. Include realistic typos, emojis, and internet slang when appropriate
+1. Use natural language typical of WhatsApp chats matching the specified style
+2. Include realistic typos, emojis, and internet slang when appropriate for the style
 3. Make conversations feel organic with realistic timing between messages
-4. Include varied message lengths - some short reactions, some longer messages
+4. Include varied message lengths based on the style
 5. Use appropriate read statuses: "sent" (single tick), "delivered" (double grey), "read" (double blue)
 6. Vary the conversation flow naturally
+
+Style Guidelines:
+- "friendly": Warm, casual tone with emojis, moderate slang, balanced message lengths
+- "professional": Formal language, proper grammar, minimal emojis, clear and concise
+- "genz": Heavy slang, lots of emojis, abbreviations (fr, ngl, tbh), very casual, short bursts
+- "formal": Very proper, no slang, no emojis, complete sentences, longer messages
+- "casual": Relaxed, everyday language, some emojis, varied lengths, natural flow
+- "elderly": Simple language, minimal slang, few emojis, longer more thoughtful messages, proper punctuation
 
 Response Format (return ONLY this JSON structure):
 {
@@ -168,14 +213,21 @@ Rules:
 - "senderType": "sent" means YOU sent it (appears on right, green bubble)
 - "senderType": "received" means CONTACT sent it (appears on left, dark grey bubble)
 - Only messages with "senderType": "sent" should have a "readStatus"
-- Generate 5-15 messages depending on the scenario
+- Generate exactly the requested number of messages
 - Make timestamps realistic (spread over minutes or hours)
 - Earlier messages should have earlier timestamps`;
 
     const userPrompt = `Generate a WhatsApp conversation: ${prompt}
 
 Contact name: ${contactName || "Friend"}
+Number of messages to generate: ${requestedMessageCount}
+Conversation style: ${requestedStyle}
 Context: ${existingMessagesCount && existingMessagesCount > 0 ? `There are already ${existingMessagesCount} messages in the chat.` : "This is a new chat."}
+
+IMPORTANT: 
+- Generate exactly ${requestedMessageCount} messages, no more, no less
+- Match the "${requestedStyle}" style precisely in tone, language, emoji usage, and message length
+- Make the conversation feel authentic to the specified style
 
 Return ONLY valid JSON with the specified format.`;
 
