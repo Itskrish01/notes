@@ -103,7 +103,7 @@ export async function POST(req: Request) {
     }
 
     // Validate style if provided
-    const allowedStyles = ["friendly", "professional", "genz", "formal", "casual", "elderly"];
+    const allowedStyles = ["friendly", "professional", "genz", "formal", "casual", "elderly", "hinglish"];
     const requestedStyle = style || "friendly"; // Default to friendly
     if (!allowedStyles.includes(requestedStyle.toLowerCase())) {
       return new NextResponse(
@@ -202,6 +202,7 @@ Style Guidelines:
 - "formal": Very proper, no slang, no emojis, complete sentences, longer messages
 - "casual": Relaxed, everyday language, some emojis, varied lengths, natural flow
 - "elderly": Simple language, minimal slang, few emojis, longer more thoughtful messages, proper punctuation
+- "hinglish": Mix of Hindi and English, Indian slang (yaar, bhai, kya, haan, nahi, arre), Devanagari script mixed with English, lots of emojis, very expressive and dramatic
 
 Response Format (return ONLY this JSON structure):
 {
