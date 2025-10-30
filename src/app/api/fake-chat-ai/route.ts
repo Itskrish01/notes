@@ -175,7 +175,7 @@ export async function POST(req: Request) {
       model: "gemini-2.0-flash-thinking-exp-01-21",
     });
 
-    const systemPrompt = `You are a creative assistant that generates realistic WhatsApp chat conversations. 
+  const systemPrompt = `You are a creative assistant that generates realistic WhatsApp chat conversations. 
 
 Generate a conversation based on the user's prompt. The conversation should feel natural, authentic, and match the described scenario.
 
@@ -188,6 +188,12 @@ Follow these guidelines:
 4. Include varied message lengths based on the style
 5. Use appropriate read statuses: "sent" (single tick), "delivered" (double grey), "read" (double blue)
 6. Vary the conversation flow naturally
+
+Participant mapping (STRICT):
+- The contact is the RECEIVER in this conversation.
+- Messages with "senderType": "sent" are from YOU (the user) and appear on the right.
+- Messages with "senderType": "received" are from the CONTACT and appear on the left.
+- Do NOT include speaker names like "You:" or "<name>:" in the text. Only the raw message content goes in "text".
 
 Style Guidelines:
 - "friendly": Warm, casual tone with emojis, moderate slang, balanced message lengths
@@ -217,9 +223,9 @@ Rules:
 - Make timestamps realistic (spread over minutes or hours)
 - Earlier messages should have earlier timestamps`;
 
-    const userPrompt = `Generate a WhatsApp conversation: ${prompt}
+  const userPrompt = `Generate a WhatsApp conversation: ${prompt}
 
-Contact name: ${contactName || "Friend"}
+Contact name (RECEIVER): ${contactName || "Friend"}
 Number of messages to generate: ${requestedMessageCount}
 Conversation style: ${requestedStyle}
 Context: ${existingMessagesCount && existingMessagesCount > 0 ? `There are already ${existingMessagesCount} messages in the chat.` : "This is a new chat."}
@@ -228,6 +234,9 @@ IMPORTANT:
 - Generate exactly ${requestedMessageCount} messages, no more, no less
 - Match the "${requestedStyle}" style precisely in tone, language, emoji usage, and message length
 - Make the conversation feel authentic to the specified style
+- All messages with "senderType": "received" MUST be from ${contactName || "Friend"} (the contact/receiver).
+- All messages with "senderType": "sent" are from You (the user).
+- Do NOT prefix messages with speaker names in the text.
 
 Return ONLY valid JSON with the specified format.`;
 
