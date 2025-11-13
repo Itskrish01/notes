@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { GoogleGenerativeAI } from "@google/generative-ai";
+import { AIProviderFactory, processModelResponse } from "@/lib/ai";
 
 // Rate limiter configuration
 const RATE_LIMIT_WINDOW = 60 * 1000; // 1 minute in milliseconds
@@ -118,11 +118,14 @@ export async function POST(req: Request) {
       );
     }
 
-    // Initialize the Gemini AI client
-    const apiKey = process.env.GEMINI_API_KEY;
-    if (!apiKey) {
+    // Initialize the AI provider (OpenAI or Gemini based on env config)
+    let aiProvider;
+    try {
+      aiProvider = AIProviderFactory.createProvider();
+    } catch (error) {
+      console.error("[AI_PROVIDER_ERROR]", error);
       return new NextResponse(
-        JSON.stringify({ error: "API key not configured" }),
+        JSON.stringify({ error: "AI provider not configured" }),
         {
           status: 500,
           headers: {
@@ -133,19 +136,13 @@ export async function POST(req: Request) {
       );
     }
 
-    const genAI = new GoogleGenerativeAI(apiKey);
-    const model = genAI.getGenerativeModel({
-      model: "gemini-2.0-flash-thinking-exp-01-21",
-    });
-
-    const result = await model.generateContent(
+    const result = await aiProvider.generateContent(
       `Generate a list of hex color codes that represent colors commonly associated with "${prompt}". 
       Format the response as a JSON array of hex codes. For example: ["#FF0000", "#00FF00"].
       Generate between 15-20 colors.
       Only respond with the JSON array, no other text.`
     );
-    const response = result.response;
-    const text = response.text();
+    const text = result.text;
 
     const sanitizedText = text.replace(/```json\n/, "").replace(/\n```/, "");
 

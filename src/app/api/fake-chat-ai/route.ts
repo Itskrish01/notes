@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { GoogleGenerativeAI } from "@google/generative-ai";
+import { AIProviderFactory, processModelResponse } from "@/lib/ai";
 
 // Rate limiter configuration
 const RATE_LIMIT_WINDOW = 60 * 1000; // 1 minute in milliseconds
@@ -155,11 +155,14 @@ export async function POST(req: Request) {
       );
     }
 
-    // Initialize the Gemini AI client
-    const apiKey = process.env.GEMINI_API_KEY;
-    if (!apiKey) {
+    // Initialize the AI provider (OpenAI or Gemini based on env config)
+    let aiProvider;
+    try {
+      aiProvider = AIProviderFactory.createProvider();
+    } catch (error) {
+      console.error("[AI_PROVIDER_ERROR]", error);
       return new NextResponse(
-        JSON.stringify({ error: "API key not configured" }),
+        JSON.stringify({ error: "AI provider not configured" }),
         {
           status: 500,
           headers: {
@@ -169,11 +172,6 @@ export async function POST(req: Request) {
         }
       );
     }
-
-    const genAI = new GoogleGenerativeAI(apiKey);
-    const model = genAI.getGenerativeModel({
-      model: "gemini-2.0-flash-thinking-exp-01-21",
-    });
 
   const systemPrompt = `You are a creative assistant that generates realistic WhatsApp chat conversations. 
 
@@ -241,9 +239,8 @@ IMPORTANT:
 
 Return ONLY valid JSON with the specified format.`;
 
-    const result = await model.generateContent(systemPrompt + "\n\n" + userPrompt);
-    const response = result.response;
-    const text = response.text();
+    const result = await aiProvider.generateContent(systemPrompt + "\n\n" + userPrompt);
+    const text = result.text;
 
     // Remove markdown code blocks if present
     const sanitizedText = text.replace(/```json\n/, "").replace(/\n```/, "").trim();
