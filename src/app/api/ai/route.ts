@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
-import { GoogleGenerativeAI } from "@google/generative-ai";
 import { prisma } from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
+import { AIProviderFactory, processModelResponse } from "@/lib/ai";
 
 // Rate limiter configuration
 const RATE_LIMIT_WINDOW = 60 * 1000; // 1 minute in milliseconds
@@ -46,16 +46,6 @@ function rateLimiter(userId: string): { success: boolean; message?: string } {
 // Token limit constant
 const TOKEN_LIMIT = 1000000;
 
-// Helper function to process the model response
-function processModelResponse(response: any): string {
-  return response
-    .text()
-    .trim()
-    .replace(/```(?:html|[a-z]*)?|```/g, "");
-  // Preserve mathematical expressions rather than trying to convert them
-  // This allows client-side math rendering libraries to handle them properly
-}
-
 // This is a simplified mock implementation since we don't have the actual Gemini API key
 export async function POST(req: Request) {
   try {
@@ -81,10 +71,13 @@ export async function POST(req: Request) {
       return new NextResponse("Missing required fields", { status: 400 });
     }
 
-    // Initialize the Gemini AI client
-    const apiKey = process.env.GEMINI_API_KEY;
-    if (!apiKey) {
-      return new NextResponse("API key not configured", { status: 500 });
+    // Initialize the AI provider (OpenAI or Gemini based on env config)
+    let aiProvider;
+    try {
+      aiProvider = AIProviderFactory.createProvider();
+    } catch (error) {
+      console.error("[AI_PROVIDER_ERROR]", error);
+      return new NextResponse("AI provider not configured", { status: 500 });
     }
 
     // Check if user has available credits
@@ -136,11 +129,6 @@ export async function POST(req: Request) {
     // Revalidate dashboard to update UI with new credit count
     revalidatePath("/dashboard");
 
-    const genAI = new GoogleGenerativeAI(apiKey);
-    const model = genAI.getGenerativeModel({
-      model: "gemini-2.0-flash-thinking-exp-01-21",
-    });
-
     let prompt = "";
     let result;
 
@@ -153,9 +141,9 @@ export async function POST(req: Request) {
         CONTENT:
         ${content}`;
 
-        result = await model.generateContent(prompt);
+        result = await aiProvider.generateContent(prompt);
         return NextResponse.json({
-          result: processModelResponse(result.response),
+          result: processModelResponse(result.text),
         });
 
       case "rephraseContent":
@@ -168,9 +156,9 @@ export async function POST(req: Request) {
         CONTENT:
         ${content}`;
 
-        result = await model.generateContent(prompt);
+        result = await aiProvider.generateContent(prompt);
         return NextResponse.json({
-          result: processModelResponse(result.response),
+          result: processModelResponse(result.text),
         });
 
       case "summarizeContent":
@@ -182,9 +170,9 @@ export async function POST(req: Request) {
         CONTENT:
         ${content}`;
 
-        result = await model.generateContent(prompt);
+        result = await aiProvider.generateContent(prompt);
         return NextResponse.json({
-          result: processModelResponse(result.response),
+          result: processModelResponse(result.text),
         });
 
       case "expandContent":
@@ -196,9 +184,9 @@ export async function POST(req: Request) {
         CONTENT:
         ${content}`;
 
-        result = await model.generateContent(prompt);
+        result = await aiProvider.generateContent(prompt);
         return NextResponse.json({
-          result: processModelResponse(result.response),
+          result: processModelResponse(result.text),
         });
 
       case "translateContent":
@@ -216,9 +204,9 @@ export async function POST(req: Request) {
         CONTENT:
         ${content}`;
 
-        result = await model.generateContent(prompt);
+        result = await aiProvider.generateContent(prompt);
         return NextResponse.json({
-          result: processModelResponse(result.response),
+          result: processModelResponse(result.text),
         });
 
       case "analyzeSentiment":
@@ -238,9 +226,9 @@ export async function POST(req: Request) {
         CONTENT:
         ${content}`;
 
-        result = await model.generateContent(prompt);
+        result = await aiProvider.generateContent(prompt);
         return NextResponse.json({
-          result: processModelResponse(result.response),
+          result: processModelResponse(result.text),
         });
 
       case "extractKeyPoints":
@@ -252,9 +240,9 @@ export async function POST(req: Request) {
         CONTENT:
         ${content}`;
 
-        result = await model.generateContent(prompt);
+        result = await aiProvider.generateContent(prompt);
         return NextResponse.json({
-          result: processModelResponse(result.response),
+          result: processModelResponse(result.text),
         });
 
       case "fixGrammarAndSpelling":
@@ -266,9 +254,9 @@ export async function POST(req: Request) {
         CONTENT:
         ${content}`;
 
-        result = await model.generateContent(prompt);
+        result = await aiProvider.generateContent(prompt);
         return NextResponse.json({
-          result: processModelResponse(result.response),
+          result: processModelResponse(result.text),
         });
 
       case "customPrompt":
@@ -304,9 +292,9 @@ export async function POST(req: Request) {
         If there are mathematical expressions, ensure they are properly formatted in HTML using appropriate tags.
         Never use Markdown formatting in your response.`;
 
-        result = await model.generateContent(prompt);
+        result = await aiProvider.generateContent(prompt);
         return NextResponse.json({
-          result: processModelResponse(result.response),
+          result: processModelResponse(result.text),
         });
 
       default:
