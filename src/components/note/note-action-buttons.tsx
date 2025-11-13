@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useOptimistic, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Star, Edit, Archive, Trash2, Globe, Lock, Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -43,12 +43,26 @@ interface NoteActionButtonsProps {
 }
 
 export function NoteActionButtons({ note, className }: NoteActionButtonsProps) {
+  const router = useRouter();
+  const [isPending, startTransition] = useTransition();
+  
+  // Optimistic state for immediate UI feedback
+  const [optimisticFavorite, setOptimisticFavorite] = useOptimistic(
+    note.isFavorite,
+    (_, newValue: boolean) => newValue
+  );
+  const [optimisticPublic, setOptimisticPublic] = useOptimistic(
+    note.isPublic,
+    (_, newValue: boolean) => newValue
+  );
+  
+  // Individual loading states
   const [isDeleting, setIsDeleting] = useState(false);
   const [isArchiving, setIsArchiving] = useState(false);
   const [isFavoriting, setIsFavoriting] = useState(false);
   const [isTogglingPublic, setIsTogglingPublic] = useState(false);
   const [isCopying, setIsCopying] = useState(false);
-  const router = useRouter();
+  
   const {
     toggleFavoriteNote,
     toggleArchiveNote,
@@ -56,15 +70,26 @@ export function NoteActionButtons({ note, className }: NoteActionButtonsProps) {
     togglePublicNote,
   } = useNotes();
 
-  // Toggle favorite status
+  // Toggle favorite status with optimistic update
   const handleFavorite = async () => {
-    if (isFavoriting) return;
+    if (isFavoriting || isPending) return;
+
+    const newFavoriteState = !note.isFavorite;
+    
+    // Immediately update UI
+    setOptimisticFavorite(newFavoriteState);
+    setIsFavoriting(true);
 
     try {
-      setIsFavoriting(true);
-      await toggleFavoriteNote(note.id, !note.isFavorite);
-      router.refresh();
+      await toggleFavoriteNote(note.id, newFavoriteState);
+      
+      // Revalidate in the background
+      startTransition(() => {
+        router.refresh();
+      });
     } catch (error) {
+      // Revert on error
+      setOptimisticFavorite(!newFavoriteState);
       console.error(error);
     } finally {
       setIsFavoriting(false);
@@ -75,13 +100,12 @@ export function NoteActionButtons({ note, className }: NoteActionButtonsProps) {
   const handleArchive = async () => {
     if (isArchiving) return;
 
+    setIsArchiving(true);
     try {
-      setIsArchiving(true);
       await toggleArchiveNote(note.id, true);
       router.push("/dashboard");
     } catch (error) {
       console.error(error);
-    } finally {
       setIsArchiving(false);
     }
   };
@@ -90,26 +114,36 @@ export function NoteActionButtons({ note, className }: NoteActionButtonsProps) {
   const handleDelete = async () => {
     if (isDeleting) return;
 
+    setIsDeleting(true);
     try {
-      setIsDeleting(true);
       await deleteNote(note.id);
       router.push("/dashboard");
     } catch (error) {
       console.error(error);
-    } finally {
       setIsDeleting(false);
     }
   };
 
-  // Toggle public status
+  // Toggle public status with optimistic update
   const handleTogglePublic = async () => {
-    if (isTogglingPublic) return;
+    if (isTogglingPublic || isPending) return;
+
+    const newPublicState = !note.isPublic;
+    
+    // Immediately update UI
+    setOptimisticPublic(newPublicState);
+    setIsTogglingPublic(true);
 
     try {
-      setIsTogglingPublic(true);
-      await togglePublicNote(note.id, !note.isPublic);
-      router.refresh();
+      await togglePublicNote(note.id, newPublicState);
+      
+      // Revalidate in the background
+      startTransition(() => {
+        router.refresh();
+      });
     } catch (error) {
+      // Revert on error
+      setOptimisticPublic(!newPublicState);
       console.error(error);
     } finally {
       setIsTogglingPublic(false);
@@ -141,23 +175,26 @@ export function NoteActionButtons({ note, className }: NoteActionButtonsProps) {
             <Button
               variant="outline"
               size="sm"
-              className="flex items-center gap-1"
+              className={cn(
+                "flex items-center gap-1 transition-all duration-200",
+                isFavoriting && "opacity-70"
+              )}
               onClick={handleFavorite}
-              disabled={isFavoriting}
+              disabled={isFavoriting || isPending}
             >
               <Star
                 className={cn(
-                  "h-4 w-4",
-                  note.isFavorite && "fill-yellow-400 text-yellow-400"
+                  "h-4 w-4 transition-all duration-200",
+                  optimisticFavorite && "fill-yellow-400 text-yellow-400"
                 )}
               />
               <span className="hidden sm:inline">
-                {note.isFavorite ? "Unfavorite" : "Favorite"}
+                {optimisticFavorite ? "Unfavorite" : "Favorite"}
               </span>
             </Button>
           </TooltipTrigger>
           <TooltipContent>
-            {note.isFavorite ? "Remove from favorites" : "Add to favorites"}
+            {optimisticFavorite ? "Remove from favorites" : "Add to favorites"}
           </TooltipContent>
         </Tooltip>
 
@@ -166,35 +203,41 @@ export function NoteActionButtons({ note, className }: NoteActionButtonsProps) {
             <Button
               variant="outline"
               size="sm"
-              className="flex items-center gap-1"
+              className={cn(
+                "flex items-center gap-1 transition-all duration-200",
+                isTogglingPublic && "opacity-70"
+              )}
               onClick={handleTogglePublic}
-              disabled={isTogglingPublic}
+              disabled={isTogglingPublic || isPending}
             >
-              {note.isPublic ? (
+              {optimisticPublic ? (
                 <>
-                  <Globe className="h-4 w-4" />
+                  <Globe className="h-4 w-4 transition-all duration-200" />
                   <span className="hidden sm:inline">Public</span>
                 </>
               ) : (
                 <>
-                  <Lock className="h-4 w-4" />
+                  <Lock className="h-4 w-4 transition-all duration-200" />
                   <span className="hidden sm:inline">Private</span>
                 </>
               )}
             </Button>
           </TooltipTrigger>
           <TooltipContent>
-            {note.isPublic ? "Make this note private" : "Make this note public"}
+            {optimisticPublic ? "Make this note private" : "Make this note public"}
           </TooltipContent>
         </Tooltip>
 
-        {note.isPublic && (
+        {optimisticPublic && (
           <Tooltip>
             <TooltipTrigger asChild>
               <Button
                 variant="outline"
                 size="sm"
-                className="flex items-center gap-1"
+                className={cn(
+                  "flex items-center gap-1 transition-all duration-200",
+                  isCopying && "opacity-70"
+                )}
                 onClick={handleShare}
                 disabled={isCopying}
               >
@@ -212,7 +255,7 @@ export function NoteActionButtons({ note, className }: NoteActionButtonsProps) {
               <Button
                 variant="outline"
                 size="sm"
-                className="flex items-center gap-1"
+                className="flex items-center gap-1 transition-all duration-200 hover:bg-accent"
               >
                 <Edit className="h-4 w-4" />
                 <span className="hidden sm:inline">Edit</span>
@@ -227,12 +270,17 @@ export function NoteActionButtons({ note, className }: NoteActionButtonsProps) {
             <Button
               variant="outline"
               size="sm"
-              className="flex items-center gap-1"
+              className={cn(
+                "flex items-center gap-1 transition-all duration-200",
+                isArchiving && "opacity-70"
+              )}
               onClick={handleArchive}
               disabled={isArchiving}
             >
               <Archive className="h-4 w-4" />
-              <span className="hidden sm:inline">Archive</span>
+              <span className="hidden sm:inline">
+                {isArchiving ? "Archiving..." : "Archive"}
+              </span>
             </Button>
           </TooltipTrigger>
           <TooltipContent>Archive this note</TooltipContent>
@@ -245,7 +293,8 @@ export function NoteActionButtons({ note, className }: NoteActionButtonsProps) {
                 <Button
                   variant="destructive"
                   size="sm"
-                  className="flex items-center gap-1"
+                  className="flex items-center gap-1 transition-all duration-200"
+                  disabled={isDeleting}
                 >
                   <Trash2 className="h-4 w-4" />
                   <span className="hidden sm:inline">Delete</span>
@@ -263,7 +312,7 @@ export function NoteActionButtons({ note, className }: NoteActionButtonsProps) {
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogCancel>Cancel</AlertDialogCancel>
+              <AlertDialogCancel disabled={isDeleting}>Cancel</AlertDialogCancel>
               <AlertDialogAction
                 asChild
                 onClick={(e) => {
@@ -271,8 +320,12 @@ export function NoteActionButtons({ note, className }: NoteActionButtonsProps) {
                   handleDelete();
                 }}
               >
-                <Button variant="destructive" disabled={isDeleting}>
-                  Delete
+                <Button 
+                  variant="destructive" 
+                  disabled={isDeleting}
+                  className="transition-all duration-200"
+                >
+                  {isDeleting ? "Deleting..." : "Delete"}
                 </Button>
               </AlertDialogAction>
             </AlertDialogFooter>
