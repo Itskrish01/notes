@@ -676,6 +676,7 @@ export function NoteEditor({
                 loadingCustomPrompt
               }
             >
+              
               <div
                 className={cn(
                   "bg-card rounded-3xl border shadow-sm overflow-hidden transition-all duration-200",
