@@ -114,10 +114,6 @@ export async function ServerNoteView({ noteId }: ServerNoteViewProps) {
           prose-img:rounded-md
           prose-img:shadow-sm
           prose-code:text-primary/80
-          prose-pre:bg-muted
-          prose-pre:border
-          prose-pre:border-border
-          prose-pre:rounded-md
           prose-blockquote:border-l-primary/30
           prose-blockquote:not-italic
           prose-blockquote:text-muted-foreground
