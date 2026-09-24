@@ -7,6 +7,8 @@ import {
   MAX_AI_INPUT_CHARS,
 } from "@/lib/ai/actions";
 import { buildPrompt, PromptError } from "@/lib/ai/prompts";
+import { ACTION_SETTINGS, WRITING_SYSTEM_PROMPT } from "@/lib/ai/settings";
+import { ensureHtml } from "@/lib/ai/format";
 import { getCredits, HttpError, requireUser, spendCredit } from "@/lib/firebase/server";
 
 export const runtime = "nodejs";
@@ -84,10 +86,21 @@ export async function POST(req: Request) {
       return error(503, "AI isn't configured on the server yet (missing API key).");
     }
 
-    const response = await provider.generateContent(prompt);
+    const response = await provider.generateContent(prompt, {
+      system: WRITING_SYSTEM_PROMPT,
+      maxTokens: 4096,
+      ...ACTION_SETTINGS[action],
+    });
     let result = processModelResponse(response.text);
     if (action === "generateTitle") {
-      result = result.replace(/<[^>]+>/g, "").replace(/^["'“”#\s]+|["'“”.\s]+$/g, "").slice(0, 200);
+      result = result
+        .replace(/<[^>]+>/g, "")
+        .split("\n")[0]
+        .replace(/^(title:\s*)/i, "")
+        .replace(/^["'“”#*\s]+|["'“”.*\s]+$/g, "")
+        .slice(0, 200);
+    } else if (action !== "analyzeSentiment") {
+      result = ensureHtml(result);
     }
     if (!result.trim()) return error(502, "The AI returned an empty answer. Please try again.");
 
@@ -96,6 +109,9 @@ export async function POST(req: Request) {
   } catch (e) {
     if (e instanceof HttpError) return error(e.status, e.message);
     console.error("[ai] error", e);
+    const status = (e as { status?: number }).status;
+    if (status === 401) return error(503, "The AI provider rejected the API key. Check GROQ_API_KEY.");
+    if (status === 429) return error(429, "The AI provider is busy right now. Try again in a few seconds.");
     return error(500, "The AI request failed. Please try again.");
   }
 }
