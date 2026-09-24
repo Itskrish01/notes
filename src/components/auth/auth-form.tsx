@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input, Label } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import { CharacterRow } from "@/components/ui/marks";
-import { friendlyError } from "@/lib/firebase/errors";
+import { errorCode, friendlyError } from "@/lib/firebase/errors";
 
 function GoogleG() {
   return (
@@ -28,7 +28,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
   const params = useSearchParams();
   const next = params.get("next") || "/dashboard";
   const safeNext = next.startsWith("/") && !next.startsWith("//") ? next : "/dashboard";
-  const { user, loading, signInWithGoogle, signInWithEmail, signUpWithEmail, resetPassword } = useAuth();
+  const { user, loading, signInWithGoogle, completeRedirectSignIn, signInWithEmail, signUpWithEmail, resetPassword } = useAuth();
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -40,6 +40,14 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
   useEffect(() => {
     if (!loading && user) router.replace(safeNext);
   }, [loading, user, router, safeNext]);
+
+  // Finish a Google sign-in that fell back to a full-page redirect.
+  useEffect(() => {
+    completeRedirectSignIn().catch((err) => {
+      console.error("[auth]", err);
+      setError(friendlyError(err));
+    });
+  }, [completeRedirectSignIn]);
 
   const isLogin = mode === "login";
 
@@ -57,6 +65,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
       toast.success(isLogin ? "Welcome back." : "Your notebook is ready.");
       router.replace(safeNext);
     } catch (err) {
+      console.error("[auth]", err);
       setError(friendlyError(err));
       setBusy(null);
     }
@@ -66,9 +75,16 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
     setError(null);
     setBusy("google");
     try {
-      await signInWithGoogle();
-      router.replace(safeNext);
+      const signedIn = await signInWithGoogle();
+      if (signedIn) router.replace(safeNext);
+      // null → the browser is navigating to Google; keep the spinner.
     } catch (err) {
+      const code = errorCode(err);
+      if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") {
+        setBusy(null);
+        return;
+      }
+      console.error("[auth]", err);
       setError(friendlyError(err));
       setBusy(null);
     }
@@ -85,6 +101,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
       toast.success("Check your inbox for a reset link.");
       setError(null);
     } catch (err) {
+      console.error("[auth]", err);
       setError(friendlyError(err));
     } finally {
       setBusy(null);
