@@ -57,6 +57,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
       toast.success(isLogin ? "Welcome back." : "Your notebook is ready.");
       router.replace(safeNext);
     } catch (err) {
+      console.error("[auth]", err);
       setError(friendlyError(err));
       setBusy(null);
     }
@@ -69,6 +70,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
       await signInWithGoogle();
       router.replace(safeNext);
     } catch (err) {
+      console.error("[auth]", err);
       setError(friendlyError(err));
       setBusy(null);
     }
@@ -85,6 +87,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
       toast.success("Check your inbox for a reset link.");
       setError(null);
     } catch (err) {
+      console.error("[auth]", err);
       setError(friendlyError(err));
     } finally {
       setBusy(null);
