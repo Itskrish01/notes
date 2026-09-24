@@ -1,15 +1,15 @@
 # Notes AI
 
-An editorial notebook with an AI co-writer: cream paper, velvet-dark chambers,
-EB Garamond headlines. Built with **Next.js 15**, **Firebase** (Auth + Firestore
-+ Analytics) and **Tiptap 3**.
+A warm, fast notebook with an AI co-writer: a paper-warm canvas, white hairline
+cards, one blue for actions, and a Notion-style editor with `/` commands. Built with
+**Next.js 15**, **Firebase** (Auth + Firestore + Analytics), **Tiptap 3** and **Groq**.
 
 ## Features
 
 - **Firebase Auth**: Google and email/password, password reset, account deletion.
 - **Realtime, offline-first Firestore**: notes stream in live, render instantly from
   the IndexedDB cache, and edits made offline sync on reconnect.
-- **Autosaving editor**: headings, checklists, quotes, highlight, links,
+- **Autosaving editor**: `/` slash commands, page properties, headings, checklists, quotes, highlight, links,
   syntax-highlighted code, KaTeX math (`$$x^2$$` inline, `$$$…$$$` block), and a selection bubble menu.
 - **AI co-writer** (⌘J): improve, fix grammar, summarize, expand, continue writing,
   change tone, translate (25 languages), key points, titles, tone analysis and custom prompts.

@@ -49,16 +49,16 @@ export function CommandMenu({
   }
 
   const item =
-    "flex cursor-pointer items-center gap-3 rounded-[14px] px-3 py-2.5 text-[15px] outline-none data-[selected=true]:bg-lavender data-[selected=true]:text-vast [&_svg]:size-[18px] [&_svg]:shrink-0";
+    "flex h-9 cursor-pointer items-center gap-2.5 rounded-md px-2 text-sm text-ink/90 outline-none data-[selected=true]:bg-hover [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-ink/50";
   const group =
-    "[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:pt-3 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.12em] [&_[cmdk-group-heading]]:text-muted";
+    "[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:pb-1 [&_[cmdk-group-heading]]:pt-3 [&_[cmdk-group-heading]]:text-caption [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-ink/45";
 
   return (
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-vast/40 backdrop-blur-[2px] data-[state=open]:animate-in data-[state=open]:fade-in-0" />
+        <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/25 data-[state=open]:animate-in data-[state=open]:fade-in-0" />
         <DialogPrimitive.Content
-          className="fixed left-1/2 top-[12vh] z-50 w-[calc(100%-24px)] max-w-[640px] -translate-x-1/2 overflow-hidden rounded-[28px] border-2 border-line bg-surface text-ink data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-[0.98]"
+          className="fixed left-1/2 top-[12vh] z-50 w-[calc(100%-24px)] max-w-[620px] -translate-x-1/2 overflow-hidden rounded-xl bg-surface text-ink shadow-float data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-[0.98]"
           aria-describedby={undefined}
         >
           <DialogPrimitive.Title className="sr-only">Search notes and commands</DialogPrimitive.Title>
@@ -74,19 +74,19 @@ export function CommandMenu({
                 : 0;
             }}
           >
-            <div className="flex items-center gap-3 border-b-2 border-stone px-5">
-              <Search className="size-5 text-muted" />
+            <div className="flex items-center gap-2.5 border-b border-line px-4">
+              <Search className="size-[18px] text-ink/40" />
               <Command.Input
                 autoFocus
                 value={search}
                 onValueChange={setSearch}
                 placeholder="Search notes, tags and actions…"
-                className="h-16 flex-1 bg-transparent text-[17px] outline-none placeholder:text-muted"
+                className="h-12 flex-1 bg-transparent text-[16px] outline-none placeholder:text-ink/35"
               />
-              <kbd className="rounded-[7px] border border-stone px-1.5 py-0.5 text-xs text-muted">Esc</kbd>
+              <kbd className="rounded bg-active px-1.5 py-0.5 text-caption text-ink/45">Esc</kbd>
             </div>
-            <Command.List className="thin-scrollbar max-h-[min(60vh,460px)] overflow-y-auto p-2">
-              <Command.Empty className="px-4 py-10 text-center text-muted">
+            <Command.List className="thin-scrollbar max-h-[min(60vh,440px)] overflow-y-auto p-1.5">
+              <Command.Empty className="px-4 py-10 text-center text-sm text-ink/45">
                 Nothing matches “{search}”.
               </Command.Empty>
 
@@ -128,7 +128,7 @@ export function CommandMenu({
                     >
                       {note.isArchived ? <Archive /> : note.isFavorite ? <Star /> : <FileText />}
                       <span className="min-w-0 flex-1 truncate">{note.title || "Untitled"}</span>
-                      <span className="shrink-0 text-[13px] opacity-50">{relativeTime(note.updatedAt)}</span>
+                      <span className="shrink-0 text-caption text-ink/40">{relativeTime(note.updatedAt)}</span>
                     </Command.Item>
                   ))}
                 </Command.Group>

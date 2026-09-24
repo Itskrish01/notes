@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { EditorContent, useEditor, useEditorState, type Editor } from "@tiptap/react";
 import { BubbleMenu } from "@tiptap/react/menus";
 import StarterKit from "@tiptap/starter-kit";
@@ -39,6 +39,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Button } from "@/components/ui/button";
 import { Input, Textarea } from "@/components/ui/input";
 import { cn, isMac } from "@/lib/utils";
+import { SlashCommand, slashItems } from "./slash-command";
 
 const lowlight = createLowlight(common);
 
@@ -47,17 +48,21 @@ type MathEdit = { kind: "inline" | "block"; pos?: number; latex: string } | null
 export function useRichEditor({
   initialContent,
   onChange,
-  placeholder = "Start writing, or press ⌘J to ask AI…",
+  placeholder = "Write something, or press “/” for commands…",
   autofocus,
   editable = true,
+  onAskAI,
 }: {
   initialContent: string;
   onChange?: (editor: Editor) => void;
   placeholder?: string;
   autofocus?: boolean;
   editable?: boolean;
+  onAskAI?: () => void;
 }) {
   const [mathEdit, setMathEdit] = useState<MathEdit>(null);
+  const askAIRef = useRef(onAskAI);
+  askAIRef.current = onAskAI;
 
   const editor = useEditor({
     immediatelyRender: false,
@@ -74,7 +79,16 @@ export function useRichEditor({
           HTMLAttributes: { rel: "noopener noreferrer nofollow", target: "_blank" },
         },
       }),
-      Placeholder.configure({ placeholder }),
+      Placeholder.configure({
+        placeholder: ({ node }) => (node.type.name === "heading" ? `Heading ${node.attrs.level}` : placeholder),
+      }),
+      SlashCommand.configure({
+        getItems: () =>
+          slashItems({
+            onAskAI: () => askAIRef.current?.(),
+            onMath: () => setMathEdit({ kind: "inline", latex: "" }),
+          }),
+      }),
       CharacterCount,
       TaskList,
       TaskItem.configure({ nested: true }),
@@ -93,7 +107,7 @@ export function useRichEditor({
     content: stripFences(initialContent),
     editorProps: {
       attributes: {
-        class: "note-prose min-h-[50vh] pb-40 focus:outline-none",
+        class: "note-prose min-h-[50vh] pb-48 focus:outline-none",
         spellcheck: "true",
       },
     },
@@ -140,8 +154,8 @@ function ToolButton({
         onMouseDown={(e) => e.preventDefault()}
         onClick={onClick}
         className={cn(
-          "grid size-9 shrink-0 place-items-center rounded-[10px] transition-colors disabled:opacity-30 [&_svg]:size-[18px]",
-          active ? "bg-ink text-canvas" : "text-ink hover:bg-sunken"
+          "grid size-8 shrink-0 place-items-center rounded-md transition-colors duration-150 disabled:opacity-30 [&_svg]:size-4",
+          active ? "bg-active text-ink" : "text-ink/55 hover:bg-hover hover:text-ink"
         )}
       >
         {children}
@@ -150,7 +164,7 @@ function ToolButton({
   );
 }
 
-const Divider = () => <span className="mx-1 h-6 w-[2px] shrink-0 rounded-full bg-stone" />;
+const Divider = () => <span className="mx-1 h-5 w-px shrink-0 bg-line-strong" />;
 
 export function EditorToolbar({
   editor,
@@ -193,7 +207,7 @@ export function EditorToolbar({
       role="toolbar"
       aria-label="Formatting"
       className={cn(
-        "no-scrollbar flex items-center gap-0.5 overflow-x-auto rounded-full border-2 border-line bg-surface px-2 py-1.5",
+        "no-scrollbar flex items-center gap-0.5 overflow-x-auto rounded-lg border border-line bg-surface p-1",
         className
       )}
     >
@@ -290,12 +304,12 @@ export function SelectionBubble({
       shouldShow={({ editor: e, from, to }) =>
         from !== to && !e.isActive("codeBlock") && !e.isActive("inlineMath") && !e.isActive("blockMath")
       }
-      className="flex items-center gap-0.5 rounded-full border-2 border-vast bg-vast p-1 text-cream"
+      className="flex items-center gap-0.5 rounded-lg bg-surface p-1 text-ink shadow-float"
     >
       <button
         onMouseDown={(e) => e.preventDefault()}
         onClick={onAskAI}
-        className="flex h-8 items-center gap-1.5 rounded-full bg-lavender px-3 text-sm font-medium text-vast"
+        className="mr-0.5 flex h-7 items-center gap-1.5 rounded-md px-2 text-sm font-medium text-primary transition-colors hover:bg-primary-tint"
       >
         <Sparkles className="size-4" /> Ask AI
       </button>
@@ -309,7 +323,7 @@ export function SelectionBubble({
           aria-label={label}
           onMouseDown={(e) => e.preventDefault()}
           onClick={run}
-          className={cn("grid size-8 place-items-center rounded-full", on ? "bg-cream text-vast" : "hover:bg-cream/15")}
+          className={cn("grid size-7 place-items-center rounded-md transition-colors", on ? "bg-active text-ink" : "text-ink/60 hover:bg-hover hover:text-ink")}
         >
           <Icon className="size-4" />
         </button>
@@ -318,7 +332,7 @@ export function SelectionBubble({
         aria-label={s.link ? "Remove link" : "Add link"}
         onMouseDown={(e) => e.preventDefault()}
         onClick={() => (s.link ? editor.chain().focus().unsetLink().run() : onLink())}
-        className="grid size-8 place-items-center rounded-full hover:bg-cream/15"
+        className="grid size-7 place-items-center rounded-md text-ink/60 transition-colors hover:bg-hover hover:text-ink"
       >
         {s.link ? <Unlink className="size-4" /> : <Link2 className="size-4" />}
       </button>
@@ -446,8 +460,8 @@ export function MathDialog({
         <DialogHeader>
           <DialogTitle>{state?.pos !== undefined ? "Edit equation" : "Insert equation"}</DialogTitle>
           <DialogDescription>
-            Write LaTeX. Tip: type <code className="rounded bg-sunken px-1">$$x^2$$</code> inline or{" "}
-            <code className="rounded bg-sunken px-1">$$$…$$$</code> on its own line while writing.
+            Write LaTeX. Tip: type <code className="rounded bg-active px-1">$$x^2$$</code> inline or{" "}
+            <code className="rounded bg-active px-1">$$$…$$$</code> on its own line while writing.
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={save} className="space-y-4">
@@ -459,8 +473,8 @@ export function MathDialog({
                   type="button"
                   onClick={() => setKind(k)}
                   className={cn(
-                    "rounded-full border-2 px-4 py-1.5 text-sm font-medium",
-                    kind === k ? "border-vast bg-lavender text-vast" : "border-stone"
+                    "rounded-md px-3 py-1 text-sm font-medium transition-colors",
+                    kind === k ? "bg-primary-tint text-primary" : "text-ink/60 hover:bg-hover"
                   )}
                 >
                   {k === "inline" ? "Inline" : "Display block"}
@@ -479,11 +493,11 @@ export function MathDialog({
             }}
           />
           <div
-            className="min-h-16 overflow-x-auto rounded-[16px] border-2 border-dashed border-stone px-4 py-4 text-center text-lg"
+            className="min-h-16 overflow-x-auto rounded-lg border border-dashed border-line-strong px-4 py-4 text-center text-lg"
             dangerouslySetInnerHTML={{ __html: preview }}
           />
           <div className="flex justify-end gap-2">
-            <Button variant="secondary" onClick={onClose}>
+            <Button variant="ghost" onClick={onClose}>
               Cancel
             </Button>
             <Button type="submit" variant="primary">

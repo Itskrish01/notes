@@ -1,28 +1,27 @@
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
-import { EB_Garamond, Figtree } from "next/font/google";
+import { Inter, Source_Serif_4 } from "next/font/google";
 import { AppProviders } from "@/providers/app-providers";
 import { siteConfig } from "@/lib/site";
 
-const garamond = EB_Garamond({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500"],
-  style: ["normal", "italic"],
-  variable: "--font-garamond",
+  variable: "--font-inter",
   display: "swap",
 });
 
-const figtree = Figtree({
+const sourceSerif = Source_Serif_4({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-figtree",
+  weight: ["400"],
+  style: ["normal", "italic"],
+  variable: "--font-source-serif",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} — think out loud, write it down beautifully`,
+    default: `${siteConfig.name} — write it down, let AI polish it`,
     template: `%s · ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -50,8 +49,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffeb" },
-    { media: "(prefers-color-scheme: dark)", color: "#121211" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f5f4" },
+    { media: "(prefers-color-scheme: dark)", color: "#191919" },
   ],
 };
 
@@ -60,7 +59,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${garamond.variable} ${figtree.variable}`}
+      className={`${inter.variable} ${sourceSerif.variable}`}
     >
       <body className="min-h-dvh bg-canvas font-sans text-ink antialiased">
         <AppProviders>{children}</AppProviders>

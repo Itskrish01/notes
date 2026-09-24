@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { LogOut, Settings, CreditCard, Home, ChevronsUpDown } from "lucide-react";
+import { ChevronsUpDown, CreditCard, Home, LogOut, Settings } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useAuth } from "@/providers/auth-provider";
 import {
@@ -17,13 +17,13 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { getInitials } from "@/lib/utils";
 
-export function Avatar({ name, photo, className = "size-9" }: { name?: string | null; photo?: string | null; className?: string }) {
+export function Avatar({ name, photo, className = "size-6 text-[11px]" }: { name?: string | null; photo?: string | null; className?: string }) {
   if (photo) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={photo} alt="" referrerPolicy="no-referrer" className={`${className} rounded-full border-2 border-current object-cover`} />;
+    return <img src={photo} alt="" referrerPolicy="no-referrer" className={`${className} shrink-0 rounded-md object-cover`} />;
   }
   return (
-    <span className={`${className} grid shrink-0 place-items-center rounded-full bg-lavender text-[13px] font-semibold text-vast`}>
+    <span className={`${className} grid shrink-0 place-items-center rounded-md bg-peach font-semibold text-black`}>
       {getInitials(name)}
     </span>
   );
@@ -38,15 +38,17 @@ export function UserMenu({ onNavigate }: { onNavigate?: () => void }) {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="flex w-full items-center gap-3 rounded-[20px] p-2 text-left transition-colors hover:bg-chamber-ink/10 data-[state=open]:bg-chamber-ink/10">
+      <DropdownMenuTrigger className="flex h-9 w-full items-center gap-2 rounded-md px-2 text-left transition-colors hover:bg-hover data-[state=open]:bg-hover">
         <Avatar name={name} photo={user.photoURL} />
-        <span className="min-w-0 flex-1">
-          <span className="block truncate text-[15px] font-medium">{name}</span>
-          <span className="block truncate text-[13px] opacity-50">{user.email}</span>
-        </span>
-        <ChevronsUpDown className="size-4 opacity-50" />
+        <span className="min-w-0 flex-1 truncate text-sm font-medium">{name}&apos;s notes</span>
+        <ChevronsUpDown className="size-3.5 text-ink/40" />
       </DropdownMenuTrigger>
-      <DropdownMenuContent side="top" align="start" className="w-[260px]">
+      <DropdownMenuContent align="start" className="w-[250px]">
+        <div className="px-2 py-1.5">
+          <p className="truncate text-sm font-medium">{name}</p>
+          <p className="truncate text-caption text-ink/45">{user.email}</p>
+        </div>
+        <DropdownMenuSeparator />
         <DropdownMenuItem asChild onSelect={onNavigate}>
           <Link href="/dashboard/settings"><Settings /> Settings</Link>
         </DropdownMenuItem>
@@ -65,7 +67,6 @@ export function UserMenu({ onNavigate }: { onNavigate?: () => void }) {
         </DropdownMenuRadioGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem
-          destructive
           onSelect={async () => {
             await signOut();
             router.replace("/login");

@@ -9,7 +9,7 @@ import { useAuth } from "@/providers/auth-provider";
 import { Button } from "@/components/ui/button";
 import { Input, Label } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
-import { Squiggle } from "@/components/ui/squiggle";
+import { CharacterRow } from "@/components/ui/marks";
 import { friendlyError } from "@/lib/firebase/errors";
 
 function GoogleG() {
@@ -92,28 +92,19 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
   }
 
   return (
-    <div className="animate-rise">
-      <h1 className="font-serif text-[56px] leading-[0.92] tracking-[-0.03em] sm:text-[64px]">
-        {isLogin ? (
-          <>
-            Welcome <Squiggle>back.</Squiggle>
-          </>
-        ) : (
-          <>
-            Begin a <Squiggle>notebook.</Squiggle>
-          </>
-        )}
+    <div className="animate-rise text-center">
+      <CharacterRow count={5} size={38} />
+      <h1 className="mt-6 text-heading font-bold">
+        {isLogin ? "Welcome back" : "Think it. Write it."}
       </h1>
-      <p className="mt-4 text-[17px] text-muted">
-        {isLogin
-          ? "Pick up exactly where you left off."
-          : "Free forever for notes. 50 AI credits to start."}
+      <p className="mt-2 text-[15px] text-body">
+        {isLogin ? "Log in to your Notes AI account" : "Create your free account — 50 AI credits included"}
       </p>
 
       <Button
-        variant="secondary"
+        variant="outline"
         size="lg"
-        className="mt-10 w-full"
+        className="mt-8 w-full text-ink"
         onClick={onGoogle}
         disabled={!!busy}
       >
@@ -121,12 +112,12 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
         Continue with Google
       </Button>
 
-      <div className="my-7 flex items-center gap-4 text-sm text-muted">
-        <span className="h-[2px] flex-1 bg-stone" /> or with email
-        <span className="h-[2px] flex-1 bg-stone" />
+      <div className="my-5 flex items-center gap-3 text-caption text-ink/40">
+        <span className="h-px flex-1 bg-line-strong" /> or
+        <span className="h-px flex-1 bg-line-strong" />
       </div>
 
-      <form onSubmit={onSubmit} className="space-y-5" noValidate>
+      <form onSubmit={onSubmit} className="space-y-4 text-left" noValidate>
         {!isLogin && (
           <div>
             <Label htmlFor="name">Name</Label>
@@ -159,7 +150,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
                 type="button"
                 onClick={onReset}
                 disabled={!!busy}
-                className="mb-2 text-sm font-medium text-muted underline-offset-4 hover:text-ink hover:underline"
+                className="mb-1.5 text-sm text-ink/50 underline-offset-4 hover:text-ink hover:underline"
               >
                 {busy === "reset" ? "Sending…" : "Forgot password?"}
               </button>
@@ -174,12 +165,12 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="pr-12"
+              className="pr-11"
             />
             <button
               type="button"
               onClick={() => setShowPassword((s) => !s)}
-              className="absolute right-2 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-[10px] text-muted hover:text-ink"
+              className="absolute right-1.5 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-md text-ink/40 hover:bg-hover hover:text-ink"
               aria-label={showPassword ? "Hide password" : "Show password"}
             >
               {showPassword ? <EyeOff className="size-[18px]" /> : <Eye className="size-[18px]" />}
@@ -188,23 +179,23 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
         </div>
 
         {error && (
-          <p role="alert" className="rounded-[14px] border-2 border-danger/40 bg-danger/5 px-4 py-3 text-[15px] text-danger">
+          <p role="alert" className="rounded-lg bg-danger-tint px-3 py-2.5 text-sm text-danger">
             {error}
           </p>
         )}
 
         <Button type="submit" variant="primary" size="lg" className="w-full" disabled={!!busy}>
           {busy === "email" && <Spinner />}
-          {isLogin ? "Log in" : "Create account"}
+          {isLogin ? "Continue with email" : "Create account"}
           {busy !== "email" && <ArrowRight />}
         </Button>
       </form>
 
-      <p className="mt-8 text-[15px] text-muted">
+      <p className="mt-6 text-sm text-body">
         {isLogin ? "New here? " : "Already have an account? "}
         <Link
           href={`${isLogin ? "/register" : "/login"}${next !== "/dashboard" ? `?next=${encodeURIComponent(next)}` : ""}`}
-          className="font-medium text-ink underline decoration-lavender-deep decoration-2 underline-offset-4 hover:decoration-ink"
+          className="font-medium text-primary hover:underline"
         >
           {isLogin ? "Create an account" : "Log in"}
         </Link>

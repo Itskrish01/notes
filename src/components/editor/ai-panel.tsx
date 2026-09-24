@@ -27,7 +27,7 @@ import {
 import { toast } from "sonner";
 import { SheetContent, Dialog } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Waveform } from "@/components/ui/waveform";
+import { LoadingDots } from "@/components/ui/loading-dots";
 import { useWorkspace } from "@/providers/workspace-provider";
 import {
   CUSTOM_PROMPT_WORD_LIMIT,
@@ -59,6 +59,13 @@ const ACTION_LABELS: Record<AIAction, string> = {
   analyzeSentiment: "Analyze tone",
   customPrompt: "Custom prompt",
 };
+
+const TILE = [
+  "bg-marigold text-black",
+  "bg-coral text-white",
+  "bg-sky text-black",
+  "bg-midnight text-white",
+];
 
 const QUICK: { action: AIAction; icon: typeof Wand2; hint: string }[] = [
   { action: "rephraseContent", icon: Wand2, hint: "Clearer, same voice" },
@@ -152,51 +159,54 @@ export function AIPanel({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <SheetContent aria-describedby={undefined} className="sm:w-[460px]">
-        <div className="flex items-center justify-between gap-3 border-b-2 border-stone px-6 py-5">
+      <SheetContent aria-describedby={undefined}>
+        <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-3.5">
           <div>
-            <DialogPrimitive.Title className="font-serif text-[32px] leading-none tracking-[-0.02em]">
+            <DialogPrimitive.Title className="flex items-center gap-2 text-[16px] font-semibold">
+              <Sparkles className="size-4 text-primary" />
               AI co-writer
             </DialogPrimitive.Title>
-            <p className="mt-1.5 text-sm text-muted">
+            <p className="mt-0.5 text-caption text-ink/45">
               {scope?.isSelection ? (
-                <>Working on your <strong className="text-ink">selection</strong> · {scopeWords} words</>
+                <>Working on your <strong className="font-medium text-ink/80">selection</strong> · {scopeWords} words</>
               ) : (
-                <>Working on the <strong className="text-ink">whole note</strong> · {scopeWords} words</>
+                <>Working on the <strong className="font-medium text-ink/80">whole note</strong> · {scopeWords} words</>
               )}
             </p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1">
             <Link
               href="/dashboard/billing"
-              className="inline-flex items-center gap-1.5 rounded-full border-2 border-line px-3 py-1 text-sm font-medium"
+              className="inline-flex h-7 items-center gap-1.5 rounded-full bg-active px-2.5 text-caption font-medium hover:bg-hover"
             >
-              <span className={cn("size-2 rounded-full", (credits ?? 1) <= 5 ? "bg-ember" : "bg-forest")} />
+              <span className={cn("size-1.5 rounded-full", (credits ?? 1) <= 5 ? "bg-coral" : "bg-primary")} />
               {credits ?? "—"}
             </Link>
-            <DialogPrimitive.Close className="grid size-9 place-items-center rounded-full hover:bg-sunken" aria-label="Close">
-              <X className="size-5" />
+            <DialogPrimitive.Close className="grid size-7 place-items-center rounded-md text-ink/50 hover:bg-hover hover:text-ink" aria-label="Close">
+              <X className="size-4" />
             </DialogPrimitive.Close>
           </div>
         </div>
 
-        <div className="thin-scrollbar flex-1 space-y-6 overflow-y-auto px-6 py-6">
+        <div className="thin-scrollbar flex-1 space-y-6 overflow-y-auto px-5 py-5">
           {/* Result */}
           {(running || result || err) && (
             <div ref={resultRef} className="animate-rise">
               {running && (
-                <div className="flex items-center gap-4 rounded-[24px] bg-chamber p-5 text-chamber-ink">
-                  <Waveform bars={7} className="border-chamber-ink bg-chamber text-chamber-ink" />
-                  <div>
-                    <p className="font-medium">{ACTION_LABELS[running]}…</p>
-                    <p className="text-sm opacity-60">Usually a few seconds</p>
+                <div className="flex items-center gap-3 rounded-xl bg-primary-tint px-4 py-3.5 text-primary">
+                  <Sparkles className="size-4 animate-pulse" />
+                  <div className="flex-1">
+                    <p className="flex items-center gap-2 text-sm font-medium">
+                      {ACTION_LABELS[running]} <LoadingDots />
+                    </p>
+                    <p className="text-caption opacity-70">Usually a few seconds</p>
                   </div>
                 </div>
               )}
 
               {err && (
-                <div className="rounded-[24px] border-2 border-danger/50 bg-danger/5 p-5">
-                  <p className="font-medium text-danger">{err.message}</p>
+                <div className="rounded-xl bg-danger-tint p-4">
+                  <p className="text-sm font-medium text-danger">{err.message}</p>
                   {err.status === 402 && (
                     <Button asChild variant="primary" size="sm" className="mt-3">
                       <Link href="/dashboard/billing">Get more credits</Link>
@@ -206,12 +216,12 @@ export function AIPanel({
               )}
 
               {result?.kind === "title" && (
-                <div className="rounded-[24px] border-2 border-vast bg-lavender p-5 text-vast">
-                  <p className="text-xs font-medium uppercase tracking-[0.14em] text-vast/60">Suggested title</p>
-                  <p className="mt-2 font-serif text-[32px] leading-[1]">{result.title}</p>
+                <div className="rounded-xl bg-marigold p-5 text-black">
+                  <p className="text-caption font-medium text-black/55">Suggested title</p>
+                  <p className="mt-1.5 text-[22px] font-bold leading-tight tracking-[-0.02em]">{result.title}</p>
                   <div className="mt-4 flex gap-2">
                     <Button
-                      variant="cream"
+                      variant="white"
                       size="sm"
                       onClick={() => {
                         onTitle(result.title);
@@ -221,7 +231,7 @@ export function AIPanel({
                     >
                       <Check /> Use title
                     </Button>
-                    <Button variant="ghost" size="sm" className="hover:bg-vast/10" onClick={() => run("generateTitle")}>
+                    <Button variant="ghost" size="sm" className="text-black hover:bg-black/10" onClick={() => run("generateTitle")}>
                       Try another
                     </Button>
                   </div>
@@ -231,9 +241,9 @@ export function AIPanel({
               {result?.kind === "sentiment" && <SentimentCard raw={result.raw} />}
 
               {result?.kind === "html" && (
-                <div className="overflow-hidden rounded-[24px] border-2 border-line">
-                  <div className="flex items-center justify-between bg-sunken px-5 py-3">
-                    <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted">
+                <div className="overflow-hidden rounded-xl border border-line">
+                  <div className="flex items-center justify-between border-b border-line bg-canvas px-4 py-2">
+                    <p className="text-caption font-medium text-ink/50">
                       {ACTION_LABELS[result.action]}
                     </p>
                     <button
@@ -241,24 +251,24 @@ export function AIPanel({
                         void navigator.clipboard.writeText(htmlToText(result.html));
                         toast.success("Copied");
                       }}
-                      className="grid size-8 place-items-center rounded-full text-muted hover:bg-canvas hover:text-ink"
+                      className="grid size-7 place-items-center rounded-md text-ink/45 hover:bg-hover hover:text-ink"
                       aria-label="Copy result"
                     >
                       <Copy className="size-4" />
                     </button>
                   </div>
                   <div
-                    className="note-prose thin-scrollbar max-h-[42vh] overflow-y-auto px-5 py-4 !text-[15px]"
+                    className="note-prose thin-scrollbar max-h-[42vh] overflow-y-auto px-4 py-3 !text-[15px]"
                     dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(result.html) }}
                   />
-                  <div className="flex flex-wrap gap-2 border-t-2 border-stone p-3">
+                  <div className="flex flex-wrap gap-1.5 border-t border-line p-2.5">
                     {result.action !== "continueWriting" && (
                       <Button variant="primary" size="sm" onClick={() => apply("replace")}>
                         <Replace /> Replace {scope?.isSelection ? "selection" : "note"}
                       </Button>
                     )}
                     <Button
-                      variant={result.action === "continueWriting" ? "primary" : "secondary"}
+                      variant={result.action === "continueWriting" ? "primary" : "tint"}
                       size="sm"
                       onClick={() => apply("below")}
                     >
@@ -275,22 +285,24 @@ export function AIPanel({
 
           {/* Quick actions */}
           <section>
-            <p className="mb-3 text-xs font-medium uppercase tracking-[0.14em] text-muted">Write & rewrite</p>
+            <p className="mb-2 text-caption font-medium text-ink/45">Write & rewrite</p>
             <div className="grid grid-cols-2 gap-2">
-              {QUICK.map(({ action, icon: Icon, hint }) => (
+              {QUICK.map(({ action, icon: Icon, hint }, i) => (
                 <button
                   key={action}
                   disabled={busy}
                   onClick={() => run(action)}
                   className={cn(
-                    "group flex flex-col items-start gap-3 rounded-[20px] border-2 border-line bg-surface p-4 text-left transition-colors hover:bg-lavender hover:text-vast disabled:opacity-50",
-                    running === action && "bg-lavender text-vast"
+                    "group flex items-center gap-2.5 rounded-lg border border-line bg-surface p-2.5 text-left transition-colors duration-150 hover:bg-hover disabled:opacity-50",
+                    running === action && "border-primary bg-primary-tint"
                   )}
                 >
-                  <Icon className="size-5" />
-                  <span>
-                    <span className="block text-[15px] font-semibold leading-tight">{ACTION_LABELS[action]}</span>
-                    <span className="mt-0.5 block text-[13px] opacity-60">{hint}</span>
+                  <span className={cn("grid size-8 shrink-0 place-items-center rounded-md", TILE[i % TILE.length])}>
+                    <Icon className="size-4" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block truncate text-sm font-medium leading-tight">{ACTION_LABELS[action]}</span>
+                    <span className="mt-0.5 block truncate text-caption text-ink/45">{hint}</span>
                   </span>
                 </button>
               ))}
@@ -299,14 +311,14 @@ export function AIPanel({
 
           {/* Tone */}
           <section>
-            <p className="mb-3 text-xs font-medium uppercase tracking-[0.14em] text-muted">Change tone</p>
+            <p className="mb-2 text-caption font-medium text-ink/45">Change tone</p>
             <div className="flex flex-wrap gap-2">
               {TONES.map((tone) => (
                 <button
                   key={tone}
                   disabled={busy}
                   onClick={() => run("changeTone", { tone })}
-                  className="rounded-full border-2 border-line px-4 py-2 text-sm font-medium capitalize transition-colors hover:bg-forest hover:text-cream hover:border-forest disabled:opacity-50"
+                  className="h-8 rounded-full border border-line-strong px-3 text-sm font-medium capitalize transition-colors duration-150 hover:bg-hover disabled:opacity-50"
                 >
                   {tone}
                 </button>
@@ -316,14 +328,14 @@ export function AIPanel({
 
           {/* Translate */}
           <section>
-            <p className="mb-3 text-xs font-medium uppercase tracking-[0.14em] text-muted">Translate</p>
+            <p className="mb-2 text-caption font-medium text-ink/45">Translate</p>
             <div className="flex gap-2">
               <div className="relative flex-1">
-                <Languages className="pointer-events-none absolute left-4 top-1/2 size-[18px] -translate-y-1/2 text-muted" />
+                <Languages className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-ink/40" />
                 <select
                   value={language}
                   onChange={(e) => setLanguage(e.target.value)}
-                  className="h-11 w-full appearance-none rounded-btn border-2 border-line bg-surface pl-11 pr-4 text-[15px] focus:outline-none focus:ring-4 focus:ring-lavender"
+                  className="h-9 w-full appearance-none rounded-lg border border-line-strong bg-surface pl-9 pr-3 text-sm focus:border-primary focus:outline-none focus:ring-3 focus:ring-primary/20"
                   aria-label="Target language"
                 >
                   {LANGUAGES.map((l) => (
@@ -331,7 +343,7 @@ export function AIPanel({
                   ))}
                 </select>
               </div>
-              <Button variant="dark" disabled={busy} onClick={() => run("translateContent", { targetLanguage: language })}>
+              <Button variant="outline" disabled={busy} onClick={() => run("translateContent", { targetLanguage: language })}>
                 Translate
               </Button>
             </div>
@@ -339,13 +351,13 @@ export function AIPanel({
 
           {/* Custom */}
           <section>
-            <p className="mb-3 text-xs font-medium uppercase tracking-[0.14em] text-muted">Ask anything</p>
+            <p className="mb-2 text-caption font-medium text-ink/45">Ask anything</p>
             <form
               onSubmit={(e) => {
                 e.preventDefault();
                 if (prompt.trim() && promptWords <= CUSTOM_PROMPT_WORD_LIMIT) run("customPrompt", { userPrompt: prompt.trim() });
               }}
-              className="rounded-[20px] border-2 border-line bg-surface p-2 focus-within:ring-4 focus-within:ring-lavender"
+              className="rounded-lg border border-line-strong bg-surface p-1.5 transition-[border-color,box-shadow] duration-200 focus-within:border-primary focus-within:ring-3 focus-within:ring-primary/20"
             >
               <textarea
                 value={prompt}
@@ -358,10 +370,10 @@ export function AIPanel({
                 }}
                 rows={3}
                 placeholder="“Turn this into a checklist”, “make it warmer”, “add a conclusion”…"
-                className="w-full resize-none bg-transparent px-3 py-2 text-[15px] placeholder:text-muted focus:outline-none"
+                className="w-full resize-none bg-transparent px-2 py-1.5 text-sm placeholder:text-ink/40 focus:outline-none"
               />
               <div className="flex items-center justify-between px-2 pb-1">
-                <span className={cn("text-xs", promptWords > CUSTOM_PROMPT_WORD_LIMIT ? "text-danger" : "text-muted")}>
+                <span className={cn("text-caption", promptWords > CUSTOM_PROMPT_WORD_LIMIT ? "text-danger" : "text-ink/40")}>
                   <MessageSquareText className="mr-1 inline size-3.5" />
                   {promptWords}/{CUSTOM_PROMPT_WORD_LIMIT} words
                 </span>
@@ -378,7 +390,7 @@ export function AIPanel({
             </form>
           </section>
 
-          <p className="pb-2 text-[13px] text-muted">
+          <p className="pb-2 text-caption text-ink/40">
             Each action uses one credit. Results are previews — nothing changes until you choose Replace or Insert.
           </p>
         </div>
@@ -390,25 +402,25 @@ export function AIPanel({
 function SentimentCard({ raw }: { raw: string }) {
   const data = parseSentiment(raw);
   if (!data) {
-    return <div className="rounded-[24px] border-2 border-line p-5 text-[15px]">{raw}</div>;
+    return <div className="rounded-xl border border-line p-4 text-sm">{raw}</div>;
   }
   const tone =
     data.sentiment === "positive"
-      ? "bg-forest text-cream"
+      ? "bg-sky text-black"
       : data.sentiment === "negative"
-        ? "bg-ember text-vast"
-        : "bg-lavender text-vast";
+        ? "bg-coral text-white"
+        : "bg-marigold text-black";
   return (
-    <div className="rounded-[24px] bg-chamber p-5 text-chamber-ink">
+    <div className="rounded-xl bg-midnight p-5 text-white">
       <div className="flex items-center gap-2">
         <span className={cn("rounded-full px-3 py-1 text-sm font-medium capitalize", tone)}>{data.sentiment}</span>
-        <span className="text-sm opacity-70">{data.tone}</span>
+        <span className="text-sm text-white/70">{data.tone}</span>
       </div>
-      <p className="mt-4 font-serif text-[24px] leading-tight">{data.summary}</p>
+      <p className="mt-3 font-serif text-[20px] leading-snug">{data.summary}</p>
       {data.indicators.length > 0 && (
         <div className="mt-4 flex flex-wrap gap-1.5">
           {data.indicators.map((i) => (
-            <span key={i} className="rounded-[8px] border border-chamber-ink/25 px-2.5 py-1 text-[13px]">
+            <span key={i} className="rounded-full bg-white/10 px-2.5 py-1 text-caption">
               “{i}”
             </span>
           ))}
