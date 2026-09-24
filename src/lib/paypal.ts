@@ -12,7 +12,7 @@ export function paypalConfigured() {
 
 async function accessToken() {
   const auth = Buffer.from(
-    `${process.env.PAYPAL_CLIENT_ID}:${process.env.PAYPAL_CLIENT_SECRET}`
+    `${process.env.PAYPAL_CLIENT_ID?.trim()}:${process.env.PAYPAL_CLIENT_SECRET?.trim()}`
   ).toString("base64");
   const res = await fetch(`${PAYPAL_API}/v1/oauth2/token`, {
     method: "POST",
