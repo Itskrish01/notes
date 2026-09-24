@@ -25,7 +25,7 @@ EB Garamond headlines. Built with **Next.js 15**, **Firebase** (Auth + Firestore
 
 ```bash
 npm install
-cp .env.example .env.local   # add an AI key (GEMINI_API_KEY / OPENAI_API_KEY / GROQ_API_KEY)
+cp .env.example .env.local   # add GROQ_API_KEY (or OPENAI_API_KEY / GEMINI_API_KEY)
 npm run dev
 ```
 
@@ -56,6 +56,13 @@ The web config lives in `src/lib/firebase/config.ts`. It can be overridden with
 | `credits/{uid}` | `amount`. Users can only spend credits one at a time; only the server can add them. |
 
 ### AI and credits
+
+The AI runs on **Groq** by default (`AI_PROVIDER=groq`, `GROQ_API_KEY`, optional
+`GROQ_MODEL`, default `llama-3.3-70b-versatile`). If the configured model is
+retired, the provider falls back to other Groq models automatically. OpenAI and
+Gemini still work by changing `AI_PROVIDER`. The same provider powers
+`/api/ai` and the external `/api/color-ai`, `/api/fake-chat-ai` and `/api/desi-gpt-ai` endpoints.
+
 
 `/api/ai` verifies the caller's Firebase ID token with Google's public keys, then
 spends one credit through the Firestore REST API *as that user*, so the
