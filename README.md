@@ -41,6 +41,20 @@ npm run dev
    npx firebase-tools deploy --only firestore:rules,firestore:indexes
    ```
 
+### Google sign-in on your domain (recommended)
+
+By default the Google popup runs on `notes-ai-11980.firebaseapp.com`. Browsers that
+block third-party storage (Safari, Brave, incognito, strict tracking protection) can
+block or break that popup. The app proxies `/__/auth/*` to Firebase (see
+`next.config.ts`), so you can serve sign-in from your own domain instead:
+
+1. Google Cloud Console → APIs & Services → Credentials → OAuth 2.0 Client IDs →
+   **Web client (auto created by Google Service)** → *Authorized redirect URIs* → add
+   `https://n0tez.vercel.app/__/auth/handler` (your production domain).
+2. In Vercel set `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=n0tez.vercel.app` and redeploy.
+
+If a popup is still blocked, the app automatically falls back to a full-page redirect.
+
 The web config lives in `src/lib/firebase/config.ts`. It can be overridden with
 `NEXT_PUBLIC_FIREBASE_*` env vars.
 
