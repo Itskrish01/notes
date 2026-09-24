@@ -10,17 +10,20 @@ import {
 } from "react";
 import {
   createUserWithEmailAndPassword,
+  getRedirectResult,
   GoogleAuthProvider,
   onIdTokenChanged,
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signInWithPopup,
+  signInWithRedirect,
   signOut as fbSignOut,
   updateProfile,
   type User,
 } from "firebase/auth";
 import { getFirebaseAuth } from "@/lib/firebase/auth";
 import { startAnalytics, track } from "@/lib/firebase/analytics";
+import { errorCode } from "@/lib/firebase/errors";
 
 interface AuthContextValue {
   /** Signed-in, non-anonymous user (null when signed out). */
@@ -28,7 +31,10 @@ interface AuthContextValue {
   /** Any Firebase user, including anonymous visitors on public notes. */
   rawUser: User | null;
   loading: boolean;
-  signInWithGoogle: () => Promise<User>;
+  /** Resolves with the user, or null when it fell back to a full-page redirect. */
+  signInWithGoogle: () => Promise<User | null>;
+  /** Completes a Google redirect sign-in (call on the login/register pages). */
+  completeRedirectSignIn: () => Promise<User | null>;
   signInWithEmail: (email: string, password: string) => Promise<User>;
   signUpWithEmail: (name: string, email: string, password: string) => Promise<User>;
   resetPassword: (email: string) => Promise<void>;
@@ -54,11 +60,32 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const signInWithGoogle = useCallback(async () => {
+    const auth = getFirebaseAuth();
     const provider = new GoogleAuthProvider();
     provider.setCustomParameters({ prompt: "select_account" });
-    const cred = await signInWithPopup(getFirebaseAuth(), provider);
-    track("login", { method: "google" });
-    return cred.user;
+    try {
+      const cred = await signInWithPopup(auth, provider);
+      track("login", { method: "google" });
+      return cred.user;
+    } catch (err) {
+      // Popup blocked (or popups unsupported here): continue with a full-page redirect.
+      const code = errorCode(err);
+      if (
+        code === "auth/popup-blocked" ||
+        code === "auth/operation-not-supported-in-this-environment" ||
+        code === "auth/web-storage-unsupported"
+      ) {
+        await signInWithRedirect(auth, provider);
+        return null;
+      }
+      throw err;
+    }
+  }, []);
+
+  const completeRedirectSignIn = useCallback(async () => {
+    const result = await getRedirectResult(getFirebaseAuth());
+    if (result?.user) track("login", { method: "google_redirect" });
+    return result?.user ?? null;
   }, []);
 
   const signInWithEmail = useCallback(async (email: string, password: string) => {
@@ -104,13 +131,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       rawUser,
       loading,
       signInWithGoogle,
+      completeRedirectSignIn,
       signInWithEmail,
       signUpWithEmail,
       resetPassword,
       signOut,
       refreshUser,
     }),
-    [rawUser, loading, signInWithGoogle, signInWithEmail, signUpWithEmail, resetPassword, signOut, refreshUser]
+    [rawUser, loading, signInWithGoogle, completeRedirectSignIn, signInWithEmail, signUpWithEmail, resetPassword, signOut, refreshUser]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
