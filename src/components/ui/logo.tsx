@@ -1,13 +1,19 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
+/** A dog-eared page with a spark — the Notes AI mark. */
 export function LogoMark({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden className={cn("size-6", className)} fill="currentColor">
-      <rect x="2" y="9" width="3.2" height="6" rx="1.6" />
-      <rect x="7.2" y="5" width="3.2" height="14" rx="1.6" />
-      <rect x="12.4" y="2" width="3.2" height="20" rx="1.6" />
-      <rect x="17.6" y="7" width="3.2" height="10" rx="1.6" />
+    <svg viewBox="0 0 24 24" aria-hidden className={cn("size-6", className)}>
+      <path
+        d="M5 3.5h9.5L19 8v12.5H5z"
+        fill="var(--surface)"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
+      />
+      <path d="M14.5 3.5V8H19" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M11 11.2c.35 2.3 1.1 3.05 3.4 3.4-2.3.35-3.05 1.1-3.4 3.4-.35-2.3-1.1-3.05-3.4-3.4 2.3-.35 3.05-1.1 3.4-3.4Z" fill="#0075de" />
     </svg>
   );
 }
@@ -24,15 +30,11 @@ export function Logo({
   return (
     <Link
       href={href}
-      className={cn("inline-flex items-center gap-2 font-sans text-[19px] font-semibold tracking-tight", className)}
+      className={cn("inline-flex items-center gap-2 text-[17px] font-semibold tracking-[-0.01em]", className)}
       aria-label="Notes AI home"
     >
       <LogoMark />
-      {showWordmark && (
-        <span>
-          Notes<span className="font-serif text-[22px] font-normal italic"> ai</span>
-        </span>
-      )}
+      {showWordmark && <span>Notes AI</span>}
     </Link>
   );
 }

@@ -1,98 +1,113 @@
-import { Check, Sparkles, Star, Hash, Languages, ListChecks, Wand2 } from "lucide-react";
-import { Waveform } from "@/components/ui/waveform";
+import { Check, ChevronRight, FileText, Hash, Search, Sparkles, Star } from "lucide-react";
 import { LogoMark } from "@/components/ui/logo";
+import { LoadingDots } from "@/components/ui/loading-dots";
 
-/** Flat illustration of the app — pure HTML/CSS, no screenshots. */
+/** Flat, product-accurate mockup of the app — HTML/CSS only. */
 export function ProductMock() {
   return (
-    <div className="relative overflow-hidden rounded-[40px] bg-vast p-3 text-cream sm:rounded-[64px] sm:p-6 lg:p-8">
-      <div className="grid gap-3 lg:grid-cols-[220px_1fr_300px] lg:gap-4">
-        {/* Sidebar */}
-        <aside className="hidden flex-col gap-1 rounded-[28px] bg-[#232322] p-4 lg:flex">
-          <div className="mb-4 flex items-center gap-2 px-2 text-[15px] font-semibold">
-            <LogoMark className="size-5" /> Notes ai
+    <div className="overflow-hidden rounded-xl border border-line bg-white text-left text-black shadow-mock">
+      {/* window chrome */}
+      <div className="flex h-10 items-center gap-2 border-b border-black/[0.06] px-4">
+        <span className="size-3 rounded-full bg-[#ff5f57]" />
+        <span className="size-3 rounded-full bg-[#febc2e]" />
+        <span className="size-3 rounded-full bg-[#28c840]" />
+        <div className="mx-auto hidden items-center gap-1.5 text-caption text-black/45 sm:flex">
+          Notes AI <ChevronRight className="size-3" /> Research <ChevronRight className="size-3" /> Field notes on slow software
+        </div>
+      </div>
+
+      <div className="grid min-h-[440px] grid-cols-1 md:grid-cols-[210px_1fr] lg:grid-cols-[210px_1fr_280px]">
+        {/* sidebar */}
+        <aside className="hidden flex-col gap-0.5 border-r border-black/[0.06] bg-paper p-2 text-sm md:flex">
+          <div className="mb-2 flex items-center gap-2 px-2 py-1.5 font-semibold">
+            <LogoMark className="size-5" /> Krish&apos;s notes
           </div>
-          {["All notes", "Favorites", "Archive"].map((l, i) => (
-            <div
-              key={l}
-              className={`rounded-full px-3 py-2 text-sm ${i === 0 ? "bg-lavender font-medium text-vast" : "text-cream/70"}`}
-            >
-              {l}
+          <div className="flex items-center gap-2 rounded-md px-2 py-1 text-black/55">
+            <Search className="size-4" /> Search
+          </div>
+          {["All notes", "Favorites", "Published"].map((l, i) => (
+            <div key={l} className={`flex items-center gap-2 rounded-md px-2 py-1 ${i === 0 ? "bg-black/[0.06] font-medium" : "text-black/60"}`}>
+              <FileText className="size-4 opacity-60" /> {l}
             </div>
           ))}
-          <p className="mt-5 px-3 text-[11px] uppercase tracking-[0.14em] text-cream/40">Tags</p>
-          {["research", "journal", "product"].map((t) => (
-            <div key={t} className="flex items-center gap-2 px-3 py-1.5 text-sm text-cream/70">
-              <Hash className="size-3.5" /> {t}
+          <p className="mt-4 px-2 text-caption font-medium text-black/40">Tags</p>
+          {[
+            ["research", "tag-blue"],
+            ["journal", "tag-yellow"],
+            ["product", "tag-pink"],
+          ].map(([t, c]) => (
+            <div key={t} className="flex items-center gap-2 px-2 py-1 text-black/60">
+              <Hash className="size-3.5" /> <span className={`rounded px-1.5 text-[13px] ${c}`}>{t}</span>
             </div>
           ))}
-          <div className="mt-auto rounded-[20px] bg-forest p-3">
-            <p className="text-[11px] uppercase tracking-[0.14em] text-cream/60">Credits</p>
-            <p className="font-serif text-3xl">48</p>
+          <div className="mt-auto rounded-lg border border-black/[0.08] bg-white p-3">
+            <p className="text-caption text-black/50">AI credits</p>
+            <p className="text-[20px] font-semibold tracking-tight">48</p>
+            <div className="mt-2 h-1 rounded-full bg-black/[0.06]">
+              <div className="h-full w-[92%] rounded-full bg-[#0075de]" />
+            </div>
           </div>
         </aside>
 
-        {/* Note */}
-        <div className="rounded-[28px] bg-cream p-6 text-vast sm:p-8">
-          <div className="mb-5 flex flex-wrap items-center gap-2">
-            <span className="rounded-[8px] bg-vast px-2.5 py-1 text-xs font-medium text-cream">research</span>
-            <span className="rounded-full bg-forest px-3 py-1 text-xs font-medium text-cream">
-              <Check className="mr-1 inline size-3" />
-              Grammar corrected
-            </span>
-            <Star className="ml-auto size-5 fill-ember text-ember" />
+        {/* doc */}
+        <div className="px-6 py-8 sm:px-12">
+          <p className="text-[34px] leading-none">🌿</p>
+          <h3 className="mt-4 text-[30px] font-bold leading-tight tracking-[-0.025em]">Field notes on slow software</h3>
+          <div className="mt-4 space-y-1.5 text-sm">
+            <div className="flex items-center gap-6">
+              <span className="w-20 text-black/45">Tags</span>
+              <span className="flex gap-1">
+                <span className="tag-blue rounded px-1.5">research</span>
+                <span className="tag-pink rounded px-1.5">product</span>
+              </span>
+            </div>
+            <div className="flex items-center gap-6">
+              <span className="w-20 text-black/45">Status</span>
+              <span className="rounded-full bg-[#0075de] px-2 py-0.5 text-caption font-medium text-white">In progress</span>
+            </div>
           </div>
-          <h3 className="font-serif text-[34px] leading-[0.95] tracking-[-0.02em] sm:text-[44px]">
-            Field notes on
-            <br /> slow software
-          </h3>
-          <p className="mt-4 max-w-md text-[15px] leading-relaxed text-vast/80">
-            The best tools feel like paper: they wait for you. Interfaces should
-            recede, leaving room for the thinking itself…
+          <div className="mt-5 h-px bg-black/[0.08]" />
+          <p className="mt-5 text-[15px] leading-relaxed text-black/80">
+            The best tools feel like paper: they wait for you. Interfaces should recede, leaving room for the thinking itself.
           </p>
-          <ul className="mt-4 space-y-2 text-[15px]">
+          <ul className="mt-4 space-y-1.5 text-[15px]">
             {["Fewer notifications, longer focus", "Offline is a feature", "Write first, organise later"].map((t, i) => (
               <li key={t} className="flex items-center gap-2.5">
-                <span className={`grid size-[18px] place-items-center rounded-[6px] border-2 ${i < 2 ? "border-forest bg-forest" : "border-vast"}`}>
-                  {i < 2 && <Check className="size-3 text-cream" strokeWidth={3} />}
+                <span className={`grid size-4 place-items-center rounded-[3px] ${i < 2 ? "bg-[#0075de]" : "border-[1.5px] border-black/25"}`}>
+                  {i < 2 && <Check className="size-3 text-white" strokeWidth={3} />}
                 </span>
-                <span className={i < 2 ? "text-vast/50 line-through" : ""}>{t}</span>
+                <span className={i < 2 ? "text-black/40 line-through" : ""}>{t}</span>
               </li>
             ))}
           </ul>
-          <div className="mt-6 flex items-center gap-3">
-            <Waveform className="border-vast bg-cream text-vast" bars={7} />
-            <span className="text-sm text-vast/60">Summarizing…</span>
+          <div className="mt-5 inline-flex items-center gap-2 rounded-lg bg-black/[0.04] px-3 py-2 text-sm text-black/60">
+            <Sparkles className="size-4 text-[#0075de]" /> Summarizing
+            <LoadingDots />
           </div>
         </div>
 
         {/* AI panel */}
-        <div className="hidden flex-col gap-3 rounded-[28px] bg-[#232322] p-5 sm:flex">
+        <div className="hidden border-l border-black/[0.06] p-4 lg:block">
           <div className="flex items-center justify-between">
-            <p className="font-serif text-2xl">AI co-writer</p>
-            <span className="size-2.5 rounded-full bg-ember" />
+            <p className="text-sm font-semibold">AI co-writer</p>
+            <Star className="size-4 fill-[#ffb110] text-[#ffb110]" />
           </div>
-          <div className="grid grid-cols-2 gap-2">
-            {[
-              { i: Wand2, l: "Improve" },
-              { i: Sparkles, l: "Summarize" },
-              { i: Languages, l: "Translate" },
-              { i: ListChecks, l: "Key points" },
-            ].map(({ i: Icon, l }) => (
-              <div key={l} className="flex items-center gap-2 rounded-[14px] border border-cream/20 px-3 py-2.5 text-sm">
-                <Icon className="size-4 text-lavender" /> {l}
+          <div className="mt-3 grid grid-cols-2 gap-1.5 text-[13px]">
+            {["Improve", "Summarize", "Translate", "Key points"].map((l, i) => (
+              <div key={l} className="flex items-center gap-2 rounded-md border border-black/[0.08] px-2 py-1.5">
+                <span className={`size-2 rounded-full ${["bg-[#ffb110]", "bg-[#f64932]", "bg-[#62aef0]", "bg-[#02093a]"][i]}`} />
+                {l}
               </div>
             ))}
           </div>
-          <div className="mt-1 rounded-[20px] bg-lavender p-4 text-vast">
-            <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-vast/60">Summary</p>
-            <p className="mt-1.5 text-sm leading-snug">
-              Calm tools respect attention: offline-first, quiet, and built for
-              writing before organising.
+          <div className="mt-3 rounded-lg border border-black/[0.08] p-3">
+            <p className="text-caption font-medium text-black/45">Summary</p>
+            <p className="mt-1 text-[13px] leading-relaxed">
+              Calm tools respect attention — offline-first, quiet, and built for writing before organising.
             </p>
-            <div className="mt-3 flex gap-2">
-              <span className="rounded-[10px] border-2 border-vast bg-cream px-2.5 py-1 text-xs font-medium">Replace</span>
-              <span className="rounded-[10px] px-2.5 py-1 text-xs font-medium">Insert below</span>
+            <div className="mt-3 flex gap-1.5">
+              <span className="rounded-md bg-[#0075de] px-2 py-1 text-caption font-medium text-white">Replace</span>
+              <span className="rounded-md bg-[#e6f3fe] px-2 py-1 text-caption font-medium text-[#0075de]">Insert below</span>
             </div>
           </div>
         </div>

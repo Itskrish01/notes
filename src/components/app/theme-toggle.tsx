@@ -11,21 +11,13 @@ const OPTIONS = [
   { value: "system", label: "System", icon: Monitor },
 ] as const;
 
-export function ThemeSegmented({ className, tone = "default" }: { className?: string; tone?: "default" | "chamber" }) {
+export function ThemeSegmented({ className }: { className?: string }) {
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
   return (
-    <div
-      role="radiogroup"
-      aria-label="Theme"
-      className={cn(
-        "inline-flex rounded-full p-1",
-        tone === "chamber" ? "bg-chamber-ink/10" : "border-2 border-line bg-surface",
-        className
-      )}
-    >
+    <div role="radiogroup" aria-label="Theme" className={cn("inline-flex rounded-lg bg-active p-0.5", className)}>
       {OPTIONS.map(({ value, label, icon: Icon }) => {
         const active = mounted && theme === value;
         return (
@@ -33,19 +25,14 @@ export function ThemeSegmented({ className, tone = "default" }: { className?: st
             key={value}
             role="radio"
             aria-checked={active}
-            aria-label={label}
             onClick={() => setTheme(value)}
             className={cn(
-              "flex h-8 items-center gap-1.5 rounded-full px-3 text-sm font-medium transition-colors",
-              active
-                ? "bg-lavender text-vast"
-                : tone === "chamber"
-                  ? "text-chamber-ink/60 hover:text-chamber-ink"
-                  : "text-muted hover:text-ink"
+              "flex h-7 items-center gap-1.5 rounded-md px-3 text-sm font-medium transition-colors duration-200",
+              active ? "bg-surface text-ink shadow-sm" : "text-ink/55 hover:text-ink"
             )}
           >
-            <Icon className="size-4" />
-            <span className={tone === "chamber" ? "sr-only" : ""}>{label}</span>
+            <Icon className="size-3.5" />
+            {label}
           </button>
         );
       })}

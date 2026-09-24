@@ -71,15 +71,15 @@ export function ShareDialog({ noteId, onClose }: { noteId: string | null; onClos
           </DialogDescription>
         </DialogHeader>
 
-        <div className="flex items-center gap-4 rounded-[24px] border-2 border-line p-4">
+        <div className="flex items-center gap-3 rounded-lg border border-line p-3">
           <span
-            className={`grid size-11 shrink-0 place-items-center rounded-full ${note?.isPublic ? "bg-forest text-cream" : "bg-sunken text-ink"}`}
+            className={`grid size-9 shrink-0 place-items-center rounded-lg ${note?.isPublic ? "bg-primary-tint text-primary" : "bg-active text-ink/60"}`}
           >
-            {note?.isPublic ? <Globe2 className="size-5" /> : <Lock className="size-5" />}
+            {note?.isPublic ? <Globe2 className="size-[18px]" /> : <Lock className="size-[18px]" />}
           </span>
           <div className="min-w-0 flex-1">
-            <p className="font-medium">{note?.isPublic ? "Public on the web" : "Private"}</p>
-            <p className="text-sm text-muted">
+            <p className="text-sm font-medium">{note?.isPublic ? "Published to the web" : "Private"}</p>
+            <p className="text-caption text-ink/50">
               {note?.isPublic ? "Anyone with the link can view" : "Only you can see this note"}
             </p>
           </div>
@@ -89,20 +89,20 @@ export function ShareDialog({ noteId, onClose }: { noteId: string | null; onClos
         {note?.isPublic && (
           <div className="mt-4 animate-rise space-y-4">
             <div className="flex gap-2">
-              <div className="flex h-12 min-w-0 flex-1 items-center rounded-input border-2 border-stone bg-sunken px-4 text-[15px]">
+              <div className="flex h-9 min-w-0 flex-1 items-center rounded-lg border border-line bg-canvas px-3 text-sm text-ink/70">
                 <span className="truncate">{publicUrl(note.id)}</span>
               </div>
-              <Button variant="primary" onClick={copy} className="h-12">
+              <Button variant="primary" onClick={copy}>
                 {copied ? <Check /> : <Copy />}
                 {copied ? "Copied" : "Copy"}
               </Button>
             </div>
             <div className="flex items-center justify-between gap-3">
               <div className="flex gap-2 text-sm">
-                <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-line px-3 py-1.5">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-active px-3 py-1">
                   <ThumbsUp className="size-4" /> {stats?.likes ?? "–"}
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-line px-3 py-1.5">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-active px-3 py-1">
                   <ThumbsDown className="size-4" /> {stats?.dislikes ?? "–"}
                 </span>
               </div>
