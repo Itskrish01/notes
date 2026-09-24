@@ -1,126 +1,69 @@
 import "./globals.css";
-import { Inter } from "next/font/google";
-import { NextAuthProvider } from "@/providers/auth-provider";
-import { Toaster } from "@/components/ui/sonner";
-import { ThemeProvider } from "@/components/theme/theme-provider";
+import type { Metadata, Viewport } from "next";
+import { EB_Garamond, Figtree } from "next/font/google";
+import { AppProviders } from "@/providers/app-providers";
+import { siteConfig } from "@/lib/site";
 
-const inter = Inter({ subsets: ["latin"] });
+const garamond = EB_Garamond({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  style: ["normal", "italic"],
+  variable: "--font-garamond",
+  display: "swap",
+});
 
-export const metadata = {
-  title: "Notes App",
-  description: "A modern note-taking application",
+const figtree = Figtree({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-figtree",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
+  title: {
+    default: `${siteConfig.name} — think out loud, write it down beautifully`,
+    template: `%s · ${siteConfig.name}`,
+  },
+  description: siteConfig.description,
+  applicationName: siteConfig.name,
+  icons: { icon: "/icons/icon.png", apple: "/icons/icon.png" },
+  openGraph: {
+    type: "website",
+    siteName: siteConfig.name,
+    title: siteConfig.name,
+    description: siteConfig.description,
+    url: siteConfig.url,
+    images: ["/meta-image.png"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteConfig.name,
+    description: siteConfig.description,
+    images: ["/meta-image.png"],
+  },
+  formatDetection: { telephone: false },
 };
 
-export const viewport = {
-  themeColor: "#000000",
+export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffeb" },
+    { media: "(prefers-color-scheme: dark)", color: "#121211" },
+  ],
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <meta name="application-name" content="Notes AI" />
-        <meta
-          name="description"
-          content="Elevate your note-taking experience with powerful AI features. Organize, transform, and enhance your notes like never before."
-        />
-        <meta name="format-detection" content="telephone=no" />
-        <meta name="theme-color" content="#000000" />
-
-        <link rel="apple-touch-icon" href="/icons/icon.png" />
-        <link
-          rel="icon"
-          type="image/png"
-          sizes="32x32"
-          href="/icons/icon.png"
-        />
-        <link
-          rel="icon"
-          type="image/png"
-          sizes="16x16"
-          href="/icons/icon.png"
-        />
-        <link rel="shortcut icon" href="/icons/icon.png" />
-
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:url" content="https://n0tez.vercel.app" />
-        <meta name="twitter:title" content="Notes AI" />
-        <meta
-          name="twitter:description"
-          content="Elevate your note-taking experience with powerful AI features. Organize, transform, and enhance your notes like never before."
-        />
-        <meta name="twitter:image" content="/meta-image.png" />
-
-        <meta property="og:type" content="website" />
-        <meta property="og:title" content="Notes AI" />
-        <meta
-          property="og:description"
-          content="Elevate your note-taking experience with powerful AI features. Organize, transform, and enhance your notes like never before."
-        />
-        <meta property="og:site_name" content="Notes AI" />
-        <meta property="og:url" content="https://n0tez.vercel.app" />
-        <meta property="og:image" content="/meta-image.png" />
-
-        <meta
-          name="viewport"
-          content="minimum-scale=1, initial-scale=1, width=device-width, shrink-to-fit=no, viewport-fit=cover"
-        />
-
-        {/* MathJax for rendering mathematical expressions */}
-        <script
-          id="MathJax-script"
-          async
-          src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
-        ></script>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.MathJax = {
-                tex: {
-                  inlineMath: [['$', '$']],
-                  displayMath: [['$$', '$$']]
-                },
-                startup: {
-                  pageReady: () => {
-                    return MathJax.startup.defaultPageReady().then(() => {
-                      // When content changes dynamically, this helps refresh the math rendering
-                      const observer = new MutationObserver(() => {
-                        if (window.MathJax) {
-                          window.MathJax.typeset();
-                        }
-                      });
-                      
-                      observer.observe(document.body, {
-                        childList: true,
-                        subtree: true
-                      });
-                    });
-                  }
-                }
-              };
-            `,
-          }}
-        ></script>
-      </head>
-      <body className={inter.className} suppressHydrationWarning>
-        <NextAuthProvider>
-          <ThemeProvider
-            attribute="class"
-            defaultTheme="system"
-            enableSystem
-            disableTransitionOnChange
-          >
-            {children}
-            <Toaster />
-          </ThemeProvider>
-        </NextAuthProvider>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${garamond.variable} ${figtree.variable}`}
+    >
+      <body className="min-h-dvh bg-canvas font-sans text-ink antialiased">
+        <AppProviders>{children}</AppProviders>
       </body>
     </html>
   );

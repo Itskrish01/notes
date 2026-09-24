@@ -1,5 +1,5 @@
-import { LoadingSpinner } from "@/components/ui/loading-spinner";
+import { RouteLoading } from "@/components/app/route-loading";
 
 export default function Loading() {
-  return <LoadingSpinner size="lg" />;
+  return <RouteLoading variant="page" />;
 }
