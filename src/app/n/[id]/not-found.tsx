@@ -1,25 +1,25 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft } from "lucide-react";
+import { Logo } from "@/components/ui/logo";
 
-export default function NoteNotFound() {
+export default function PublicNoteNotFound() {
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-background p-4">
-      <div className="text-center max-w-md space-y-6">
-        <h1 className="text-4xl font-bold tracking-tight">Note not found</h1>
-        <p className="text-muted-foreground">
-          The note you are looking for does not exist, is private, or has been
-          deleted.
+    <main className="mx-auto flex min-h-dvh max-w-[1200px] flex-col px-5 py-6 sm:px-8">
+      <Logo />
+      <div className="flex flex-1 flex-col justify-center py-20">
+        <p className="text-sm font-medium uppercase tracking-[0.14em] text-muted">Private or removed</p>
+        <h1 className="mt-4 font-serif text-heading-lg">
+          This note isn&apos;t public.
+          <br />
+          <span className="text-muted">Maybe it never was.</span>
+        </h1>
+        <p className="mt-6 max-w-md text-body text-ink-soft">
+          The author may have unpublished or deleted it. Double-check the link, or write your own.
         </p>
-        <div className="flex justify-center">
-          <Link href="/">
-            <Button className="shadow-sm hover:shadow transition-all duration-200">
-              <ArrowLeft className="h-4 w-4 mr-2" />
-              Return to Home
-            </Button>
-          </Link>
-        </div>
+        <Button asChild variant="primary" size="lg" className="mt-10 w-fit">
+          <Link href="/register">Start your own notebook</Link>
+        </Button>
       </div>
-    </div>
+    </main>
   );
 }

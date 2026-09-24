@@ -1,31 +1,22 @@
-import { X, ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
 
 export default function PaymentCancelledPage() {
   return (
-    <div className="w-full max-w-md mx-auto pt-16 px-4">
-      <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-8 shadow-sm">
-        <div className="flex flex-col items-center text-center">
-          <div className="flex items-center justify-center w-16 h-16 rounded-full bg-red-50 dark:bg-red-900/20 mb-6">
-            <X className="h-8 w-8 text-red-600 dark:text-red-400" />
-          </div>
-
-          <h1 className="text-2xl font-bold tracking-tight mb-2">
-            Payment Cancelled
-          </h1>
-
-          <p className="text-muted-foreground mb-6">
-            Your payment was cancelled. No credits were added to your account.
-          </p>
-
-          <Button asChild className="w-full gap-2">
-            <Link href="/dashboard/settings">
-              Return to Settings
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </Button>
-        </div>
+    <div className="mx-auto flex min-h-[70vh] max-w-[900px] flex-col justify-center px-5 py-16 sm:px-8">
+      <p className="text-sm font-medium uppercase tracking-[0.14em] text-muted">Checkout cancelled</p>
+      <h1 className="mt-4 font-serif text-heading-lg">
+        No charge was made.
+        <br />
+        <span className="text-muted">Your notes are right where you left them.</span>
+      </h1>
+      <div className="mt-10 flex flex-wrap gap-3">
+        <Button asChild variant="primary" size="lg">
+          <Link href="/dashboard/billing">Try again</Link>
+        </Button>
+        <Button asChild variant="secondary" size="lg">
+          <Link href="/dashboard">Back to notes</Link>
+        </Button>
       </div>
     </div>
   );

@@ -1,20 +1,25 @@
 "use client";
 
-import React from "react";
+import { CloudOff } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export default function OfflinePage() {
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen p-5 text-center">
-      <h1 className="text-4xl font-bold mb-4">You are offline</h1>
-      <p className="mb-6">
-        Please check your internet connection and try again.
+    <main className="mx-auto flex min-h-dvh max-w-[900px] flex-col justify-center px-5 py-16 sm:px-8">
+      <span className="grid size-14 place-items-center rounded-full border-2 border-line bg-lavender text-vast">
+        <CloudOff className="size-6" />
+      </span>
+      <h1 className="mt-8 font-serif text-heading-lg">
+        You&apos;re offline.
+        <br />
+        <span className="text-muted">Your notes aren&apos;t.</span>
+      </h1>
+      <p className="mt-6 max-w-lg text-body text-ink-soft">
+        Notes you&apos;ve opened before are cached on this device, and edits sync as soon as you reconnect.
       </p>
-      <button
-        onClick={() => window.location.reload()}
-        className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors"
-      >
-        Retry
-      </button>
-    </div>
+      <Button variant="primary" size="lg" className="mt-10 w-fit" onClick={() => window.location.reload()}>
+        Try again
+      </Button>
+    </main>
   );
 }

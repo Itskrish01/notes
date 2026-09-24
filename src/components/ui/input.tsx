@@ -1,21 +1,41 @@
-import * as React from "react"
+import * as React from "react";
+import { cn } from "@/lib/utils";
 
-import { cn } from "@/lib/utils"
-
-function Input({ className, type, ...props }: React.ComponentProps<"input">) {
-  return (
+export const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement>>(
+  ({ className, type, ...props }, ref) => (
     <input
+      ref={ref}
       type={type}
-      data-slot="input"
       className={cn(
-        "file:text-foreground placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input/30 border-input flex h-9 w-full min-w-0 rounded-md border bg-transparent px-3 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm",
-        "focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]",
-        "aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
+        "h-12 w-full rounded-input border-2 border-line bg-surface px-4 font-sans text-base text-ink placeholder:text-muted",
+        "transition-colors focus:bg-canvas focus:outline-none focus-visible:outline-none focus:ring-4 focus:ring-lavender",
+        "disabled:cursor-not-allowed disabled:opacity-50 aria-[invalid=true]:border-danger",
         className
       )}
       {...props}
     />
   )
-}
+);
+Input.displayName = "Input";
 
-export { Input }
+export const Textarea = React.forwardRef<
+  HTMLTextAreaElement,
+  React.TextareaHTMLAttributes<HTMLTextAreaElement>
+>(({ className, ...props }, ref) => (
+  <textarea
+    ref={ref}
+    className={cn(
+      "min-h-24 w-full resize-none rounded-input border-2 border-line bg-surface px-4 py-3 font-sans text-base text-ink placeholder:text-muted",
+      "focus:outline-none focus-visible:outline-none focus:ring-4 focus:ring-lavender",
+      className
+    )}
+    {...props}
+  />
+));
+Textarea.displayName = "Textarea";
+
+export function Label({ className, ...props }: React.LabelHTMLAttributes<HTMLLabelElement>) {
+  return (
+    <label className={cn("mb-2 block text-sm font-medium text-ink", className)} {...props} />
+  );
+}
