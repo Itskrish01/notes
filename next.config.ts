@@ -6,6 +6,12 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [{ hostname: "utfs.io" }, { hostname: "lh3.googleusercontent.com" }],
   },
+  // Fonts read at runtime by the Open Graph image routes.
+  outputFileTracingIncludes: {
+    "/opengraph-image": ["./src/assets/fonts/**"],
+    "/twitter-image": ["./src/assets/fonts/**"],
+    "/n/[id]/opengraph-image": ["./src/assets/fonts/**"],
+  },
   // Serve Firebase's auth handler from our own origin. When
   // NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN is set to this site's domain, Google
   // sign-in becomes same-origin and survives third-party storage blocking
