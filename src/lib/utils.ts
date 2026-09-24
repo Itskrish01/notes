@@ -1,6 +1,15 @@
 import { type ClassValue, clsx } from "clsx";
-import { twMerge } from "tailwind-merge";
+import { extendTailwindMerge } from "tailwind-merge";
 import { format, formatDistanceToNowStrict, isToday, isYesterday } from "date-fns";
+
+// Teach tailwind-merge our custom type scale so `text-caption` isn't mistaken for a colour.
+const twMerge = extendTailwindMerge({
+  extend: {
+    theme: {
+      text: ["caption", "display-lg", "display", "display-sm", "heading", "heading-sm"],
+    },
+  },
+});
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));

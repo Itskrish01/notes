@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Hash, Plus, X } from "lucide-react";
+import { Check, Plus, X } from "lucide-react";
 import { useWorkspace } from "@/providers/workspace-provider";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { addTagToNote, createTag, removeTagFromNote } from "@/lib/notes-db";
 import { cn } from "@/lib/utils";
+import { tagColor } from "@/lib/tag-colors";
 import type { Note } from "@/lib/types";
 
 export function TagPicker({ note }: { note: Note }) {
@@ -31,16 +32,16 @@ export function TagPicker({ note }: { note: Note }) {
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-1.5">
+    <div className="flex flex-wrap items-center gap-1">
       {selected.map((t) => (
         <span
           key={t.id}
-          className="group inline-flex items-center gap-1 rounded-[8px] bg-ink py-1 pl-2.5 pr-1 text-[13px] font-medium text-canvas"
+          className={cn("group inline-flex items-center gap-0.5 rounded py-px pl-1.5 pr-0.5 text-[13px] leading-5", tagColor(t.id))}
         >
           {t.name}
           <button
             onClick={() => toggle(t.id)}
-            className="grid size-5 place-items-center rounded-[5px] opacity-60 hover:bg-canvas/20 hover:opacity-100"
+            className="grid size-4 place-items-center rounded-sm opacity-50 hover:bg-black/10 hover:opacity-100"
             aria-label={`Remove tag ${t.name}`}
           >
             <X className="size-3" />
@@ -48,10 +49,10 @@ export function TagPicker({ note }: { note: Note }) {
         </span>
       ))}
       <Popover open={open} onOpenChange={(o) => { setOpen(o); if (!o) setQuery(""); }}>
-        <PopoverTrigger className="inline-flex h-7 items-center gap-1 rounded-[8px] border-2 border-dashed border-stone px-2.5 text-[13px] font-medium text-muted transition-colors hover:border-line hover:text-ink data-[state=open]:border-line data-[state=open]:text-ink">
-          <Plus className="size-3.5" /> {selected.length ? "Tag" : "Add tag"}
+        <PopoverTrigger className="inline-flex h-7 items-center gap-1 rounded-md px-1.5 text-[13px] text-ink/40 transition-colors hover:bg-hover hover:text-ink/70 data-[state=open]:bg-hover">
+          {selected.length ? <Plus className="size-3.5" /> : "Empty"}
         </PopoverTrigger>
-        <PopoverContent className="w-64 p-2">
+        <PopoverContent className="w-64 p-1.5">
           <input
             autoFocus
             value={query}
@@ -70,21 +71,20 @@ export function TagPicker({ note }: { note: Note }) {
             }}
             maxLength={40}
             placeholder="Find or create a tag…"
-            className="h-10 w-full rounded-[12px] border-2 border-line bg-canvas px-3 text-[15px] focus:outline-none"
+            className="h-8 w-full rounded-md bg-hover px-2 text-sm placeholder:text-ink/40 focus:outline-none"
           />
-          <div className="thin-scrollbar mt-1.5 max-h-60 overflow-y-auto">
+          <div className="thin-scrollbar mt-1 max-h-60 overflow-y-auto">
             {filtered.map((t) => {
               const on = note.tagIds.includes(t.id);
               return (
                 <button
                   key={t.id}
                   onClick={() => toggle(t.id)}
-                  className={cn(
-                    "flex w-full items-center gap-2 rounded-[12px] px-3 py-2 text-left text-[15px] hover:bg-lavender hover:text-vast"
-                  )}
+                  className="flex h-8 w-full items-center gap-2 rounded-md px-2 text-left text-sm hover:bg-hover"
                 >
-                  <Hash className="size-4 opacity-50" />
-                  <span className="flex-1 truncate">{t.name}</span>
+                  <span className="flex-1 truncate">
+                    <span className={cn("rounded px-1.5 py-px text-[13px]", tagColor(t.id))}>{t.name}</span>
+                  </span>
                   {on && <Check className="size-4" />}
                 </button>
               );
@@ -92,13 +92,13 @@ export function TagPicker({ note }: { note: Note }) {
             {q && !exact && (
               <button
                 onClick={create}
-                className="flex w-full items-center gap-2 rounded-[12px] px-3 py-2 text-left text-[15px] hover:bg-lavender hover:text-vast"
+                className="flex h-8 w-full items-center gap-2 rounded-md px-2 text-left text-sm hover:bg-hover"
               >
-                <Plus className="size-4" /> Create “{query.trim()}”
+                <Plus className="size-4 text-ink/50" /> Create <span className="rounded bg-active px-1.5 py-px text-[13px]">{query.trim()}</span>
               </button>
             )}
             {!q && tags.length === 0 && (
-              <p className="px-3 py-3 text-sm text-muted">Type to create your first tag.</p>
+              <p className="px-2 py-2 text-sm text-ink/45">Type to create your first tag.</p>
             )}
           </div>
         </PopoverContent>

@@ -2,12 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { collection, onSnapshot, orderBy, query, Timestamp } from "firebase/firestore";
-import { ArrowUpRight, Receipt, Sparkles } from "lucide-react";
+import { Receipt, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { useWorkspace } from "@/providers/workspace-provider";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
-import { Waveform } from "@/components/ui/waveform";
+import { CharacterMark } from "@/components/ui/marks";
 import { getDb } from "@/lib/firebase/db";
 import { authedFetch } from "@/lib/firebase/auth";
 import { CREDIT_PACKAGES, type CreditPackage } from "@/lib/credits";
@@ -59,64 +59,55 @@ export default function BillingPage() {
   const used = Math.max(0, 50 + (payments ?? []).reduce((s, p) => s + p.credits, 0) - (credits ?? 50));
 
   return (
-    <div className="mx-auto max-w-[1100px] px-4 pb-24 pt-6 sm:px-8 lg:pt-10">
-      <p className="text-sm font-medium uppercase tracking-[0.14em] text-muted">Billing</p>
-      <h1 className="mt-3 font-serif text-heading-lg">Credits.</h1>
+    <div className="mx-auto max-w-[1000px] px-4 pb-24 pt-8 sm:px-10 lg:pt-14">
+      <p className="text-[40px] leading-none">✨</p>
+      <h1 className="mt-3 text-heading font-bold">Credits & billing</h1>
+      <p className="mt-2 text-[15px] text-body">Every AI action uses one credit. Credits never expire.</p>
 
-      <div className="mt-10 grid gap-4 md:grid-cols-[1.3fr_1fr]">
-        <div className="flex flex-col justify-between gap-10 rounded-[48px] bg-chamber p-8 text-chamber-ink sm:p-10">
-          <div className="flex items-center justify-between">
-            <p className="text-sm font-medium uppercase tracking-[0.14em] opacity-60">Available</p>
-            <Waveform className="border-chamber-ink bg-chamber text-chamber-ink" bars={5} active={false} />
-          </div>
-          <div>
-            <p className="font-serif text-[120px] leading-[0.8] tracking-[-0.04em] sm:text-[150px]">{credits ?? "—"}</p>
-            <p className="mt-4 text-[17px] opacity-70">AI credits · one per action</p>
-          </div>
+      <div className="mt-8 grid gap-3 md:grid-cols-3">
+        <div className="relative overflow-hidden rounded-xl bg-midnight p-6 text-white md:col-span-2">
+          <p className="text-sm text-white/60">Available credits</p>
+          <p className="mt-3 text-display-lg font-bold">{credits ?? "—"}</p>
+          <CharacterMark variant={2} size={52} className="absolute right-6 top-6 animate-bob" />
         </div>
-        <div className="grid gap-4">
-          <div className="rounded-card border-2 border-line bg-surface p-7">
-            <p className="text-[15px] text-muted">Actions used so far</p>
-            <p className="mt-2 font-serif text-[56px] leading-none">{used}</p>
+        <div className="grid gap-3">
+          <div className="rounded-xl border border-line bg-surface p-5">
+            <p className="text-sm text-body">Actions used so far</p>
+            <p className="mt-1 text-[32px] font-bold tracking-tight">{used}</p>
           </div>
-          <div className="rounded-card bg-forest p-7 text-cream">
-            <Sparkles className="size-6" />
-            <p className="mt-6 text-[17px] leading-snug">
-              Every account starts with 50 free credits. Credits never expire.
-            </p>
+          <div className="rounded-xl bg-sky p-5 text-black">
+            <Sparkles className="size-5" />
+            <p className="mt-3 text-sm font-medium">Every account starts with 50 free credits.</p>
           </div>
         </div>
       </div>
 
-      <h2 className="mt-16 font-serif text-[40px] leading-none tracking-[-0.02em]">Top up</h2>
-      <div className="mt-6 grid gap-4 md:grid-cols-3">
+      <h2 className="mt-14 text-heading-sm font-semibold">Top up</h2>
+      <div className="mt-4 grid gap-3 md:grid-cols-3">
         {(Object.keys(CREDIT_PACKAGES) as CreditPackage[]).map((key) => {
           const p = CREDIT_PACKAGES[key];
           const featured = key === "MEDIUM";
           return (
             <div
               key={key}
-              className={cn(
-                "flex flex-col rounded-card border-2 p-7",
-                featured ? "border-vast bg-lavender text-vast" : "border-line bg-surface"
-              )}
+              className={cn("flex flex-col rounded-xl p-6", featured ? "bg-marigold text-black" : "border border-line bg-surface")}
             >
               <div className="flex items-center justify-between">
-                <p className="text-[18px] font-semibold">{p.label}</p>
-                {featured && <span className="rounded-full bg-vast px-3 py-1 text-xs font-medium text-cream">Popular</span>}
+                <p className="text-[15px] font-semibold">{p.label}</p>
+                {featured && <span className="rounded-full bg-black px-2 py-0.5 text-caption font-medium text-white">Popular</span>}
               </div>
-              <p className="mt-1 text-sm opacity-60">{p.note}</p>
-              <p className="mt-10 font-serif text-[64px] leading-none tracking-[-0.03em]">${p.amount}</p>
-              <p className="mt-2 text-[15px] opacity-70">
+              <p className={cn("text-sm", featured ? "text-black/60" : "text-body")}>{p.note}</p>
+              <p className="mt-6 text-display-sm font-bold">${p.amount}</p>
+              <p className={cn("mt-1 text-sm", featured ? "text-black/70" : "text-body")}>
                 {p.credits.toLocaleString()} credits · ${(p.amount / p.credits).toFixed(2)} each
               </p>
               <Button
-                variant={featured ? "cream" : "primary"}
-                className="mt-8"
+                variant={featured ? "white" : "primary"}
+                className="mt-6"
                 disabled={!!buying}
                 onClick={() => buy(key)}
               >
-                {buying === key ? <Spinner /> : <ArrowUpRight />}
+                {buying === key && <Spinner />}
                 Buy with PayPal
               </Button>
             </div>
@@ -124,38 +115,36 @@ export default function BillingPage() {
         })}
       </div>
 
-      <h2 id="history" className="mt-16 scroll-mt-24 font-serif text-[40px] leading-none tracking-[-0.02em]">
+      <h2 id="history" className="mt-14 scroll-mt-24 text-heading-sm font-semibold">
         History
       </h2>
-      <div className="mt-6 overflow-hidden rounded-card border-2 border-line bg-surface">
+      <div className="mt-4 overflow-hidden rounded-xl border border-line bg-surface">
         {payments === null ? (
-          <div className="grid place-items-center py-14">
+          <div className="grid place-items-center py-12 text-ink/40">
             <Spinner />
           </div>
         ) : payments.length === 0 ? (
-          <div className="flex items-center gap-4 px-7 py-10 text-muted">
-            <Receipt className="size-6" /> No purchases yet — you&apos;re on the free starter credits.
+          <div className="flex items-center gap-3 px-5 py-8 text-sm text-body">
+            <Receipt className="size-5 text-ink/40" /> No purchases yet — you&apos;re on the free starter credits.
           </div>
         ) : (
-          <table className="w-full text-left text-[15px]">
+          <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b-2 border-stone text-sm text-muted">
-                <th className="px-7 py-4 font-medium">Date</th>
-                <th className="px-4 py-4 font-medium">Credits</th>
-                <th className="px-4 py-4 font-medium">Amount</th>
-                <th className="px-7 py-4 text-right font-medium">Status</th>
+              <tr className="border-b border-line text-caption text-ink/50">
+                <th className="px-5 py-3 font-medium">Date</th>
+                <th className="px-4 py-3 font-medium">Credits</th>
+                <th className="px-4 py-3 font-medium">Amount</th>
+                <th className="px-5 py-3 text-right font-medium">Status</th>
               </tr>
             </thead>
             <tbody>
               {payments.map((p) => (
-                <tr key={p.id} className="border-b-2 border-stone last:border-0">
-                  <td className="px-7 py-4">{formatDate(p.createdAt)}</td>
-                  <td className="px-4 py-4">+{p.credits.toLocaleString()}</td>
-                  <td className="px-4 py-4">${p.amount.toFixed(2)}</td>
-                  <td className="px-7 py-4 text-right">
-                    <span className="rounded-full bg-forest px-3 py-1 text-xs font-medium capitalize text-cream">
-                      {p.status}
-                    </span>
+                <tr key={p.id} className="border-b border-line last:border-0 hover:bg-hover">
+                  <td className="px-5 py-3">{formatDate(p.createdAt)}</td>
+                  <td className="px-4 py-3">+{p.credits.toLocaleString()}</td>
+                  <td className="px-4 py-3">${p.amount.toFixed(2)}</td>
+                  <td className="px-5 py-3 text-right">
+                    <span className="tag-green rounded px-1.5 py-0.5 text-caption font-medium capitalize">{p.status}</span>
                   </td>
                 </tr>
               ))}

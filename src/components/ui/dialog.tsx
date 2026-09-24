@@ -13,7 +13,7 @@ function Overlay({ className, ...props }: React.ComponentProps<typeof DialogPrim
   return (
     <DialogPrimitive.Overlay
       className={cn(
-        "fixed inset-0 z-50 bg-vast/40 backdrop-blur-[2px] data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0",
+        "fixed inset-0 z-50 bg-black/35 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0",
         className
       )}
       {...props}
@@ -32,7 +32,7 @@ export function DialogContent({
       <Overlay />
       <DialogPrimitive.Content
         className={cn(
-          "fixed left-1/2 top-1/2 z-50 w-[calc(100%-24px)] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-card border-2 border-line bg-surface p-6 text-ink sm:p-8",
+          "fixed left-1/2 top-1/2 z-50 w-[calc(100%-24px)] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-xl bg-surface p-6 text-ink shadow-float",
           "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-[0.97] data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-[0.97]",
           "max-h-[calc(100dvh-32px)] overflow-y-auto thin-scrollbar",
           className
@@ -42,10 +42,10 @@ export function DialogContent({
         {children}
         {!hideClose && (
           <DialogPrimitive.Close
-            className="absolute right-4 top-4 grid size-9 place-items-center rounded-full text-muted transition-colors hover:bg-sunken hover:text-ink"
+            className="absolute right-3 top-3 grid size-8 place-items-center rounded-md text-ink/45 transition-colors hover:bg-hover hover:text-ink"
             aria-label="Close"
           >
-            <X className="size-5" />
+            <X className="size-[18px]" />
           </DialogPrimitive.Close>
         )}
       </DialogPrimitive.Content>
@@ -54,13 +54,13 @@ export function DialogContent({
 }
 
 export function DialogHeader({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("mb-6 pr-8", className)} {...props} />;
+  return <div className={cn("mb-5 pr-8", className)} {...props} />;
 }
 
 export function DialogTitle({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Title>) {
   return (
     <DialogPrimitive.Title
-      className={cn("font-serif text-[34px] leading-[1] tracking-[-0.02em]", className)}
+      className={cn("text-[20px] font-semibold leading-tight tracking-[-0.01em]", className)}
       {...props}
     />
   );
@@ -70,7 +70,7 @@ export function DialogDescription({
   className,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Description>) {
-  return <DialogPrimitive.Description className={cn("mt-3 text-[15px] text-muted", className)} {...props} />;
+  return <DialogPrimitive.Description className={cn("mt-1.5 text-sm text-body", className)} {...props} />;
 }
 
 /** Slide-over panel from the right (full screen on mobile). */
@@ -81,10 +81,10 @@ export function SheetContent({
 }: React.ComponentProps<typeof DialogPrimitive.Content>) {
   return (
     <DialogPrimitive.Portal>
-      <Overlay className="bg-vast/25" />
+      <Overlay className="bg-black/15" />
       <DialogPrimitive.Content
         className={cn(
-          "fixed inset-y-0 right-0 z-50 flex w-full flex-col bg-canvas text-ink outline-none sm:inset-y-3 sm:right-3 sm:w-[440px] sm:rounded-[40px] sm:border-2 sm:border-line",
+          "fixed inset-y-0 right-0 z-50 flex w-full flex-col bg-surface text-ink shadow-float outline-none sm:inset-y-2 sm:right-2 sm:w-[420px] sm:rounded-xl",
           "data-[state=open]:animate-in data-[state=open]:slide-in-from-right data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right duration-300",
           className
         )}
@@ -107,7 +107,7 @@ export function DrawerContent({
       <Overlay />
       <DialogPrimitive.Content
         className={cn(
-          "fixed inset-y-2 left-2 z-50 flex w-[300px] max-w-[calc(100%-24px)] flex-col rounded-[32px] outline-none",
+          "fixed inset-y-0 left-0 z-50 flex w-[280px] max-w-[calc(100%-40px)] flex-col shadow-float outline-none",
           "data-[state=open]:animate-in data-[state=open]:slide-in-from-left data-[state=closed]:animate-out data-[state=closed]:slide-out-to-left duration-300",
           className
         )}
