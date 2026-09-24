@@ -26,20 +26,17 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,
-  icons: { icon: "/icons/icon.png", apple: "/icons/icon.png" },
   openGraph: {
     type: "website",
     siteName: siteConfig.name,
     title: siteConfig.name,
     description: siteConfig.description,
     url: siteConfig.url,
-    images: ["/meta-image.png"],
   },
   twitter: {
     card: "summary_large_image",
     title: siteConfig.name,
     description: siteConfig.description,
-    images: ["/meta-image.png"],
   },
   formatDetection: { telephone: false },
 };
