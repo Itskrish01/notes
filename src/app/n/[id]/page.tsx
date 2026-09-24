@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUpRight } from "lucide-react";
+import { CalendarDays, Clock, User } from "lucide-react";
 import { getPublicNote } from "@/lib/public-note";
 import { NoteBody } from "@/components/public/math-renderer";
 import { Reactions } from "@/components/public/reactions";
 import { Logo } from "@/components/ui/logo";
 import { Button } from "@/components/ui/button";
-import { Waveform } from "@/components/ui/waveform";
+import { CharacterMark } from "@/components/ui/marks";
 import { readingTime } from "@/lib/text";
-import { formatDate, getInitials } from "@/lib/utils";
+import { formatDate } from "@/lib/utils";
 
 export const revalidate = 60;
 
@@ -35,54 +35,58 @@ export default async function PublicNotePage({ params }: Props) {
 
   return (
     <>
-      <header className="sticky top-0 z-30 px-3 pt-3 sm:px-5 sm:pt-5">
-        <nav className="mx-auto flex h-16 max-w-[1200px] items-center justify-between rounded-full border-2 border-line bg-surface pl-6 pr-2">
-          <Logo />
-          <Button asChild variant="primary" className="rounded-full">
-            <Link href="/register">
-              Write your own <ArrowUpRight />
-            </Link>
+      <header className="sticky top-0 z-30 border-b border-line bg-surface/95 backdrop-blur">
+        <nav className="mx-auto flex h-12 max-w-[1440px] items-center justify-between px-4 sm:px-6">
+          <Logo className="text-[15px]" />
+          <Button asChild variant="primary" size="sm">
+            <Link href="/register">Get Notes AI free</Link>
           </Button>
         </nav>
       </header>
 
-      <main className="mx-auto max-w-[760px] px-5 pb-16 pt-16 sm:px-8 sm:pt-24">
-        <p className="text-sm font-medium uppercase tracking-[0.14em] text-muted">
-          {formatDate(note.updatedAt)} · {readingTime(note.wordCount)}
-        </p>
-        <h1 className="mt-5 font-serif text-[48px] leading-[0.95] tracking-[-0.03em] text-balance sm:text-[72px]">
+      <main className="mx-auto max-w-[720px] px-6 pb-16 pt-16 sm:px-10 sm:pt-24">
+        <h1 className="text-[36px] font-bold leading-[1.15] tracking-[-0.025em] text-balance sm:text-[44px]">
           {note.title}
         </h1>
-        <div className="mt-8 flex items-center gap-3 border-b-2 border-stone pb-8">
-          <span className="grid size-11 place-items-center rounded-full bg-lavender text-sm font-semibold text-vast">
-            {getInitials(note.authorName)}
-          </span>
-          <div>
-            <p className="font-medium">{note.authorName}</p>
-            <p className="text-sm text-muted">{note.wordCount.toLocaleString()} words</p>
-          </div>
+        <div className="mt-6 space-y-0.5 text-sm">
+          {[
+            { icon: User, label: "Author", value: note.authorName },
+            { icon: CalendarDays, label: "Published", value: formatDate(note.updatedAt) },
+            { icon: Clock, label: "Reading time", value: `${readingTime(note.wordCount)} · ${note.wordCount.toLocaleString()} words` },
+          ].map(({ icon: Icon, label, value }) => (
+            <div key={label} className="flex min-h-8 items-center">
+              <span className="flex w-36 shrink-0 items-center gap-1.5 text-ink/50">
+                <Icon className="size-4" /> {label}
+              </span>
+              <span className="text-ink/80">{value}</span>
+            </div>
+          ))}
         </div>
 
-        <NoteBody html={note.html} className="note-prose mt-10" />
+        <div className="mt-6 border-t border-line pt-8">
+          <NoteBody html={note.html} className="note-prose" />
+        </div>
 
-        <div className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t-2 border-stone pt-8">
-          <p className="font-serif text-[26px] leading-none">Was this useful?</p>
+        <div className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
+          <p className="text-[15px] font-medium text-ink/70">Was this useful?</p>
           <Reactions noteId={note.id} initial={{ like: note.likes, dislike: note.dislikes }} />
         </div>
       </main>
 
-      <section className="px-3 pb-6 sm:px-5">
-        <div className="mx-auto flex max-w-[1200px] flex-col gap-8 rounded-[40px] bg-vast px-8 py-14 text-cream sm:rounded-[64px] sm:px-14 md:flex-row md:items-end md:justify-between">
+      <section className="px-4 pb-8 sm:px-6">
+        <div className="relative mx-auto flex max-w-[1080px] flex-col gap-6 overflow-hidden rounded-xl bg-midnight p-8 text-white sm:p-12 md:flex-row md:items-center md:justify-between">
           <div>
-            <Waveform className="border-cream bg-vast text-cream" bars={5} />
-            <p className="mt-8 font-serif text-[44px] leading-[0.95] tracking-[-0.03em] sm:text-[64px]">
-              Written with Notes AI.
-            </p>
-            <p className="mt-4 max-w-md text-[17px] text-cream/60">
-              A calm notebook with an AI co-writer. Free to start, synced everywhere.
+            <div className="flex gap-2">
+              <CharacterMark variant={0} size={40} />
+              <CharacterMark variant={3} size={40} />
+              <CharacterMark variant={5} size={40} />
+            </div>
+            <p className="mt-6 text-display-sm font-bold">Written with Notes AI.</p>
+            <p className="mt-3 max-w-md font-serif text-[18px] leading-[1.56] text-white/70">
+              A warm, fast notebook with an AI co-writer. Free to start, synced everywhere.
             </p>
           </div>
-          <Button asChild variant="primary" size="lg">
+          <Button asChild variant="white" size="lg">
             <Link href="/register">Start writing — free</Link>
           </Button>
         </div>

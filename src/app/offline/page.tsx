@@ -5,19 +5,15 @@ import { Button } from "@/components/ui/button";
 
 export default function OfflinePage() {
   return (
-    <main className="mx-auto flex min-h-dvh max-w-[900px] flex-col justify-center px-5 py-16 sm:px-8">
-      <span className="grid size-14 place-items-center rounded-full border-2 border-line bg-lavender text-vast">
+    <main className="flex min-h-dvh flex-col items-center justify-center px-5 text-center">
+      <span className="grid size-12 place-items-center rounded-xl bg-sky text-black">
         <CloudOff className="size-6" />
       </span>
-      <h1 className="mt-8 font-serif text-heading-lg">
-        You&apos;re offline.
-        <br />
-        <span className="text-muted">Your notes aren&apos;t.</span>
-      </h1>
-      <p className="mt-6 max-w-lg text-body text-ink-soft">
+      <h1 className="mt-6 text-display-sm font-bold">You&apos;re offline</h1>
+      <p className="mt-4 max-w-md font-serif text-[19px] leading-[1.56] text-body">
         Notes you&apos;ve opened before are cached on this device, and edits sync as soon as you reconnect.
       </p>
-      <Button variant="primary" size="lg" className="mt-10 w-fit" onClick={() => window.location.reload()}>
+      <Button variant="primary" size="lg" className="mt-8" onClick={() => window.location.reload()}>
         Try again
       </Button>
     </main>

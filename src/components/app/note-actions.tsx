@@ -101,12 +101,12 @@ export function NoteActionsMenu({
         <DropdownMenuTrigger
           onClick={(e) => e.stopPropagation()}
           className={cn(
-            "grid size-9 place-items-center rounded-full transition-colors hover:bg-ink/10 data-[state=open]:bg-lavender data-[state=open]:text-vast",
+            "grid size-7 place-items-center rounded-md text-ink/50 transition-colors hover:bg-hover hover:text-ink data-[state=open]:bg-hover",
             className
           )}
           aria-label="Note options"
         >
-          <MoreHorizontal className="size-5" />
+          <MoreHorizontal className="size-4" />
         </DropdownMenuTrigger>
         <DropdownMenuContent align={align} onClick={(e) => e.stopPropagation()}>
           {!note.isArchived && (

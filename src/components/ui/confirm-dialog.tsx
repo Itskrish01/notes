@@ -29,30 +29,31 @@ export function ConfirmDialog({
   return (
     <AlertDialog.Root open={open} onOpenChange={(o) => !busy && onOpenChange(o)}>
       <AlertDialog.Portal>
-        <AlertDialog.Overlay className="fixed inset-0 z-50 bg-vast/40 backdrop-blur-[2px] data-[state=open]:animate-in data-[state=open]:fade-in-0" />
+        <AlertDialog.Overlay className="fixed inset-0 z-50 bg-black/35 data-[state=open]:animate-in data-[state=open]:fade-in-0" />
         <AlertDialog.Content
           className={cn(
-            "fixed left-1/2 top-1/2 z-50 w-[calc(100%-24px)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-card border-2 border-line bg-surface p-7 text-ink",
+            "fixed left-1/2 top-1/2 z-50 w-[calc(100%-24px)] max-w-sm -translate-x-1/2 -translate-y-1/2 rounded-xl bg-surface p-6 text-ink shadow-float",
             "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-[0.97]"
           )}
         >
-          <AlertDialog.Title className="font-serif text-[32px] leading-none tracking-[-0.02em]">
+          <AlertDialog.Title className="text-[18px] font-semibold leading-tight">
             {title}
           </AlertDialog.Title>
           {description && (
-            <AlertDialog.Description className="mt-3 text-[15px] leading-snug text-muted">
+            <AlertDialog.Description className="mt-2 text-sm leading-relaxed text-body">
               {description}
             </AlertDialog.Description>
           )}
           {children}
-          <div className="mt-7 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+          <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
             <AlertDialog.Cancel asChild>
-              <Button variant="secondary" disabled={busy}>
+              <Button variant="outline" disabled={busy}>
                 Cancel
               </Button>
             </AlertDialog.Cancel>
             <Button
-              variant={destructive ? "danger" : "primary"}
+              variant="primary"
+              className={destructive ? "bg-danger hover:bg-danger/90" : undefined}
               disabled={busy}
               onClick={async () => {
                 setBusy(true);

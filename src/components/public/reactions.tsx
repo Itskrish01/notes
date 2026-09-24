@@ -85,19 +85,19 @@ export function Reactions({
       aria-pressed={mine === type}
       aria-label={label}
       className={cn(
-        "flex h-11 items-center gap-2 rounded-full px-4 text-[15px] font-medium transition-colors",
-        mine === type ? "bg-lavender text-vast" : "hover:bg-sunken"
+        "flex h-9 items-center gap-1.5 rounded-full px-3.5 text-sm font-medium transition-colors duration-200",
+        mine === type ? "bg-primary-tint text-primary" : "text-ink/70 hover:bg-hover"
       )}
     >
-      <Icon className={cn("size-[18px]", mine === type && "fill-current")} />
+      <Icon className={cn("size-4", mine === type && "fill-current")} />
       <span className="tabular-nums">{counts[type]}</span>
     </button>
   );
 
   return (
-    <div className="inline-flex items-center gap-1 rounded-full border-2 border-line bg-surface p-1">
+    <div className="inline-flex items-center gap-0.5 rounded-full border border-line bg-surface p-0.5">
       {btn("like", ThumbsUp, "Like")}
-      <span className="h-6 w-[2px] rounded-full bg-stone" />
+      <span className="h-5 w-px bg-line-strong" />
       {btn("dislike", ThumbsDown, "Dislike")}
     </div>
   );

@@ -23,14 +23,14 @@ export function Tooltip({
       <TooltipPrimitive.Portal>
         <TooltipPrimitive.Content
           side={side}
-          sideOffset={8}
+          sideOffset={6}
           className={cn(
-            "z-[60] flex items-center gap-2 rounded-[10px] bg-ink px-2.5 py-1.5 text-[13px] font-medium text-canvas",
+            "z-[60] flex items-center gap-1.5 rounded-md bg-[#0f0f0f] px-2 py-1 text-caption font-medium text-white",
             "data-[state=delayed-open]:animate-in data-[state=delayed-open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0"
           )}
         >
           {content}
-          {shortcut && <span className="opacity-60">{shortcut}</span>}
+          {shortcut && <span className="text-white/50">{shortcut}</span>}
         </TooltipPrimitive.Content>
       </TooltipPrimitive.Portal>
     </TooltipPrimitive.Root>

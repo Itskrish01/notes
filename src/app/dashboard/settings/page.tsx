@@ -38,10 +38,10 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section className="grid gap-6 border-t-2 border-stone py-10 md:grid-cols-[280px_1fr]">
+    <section className="grid gap-4 border-t border-line py-8 md:grid-cols-[240px_1fr] md:gap-10">
       <div>
-        <h2 className="font-serif text-[32px] leading-none tracking-[-0.02em]">{title}</h2>
-        {description && <p className="mt-3 text-[15px] leading-snug text-muted">{description}</p>}
+        <h2 className="text-[16px] font-semibold">{title}</h2>
+        {description && <p className="mt-1 text-sm leading-relaxed text-body">{description}</p>}
       </div>
       <div>{children}</div>
     </section>
@@ -152,26 +152,26 @@ export default function SettingsPage() {
   }
 
   return (
-    <div className="mx-auto max-w-[1000px] px-4 pb-24 pt-6 sm:px-8 lg:pt-10">
-      <p className="text-sm font-medium uppercase tracking-[0.14em] text-muted">Account</p>
-      <h1 className="mt-3 font-serif text-heading-lg">Settings.</h1>
+    <div className="mx-auto max-w-[900px] px-4 pb-24 pt-8 sm:px-10 lg:pt-14">
+      <p className="text-[40px] leading-none">⚙️</p>
+      <h1 className="mt-3 text-heading font-bold">Settings</h1>
 
-      <div className="mt-10 flex flex-col gap-6 rounded-[40px] bg-chamber p-6 text-chamber-ink sm:flex-row sm:items-center sm:p-8">
-        <Avatar name={user.displayName || user.email} photo={user.photoURL} className="size-16 text-lg" />
+      <div className="mt-8 flex flex-col gap-5 rounded-xl border border-line bg-surface p-5 sm:flex-row sm:items-center">
+        <Avatar name={user.displayName || user.email} photo={user.photoURL} className="size-14 rounded-xl text-lg" />
         <div className="min-w-0 flex-1">
-          <p className="truncate font-serif text-[34px] leading-none">{user.displayName || "Unnamed writer"}</p>
-          <p className="mt-2 truncate text-[15px] opacity-60">
+          <p className="truncate text-heading-sm font-semibold">{user.displayName || "Unnamed writer"}</p>
+          <p className="mt-0.5 truncate text-sm text-body">
             {user.email} · Member since {formatDate(user.metadata.creationTime ?? Date.now())}
           </p>
         </div>
-        <div className="flex gap-6 sm:text-right">
-          <div>
-            <p className="font-serif text-[36px] leading-none">{notes.length}</p>
-            <p className="text-sm opacity-60">notes</p>
+        <div className="flex gap-2">
+          <div className="rounded-lg bg-marigold px-4 py-2.5 text-black">
+            <p className="text-[22px] font-bold leading-none">{notes.length}</p>
+            <p className="mt-1 text-caption text-black/60">notes</p>
           </div>
-          <div>
-            <p className="font-serif text-[36px] leading-none">{credits ?? "—"}</p>
-            <p className="text-sm opacity-60">credits</p>
+          <div className="rounded-lg bg-sky px-4 py-2.5 text-black">
+            <p className="text-[22px] font-bold leading-none">{credits ?? "—"}</p>
+            <p className="mt-1 text-caption text-black/60">credits</p>
           </div>
         </div>
       </div>
@@ -185,7 +185,7 @@ export default function SettingsPage() {
             </div>
             <div>
               <Label htmlFor="email">Email</Label>
-              <div className="flex h-12 items-center gap-2 rounded-input border-2 border-stone bg-sunken px-4 text-muted">
+              <div className="flex h-10 items-center gap-2 rounded-lg bg-active px-3 text-[15px] text-ink/55">
                 <Mail className="size-4" /> {user.email}
               </div>
             </div>
@@ -233,13 +233,13 @@ export default function SettingsPage() {
               </div>
             </form>
           ) : (
-            <div className="flex items-center gap-3 rounded-[24px] border-2 border-line p-4">
-              <span className="rounded-full bg-forest px-3 py-1.5 text-sm font-medium text-cream">Google</span>
-              <span className="text-[15px] text-muted">Connected as {user.email}</span>
+            <div className="flex items-center gap-3 rounded-lg border border-line p-3">
+              <span className="rounded-full bg-primary-tint px-2.5 py-1 text-caption font-medium text-primary">Google</span>
+              <span className="text-sm text-body">Connected as {user.email}</span>
             </div>
           )}
           <Button
-            variant="secondary"
+            variant="outline"
             className="mt-6"
             onClick={async () => {
               await signOut();
@@ -252,28 +252,28 @@ export default function SettingsPage() {
 
         <Section title="Your data" description="Everything you write is yours. Take it with you any time.">
           <div className="flex flex-wrap gap-2">
-            <Button variant="secondary" onClick={() => exportAll("md")} disabled={!notes.length}>
+            <Button variant="outline" onClick={() => exportAll("md")} disabled={!notes.length}>
               <Download /> Export as Markdown
             </Button>
-            <Button variant="secondary" onClick={() => exportAll("json")} disabled={!notes.length}>
+            <Button variant="outline" onClick={() => exportAll("json")} disabled={!notes.length}>
               <Download /> Export as JSON
             </Button>
           </div>
           <Link
             href="/dashboard/billing"
-            className="mt-6 inline-flex items-center gap-1 text-[15px] font-medium underline decoration-lavender-deep decoration-2 underline-offset-4"
+            className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
           >
             Credits & billing <ArrowUpRight className="size-4" />
           </Link>
         </Section>
 
         <Section title="Danger zone" description="Permanently delete your account, notes and tags.">
-          <div className="rounded-[32px] border-2 border-danger/60 p-6">
-            <p className="text-[15px]">
+          <div className="rounded-xl border border-danger/40 p-5">
+            <p className="text-sm text-body">
               This removes <strong>{notes.length} notes</strong> and <strong>{tags.length} tags</strong>, unpublishes
               every shared link, and deletes your login. It cannot be undone.
             </p>
-            <Button variant="danger" className="mt-5" onClick={() => setConfirmDelete(true)}>
+            <Button variant="danger" size="sm" className="mt-4" onClick={() => setConfirmDelete(true)}>
               <Trash2 /> Delete account
             </Button>
           </div>
