@@ -1,36 +1,84 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Notes AI
 
-## Getting Started
+An editorial notebook with an AI co-writer: cream paper, velvet-dark chambers,
+EB Garamond headlines. Built with **Next.js 15**, **Firebase** (Auth + Firestore
++ Analytics) and **Tiptap 3**.
 
-First, run the development server:
+## Features
+
+- **Firebase Auth**: Google and email/password, password reset, account deletion.
+- **Realtime, offline-first Firestore**: notes stream in live, render instantly from
+  the IndexedDB cache, and edits made offline sync on reconnect.
+- **Autosaving editor**: headings, checklists, quotes, highlight, links,
+  syntax-highlighted code, KaTeX math (`$$x^2$$` inline, `$$$…$$$` block), and a selection bubble menu.
+- **AI co-writer** (⌘J): improve, fix grammar, summarize, expand, continue writing,
+  change tone, translate (25 languages), key points, titles, tone analysis and custom prompts.
+  Results are previewed first; you then choose Replace, Insert or Discard, and Undo still works.
+- **Organisation**: tags, favorites, archive, published view, search, sort,
+  grid and list layouts, and a ⌘K command palette (Alt+N creates a new note).
+- **Publishing**: a public link per note at `/n/[id]` with SEO metadata and reader reactions.
+- **Credits**: 50 free AI credits per account; optional PayPal top-ups.
+- **Export**: single notes as Markdown/Text/HTML, or everything as Markdown/JSON.
+- **Light and dark themes**.
+
+## Getting started
 
 ```bash
+npm install
+cp .env.example .env.local   # add GROQ_API_KEY (or OPENAI_API_KEY / GEMINI_API_KEY)
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### One-time Firebase setup (project `notes-ai-11980`)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. **Authentication → Sign-in method**: enable **Google** and **Email/Password**.
+   Optionally enable **Anonymous** so logged-out readers can react to public notes.
+2. **Authentication → Settings → Authorized domains**: add your production domain.
+3. **Firestore Database**: create the database (production mode).
+4. Deploy the security rules:
+   ```bash
+   npx firebase-tools login
+   npx firebase-tools deploy --only firestore:rules,firestore:indexes
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The web config lives in `src/lib/firebase/config.ts`. It can be overridden with
+`NEXT_PUBLIC_FIREBASE_*` env vars.
 
-## Learn More
+### Data model
 
-To learn more about Next.js, take a look at the following resources:
+| Path | Contents |
+| --- | --- |
+| `notes/{id}` | `userId, title, content (HTML), excerpt, wordCount, tagIds[], isFavorite, isArchived, isPublic, authorName, createdAt, updatedAt` |
+| `notes/{id}/reactions/{uid}` | `type: like \| dislike` |
+| `users/{uid}` | profile (`name, email, photoURL`) |
+| `users/{uid}/tags/{id}` | `name` |
+| `users/{uid}/payments/{orderId}` | server-written purchase records |
+| `credits/{uid}` | `amount`. Users can only spend credits one at a time; only the server can add them. |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### AI and credits
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The AI runs on **Groq** by default (`AI_PROVIDER=groq`, `GROQ_API_KEY`, optional
+`GROQ_MODEL`, default `llama-3.3-70b-versatile`). If the configured model is
+retired, the provider falls back to other Groq models automatically. OpenAI and
+Gemini still work by changing `AI_PROVIDER`. The same provider powers
+`/api/ai` and the external `/api/color-ai`, `/api/fake-chat-ai` and `/api/desi-gpt-ai` endpoints.
 
-## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+`/api/ai` verifies the caller's Firebase ID token with Google's public keys, then
+spends one credit through the Firestore REST API *as that user*, so the
+security rules enforce the balance. No service account is needed.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Selling credits (optional)
+
+Set `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET` and `FIREBASE_SERVICE_ACCOUNT_KEY`
+(a service-account JSON, raw or base64). The server uses the Admin SDK to add
+purchased credits idempotently.
+
+## Scripts
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the dev server |
+| `npm run build` | Production build |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript |

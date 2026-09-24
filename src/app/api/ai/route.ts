@@ -1,307 +1,117 @@
 import { NextResponse } from "next/server";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
-import { prisma } from "@/lib/prisma";
-import { revalidatePath } from "next/cache";
+import { z } from "zod";
 import { AIProviderFactory, processModelResponse } from "@/lib/ai";
+import {
+  AI_ACTIONS,
+  CUSTOM_PROMPT_WORD_LIMIT,
+  MAX_AI_INPUT_CHARS,
+} from "@/lib/ai/actions";
+import { buildPrompt, PromptError } from "@/lib/ai/prompts";
+import { ACTION_SETTINGS, WRITING_SYSTEM_PROMPT } from "@/lib/ai/settings";
+import { ensureHtml } from "@/lib/ai/format";
+import { getCredits, HttpError, requireUser, spendCredit } from "@/lib/firebase/server";
 
-// Rate limiter configuration
-const RATE_LIMIT_WINDOW = 60 * 1000; // 1 minute in milliseconds
-const MAX_REQUESTS_PER_WINDOW = 10; // Maximum requests per minute
+export const runtime = "nodejs";
+export const maxDuration = 60;
 
-// In-memory store for rate limiting
-const rateLimitStore = new Map<string, { count: number; resetTime: number }>();
+// Simple per-instance limiter: 12 requests / minute / user.
+const WINDOW_MS = 60_000;
+const MAX_REQUESTS = 12;
+const hits = new Map<string, { count: number; reset: number }>();
 
-// Rate limiter middleware
-function rateLimiter(userId: string): { success: boolean; message?: string } {
+function rateLimit(uid: string) {
   const now = Date.now();
-  const userLimit = rateLimitStore.get(userId);
-
-  if (!userLimit || now > userLimit.resetTime) {
-    // First request or window expired
-    rateLimitStore.set(userId, {
-      count: 1,
-      resetTime: now + RATE_LIMIT_WINDOW,
-    });
-    return { success: true };
+  const entry = hits.get(uid);
+  if (!entry || now > entry.reset) {
+    hits.set(uid, { count: 1, reset: now + WINDOW_MS });
+    return null;
   }
-
-  if (userLimit.count >= MAX_REQUESTS_PER_WINDOW) {
-    return {
-      success: false,
-      message: `Rate limit exceeded. Please try again in ${Math.ceil(
-        (userLimit.resetTime - now) / 1000
-      )} seconds.`,
-    };
-  }
-
-  // Increment request count
-  userLimit.count++;
-  return { success: true };
+  if (entry.count >= MAX_REQUESTS) return Math.ceil((entry.reset - now) / 1000);
+  entry.count++;
+  return null;
 }
 
-// We would use the Google Generative AI SDK here
-// import { GoogleGenerativeAI } from "@google/generative-ai";
+const Body = z.object({
+  action: z.enum(AI_ACTIONS),
+  content: z.string().max(MAX_AI_INPUT_CHARS, "That's too much text for one AI request — try a selection.").default(""),
+  title: z.string().max(300).optional(),
+  targetLanguage: z.string().max(40).optional(),
+  tone: z.string().max(40).optional(),
+  userPrompt: z.string().max(1000).optional(),
+});
 
-// Token limit constant
-const TOKEN_LIMIT = 1000000;
+function error(status: number, message: string, extra: Record<string, unknown> = {}) {
+  return NextResponse.json({ error: message, ...extra }, { status });
+}
 
-// This is a simplified mock implementation since we don't have the actual Gemini API key
 export async function POST(req: Request) {
   try {
-    const session = await getServerSession(authOptions);
+    const user = await requireUser(req);
 
-    if (!session?.user) {
-      return new NextResponse("Unauthorized", { status: 401 });
+    const retryIn = rateLimit(user.uid);
+    if (retryIn) return error(429, `Slow down a little — try again in ${retryIn}s.`);
+
+    const parsed = Body.safeParse(await req.json().catch(() => ({})));
+    if (!parsed.success) return error(400, parsed.error.issues[0]?.message ?? "Invalid request");
+    const { action, content, ...params } = parsed.data;
+
+    if (action !== "customPrompt" && !content.replace(/<[^>]+>/g, "").trim()) {
+      return error(400, "Write something first — there's nothing for the AI to work with.");
+    }
+    if (action === "customPrompt") {
+      const words = (params.userPrompt ?? "").trim().split(/\s+/).filter(Boolean).length;
+      if (words > CUSTOM_PROMPT_WORD_LIMIT) {
+        return error(400, `Custom prompts are limited to ${CUSTOM_PROMPT_WORD_LIMIT} words.`);
+      }
     }
 
-    // Apply rate limiting
-    const rateLimitResult = rateLimiter(session.user.id);
-    if (!rateLimitResult.success) {
-      return new NextResponse(
-        JSON.stringify({ error: rateLimitResult.message }),
-        { status: 429 }
-      );
-    }
-
-    const requestData = await req.json();
-    const { action, content } = requestData;
-
-    if (!action || (!content && action !== "customPrompt")) {
-      return new NextResponse("Missing required fields", { status: 400 });
-    }
-
-    // Initialize the AI provider (OpenAI or Gemini based on env config)
-    let aiProvider;
+    let prompt: string;
     try {
-      aiProvider = AIProviderFactory.createProvider();
-    } catch (error) {
-      console.error("[AI_PROVIDER_ERROR]", error);
-      return new NextResponse("AI provider not configured", { status: 500 });
+      prompt = buildPrompt(action, content, params);
+    } catch (e) {
+      if (e instanceof PromptError) return error(400, e.message);
+      throw e;
     }
 
-    // Check if user has available credits
-    const userCredits = await prisma.credits.findUnique({
-      where: {
-        userId: session.user.id,
-      },
+    const balance = await getCredits(user);
+    if (balance <= 0) {
+      return error(402, "You're out of AI credits. Top up to keep using the co-writer.", { credits: 0 });
+    }
+
+    let provider;
+    try {
+      provider = AIProviderFactory.createProvider();
+    } catch (e) {
+      console.error("[ai] provider not configured", e);
+      return error(503, "AI isn't configured on the server yet (missing API key).");
+    }
+
+    const response = await provider.generateContent(prompt, {
+      system: WRITING_SYSTEM_PROMPT,
+      maxTokens: 4096,
+      ...ACTION_SETTINGS[action],
     });
-
-    // If no credits record exists, create one with default 50 credits
-    if (!userCredits) {
-      await prisma.credits.create({
-        data: {
-          userId: session.user.id,
-          amount: 50,
-        },
-      });
-    } else if (userCredits.amount <= 0) {
-      return new NextResponse(
-        JSON.stringify({
-          error: "No credits available",
-          message:
-            "You have run out of credits. Please purchase more to continue using AI features.",
-        }),
-        {
-          status: 403,
-          headers: { "Content-Type": "application/json" },
-        }
-      );
+    let result = processModelResponse(response.text);
+    if (action === "generateTitle") {
+      result = result
+        .replace(/<[^>]+>/g, "")
+        .split("\n")[0]
+        .replace(/^(title:\s*)/i, "")
+        .replace(/^["'“”#*\s]+|["'“”.*\s]+$/g, "")
+        .slice(0, 200);
+    } else if (action !== "analyzeSentiment") {
+      result = ensureHtml(result);
     }
+    if (!result.trim()) return error(502, "The AI returned an empty answer. Please try again.");
 
-    // Deduct 1 credit for the AI operation
-    await prisma.credits.upsert({
-      where: {
-        userId: session.user.id,
-      },
-      update: {
-        amount: {
-          decrement: 1,
-        },
-        lastUpdated: new Date(),
-      },
-      create: {
-        userId: session.user.id,
-        amount: 49, // 50 default - 1 for this operation
-      },
-    });
-
-    // Revalidate dashboard to update UI with new credit count
-    revalidatePath("/dashboard");
-
-    let prompt = "";
-    let result;
-
-    switch (action) {
-      case "generateTitle":
-        prompt = `Generate a concise, engaging title for the following content. 
-        Make it descriptive and catchy, between 3-8 words.
-        Respond with ONLY the title, nothing else.
-        
-        CONTENT:
-        ${content}`;
-
-        result = await aiProvider.generateContent(prompt);
-        return NextResponse.json({
-          result: processModelResponse(result.text),
-        });
-
-      case "rephraseContent":
-        prompt = `Rephrase the following content in a clear, professional manner while preserving all HTML formatting.
-        Maintain the same structure, meaning, and tone but use different wording.
-        Preserve ALL HTML tags exactly as they appear in the original.
-        If there are lists, headings, or formatted elements, keep them intact.
-        Your response should ONLY include the rephrased content with HTML tags preserved.
-        
-        CONTENT:
-        ${content}`;
-
-        result = await aiProvider.generateContent(prompt);
-        return NextResponse.json({
-          result: processModelResponse(result.text),
-        });
-
-      case "summarizeContent":
-        prompt = `Summarize the following content into a concise version that captures the main points.
-        Keep the summary to about 1/3 of the original length.
-        Preserve any HTML formatting if present.
-        Focus on the most important information and key takeaways.
-        
-        CONTENT:
-        ${content}`;
-
-        result = await aiProvider.generateContent(prompt);
-        return NextResponse.json({
-          result: processModelResponse(result.text),
-        });
-
-      case "expandContent":
-        prompt = `Expand and enrich the following content with additional relevant details, examples, or context.
-        Make the content approximately twice as long while maintaining the original tone and style.
-        Keep the same focus and intent of the original content.
-        Preserve any HTML formatting if present.
-        
-        CONTENT:
-        ${content}`;
-
-        result = await aiProvider.generateContent(prompt);
-        return NextResponse.json({
-          result: processModelResponse(result.text),
-        });
-
-      case "translateContent":
-        const { targetLanguage } = requestData;
-        if (!targetLanguage) {
-          return new NextResponse("Target language is required", {
-            status: 400,
-          });
-        }
-
-        prompt = `Translate the following content into ${targetLanguage} while preserving all HTML formatting.
-        Maintain the same tone and style as much as possible.
-        Preserve ALL HTML tags exactly as they appear in the original.
-        
-        CONTENT:
-        ${content}`;
-
-        result = await aiProvider.generateContent(prompt);
-        return NextResponse.json({
-          result: processModelResponse(result.text),
-        });
-
-      case "analyzeSentiment":
-        prompt = `Analyze the sentiment of the following content.
-        Provide a brief analysis including:
-        - Overall sentiment (positive, negative, or neutral)
-        - Emotional tone (e.g., enthusiastic, angry, professional, etc.)
-        - Key emotional indicators from the text
-        Format the response as JSON with the following structure:
-        {
-          "sentiment": "positive|negative|neutral",
-          "tone": "description of tone",
-          "indicators": ["key phrase 1", "key phrase 2"],
-          "summary": "brief one-sentence summary of sentiment analysis"
-        }
-        
-        CONTENT:
-        ${content}`;
-
-        result = await aiProvider.generateContent(prompt);
-        return NextResponse.json({
-          result: processModelResponse(result.text),
-        });
-
-      case "extractKeyPoints":
-        prompt = `Extract the most important key points from the following content.
-        Format the response as a bulleted list of 3-7 key points.
-        Keep each point concise and focused on the core ideas.
-        Use HTML formatting for the list (<ul> and <li> tags).
-        
-        CONTENT:
-        ${content}`;
-
-        result = await aiProvider.generateContent(prompt);
-        return NextResponse.json({
-          result: processModelResponse(result.text),
-        });
-
-      case "fixGrammarAndSpelling":
-        prompt = `Fix any grammar, spelling, and punctuation errors in the following content.
-        Preserve the original meaning, style, and formatting completely.
-        Only make corrections to errors - do not rewrite or rephrase the content otherwise.
-        Preserve ALL HTML formatting if present.
-        
-        CONTENT:
-        ${content}`;
-
-        result = await aiProvider.generateContent(prompt);
-        return NextResponse.json({
-          result: processModelResponse(result.text),
-        });
-
-      case "customPrompt":
-        const { userPrompt } = requestData;
-        if (!userPrompt) {
-          return new NextResponse("Custom prompt is required", {
-            status: 400,
-          });
-        }
-
-        // Count words in user prompt
-        const wordCount = userPrompt.trim().split(/\s+/).length;
-        if (wordCount > 50) {
-          return new NextResponse(
-            JSON.stringify({
-              error: "Word limit exceeded",
-              message: "Custom prompts must be 50 words or less.",
-              currentWordCount: wordCount,
-            }),
-            {
-              status: 400,
-              headers: { "Content-Type": "application/json" },
-            }
-          );
-        }
-
-        prompt = `${userPrompt}
-        
-        CONTENT:
-        ${content}
-        
-        IMPORTANT: Format your response in HTML, not Markdown. Preserve all HTML formatting from the original content.
-        If there are mathematical expressions, ensure they are properly formatted in HTML using appropriate tags.
-        Never use Markdown formatting in your response.`;
-
-        result = await aiProvider.generateContent(prompt);
-        return NextResponse.json({
-          result: processModelResponse(result.text),
-        });
-
-      default:
-        return new NextResponse("Invalid action", { status: 400 });
-    }
-  } catch (error) {
-    console.error("[AI_ERROR]", error);
-    return new NextResponse("Internal error", { status: 500 });
+    const credits = await spendCredit(user);
+    return NextResponse.json({ result, credits });
+  } catch (e) {
+    if (e instanceof HttpError) return error(e.status, e.message);
+    console.error("[ai] error", e);
+    const status = (e as { status?: number }).status;
+    if (status === 401) return error(503, "The AI provider rejected the API key. Check GROQ_API_KEY.");
+    if (status === 429) return error(429, "The AI provider is busy right now. Try again in a few seconds.");
+    return error(500, "The AI request failed. Please try again.");
   }
 }

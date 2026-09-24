@@ -1,36 +1,36 @@
 import { NextResponse } from "next/server";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
-import { createPayPalOrder, CreditPackage } from "@/lib/paypal";
+import { CREDIT_PACKAGES, type CreditPackage } from "@/lib/credits";
+import { createOrder, paypalConfigured } from "@/lib/paypal";
+import { getAdminDb } from "@/lib/firebase/admin";
+import { HttpError, requireUser } from "@/lib/firebase/server";
+import { siteConfig } from "@/lib/site";
+
+export const runtime = "nodejs";
 
 export async function POST(req: Request) {
   try {
-    const session = await getServerSession(authOptions);
-
-    if (!session?.user) {
-      return new NextResponse("Unauthorized", { status: 401 });
+    const user = await requireUser(req);
+    const { packageType } = (await req.json().catch(() => ({}))) as { packageType?: string };
+    if (!packageType || !(packageType in CREDIT_PACKAGES)) {
+      return NextResponse.json({ error: "Choose a credit package." }, { status: 400 });
     }
-
-    const { packageType } = await req.json();
-
-    if (!packageType || !["SMALL", "MEDIUM", "LARGE"].includes(packageType)) {
-      return new NextResponse("Invalid package type", { status: 400 });
+    if (!paypalConfigured() || !getAdminDb()) {
+      return NextResponse.json(
+        { error: "Purchasing isn't set up on this deployment yet." },
+        { status: 503 }
+      );
     }
-
-    const baseUrl = process.env.NEXTAUTH_URL || "http://localhost:3000";
-    const successUrl = `${baseUrl}/dashboard/payment/success`;
-    const cancelUrl = `${baseUrl}/dashboard/payment/cancelled`;
-
-    const paypalOrder = await createPayPalOrder(
-      session.user.id,
+    const origin = req.headers.get("origin") ?? siteConfig.url;
+    const order = await createOrder(
+      user.uid,
       packageType as CreditPackage,
-      successUrl,
-      cancelUrl
+      `${origin}/dashboard/payment/success`,
+      `${origin}/dashboard/payment/cancelled`
     );
-
-    return NextResponse.json(paypalOrder);
-  } catch (error) {
-    console.error("[PAYMENT_ERROR]", error);
-    return new NextResponse("Internal error", { status: 500 });
+    return NextResponse.json(order);
+  } catch (e) {
+    if (e instanceof HttpError) return NextResponse.json({ error: e.message }, { status: e.status });
+    console.error("[payments/create]", e);
+    return NextResponse.json({ error: "Couldn't start checkout." }, { status: 500 });
   }
 }
