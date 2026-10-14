@@ -21,12 +21,7 @@ export async function POST(req: Request) {
       );
     }
     const origin = req.headers.get("origin") ?? siteConfig.url;
-    const order = await createOrder(
-      user.uid,
-      packageType as CreditPackage,
-      `${origin}/dashboard/payment/success`,
-      `${origin}/dashboard/payment/cancelled`
-    );
+    const order = await createOrder(user.uid, packageType as CreditPackage, origin);
     return NextResponse.json(order);
   } catch (e) {
     if (e instanceof HttpError) return NextResponse.json({ error: e.message }, { status: e.status });

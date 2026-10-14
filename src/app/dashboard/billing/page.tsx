@@ -2,14 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { collection, onSnapshot, orderBy, query, Timestamp } from "firebase/firestore";
-import { Receipt, Sparkles } from "lucide-react";
-import { toast } from "sonner";
+import { AlertTriangle, Receipt, Sparkles } from "lucide-react";
 import { useWorkspace } from "@/providers/workspace-provider";
-import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
+import { LoadingDots } from "@/components/ui/loading-dots";
+import { usePayPalCheckout } from "@/components/billing/use-paypal-checkout";
 import { CharacterMark } from "@/components/ui/marks";
 import { getDb } from "@/lib/firebase/db";
-import { authedFetch } from "@/lib/firebase/auth";
 import { CREDIT_PACKAGES, type CreditPackage } from "@/lib/credits";
 import { cn, formatDate } from "@/lib/utils";
 import type { Payment } from "@/lib/types";
@@ -17,7 +16,7 @@ import type { Payment } from "@/lib/types";
 export default function BillingPage() {
   const { credits, user } = useWorkspace();
   const [payments, setPayments] = useState<Payment[] | null>(null);
-  const [buying, setBuying] = useState<CreditPackage | null>(null);
+  const paypal = usePayPalCheckout();
 
   useEffect(() => {
     const q = query(collection(getDb(), "users", user.uid, "payments"), orderBy("createdAt", "desc"));
@@ -39,22 +38,6 @@ export default function BillingPage() {
       () => setPayments([])
     );
   }, [user.uid]);
-
-  async function buy(pkg: CreditPackage) {
-    setBuying(pkg);
-    try {
-      const res = await authedFetch("/api/payments/create-checkout", {
-        method: "POST",
-        body: JSON.stringify({ packageType: pkg }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error ?? "Checkout failed");
-      window.location.href = data.approveUrl;
-    } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Checkout failed");
-      setBuying(null);
-    }
-  }
 
   const used = Math.max(0, 50 + (payments ?? []).reduce((s, p) => s + p.credits, 0) - (credits ?? 50));
 
@@ -101,19 +84,51 @@ export default function BillingPage() {
               <p className={cn("mt-1 text-sm", featured ? "text-black/70" : "text-body")}>
                 {p.credits.toLocaleString()} credits · ${(p.amount / p.credits).toFixed(2)} each
               </p>
-              <Button
-                variant={featured ? "white" : "primary"}
-                className="mt-6"
-                disabled={!!buying}
-                onClick={() => buy(key)}
-              >
-                {buying === key && <Spinner />}
-                Buy with PayPal
-              </Button>
+              <div className="mt-6 min-h-[44px]">
+                {paypal.status === "ready" ? (
+                  <div
+                    className={cn(
+                      "rounded-lg transition-opacity",
+                      (paypal.capturing || (paypal.pending && paypal.pending !== key)) && "pointer-events-none opacity-50"
+                    )}
+                  >
+                    <paypal-button
+                      type="pay"
+                      className="block w-full"
+                      onClick={() => paypal.checkout(key)}
+                    />
+                  </div>
+                ) : paypal.status === "loading" ? (
+                  <div className="flex h-11 items-center justify-center rounded-lg bg-black/[0.05] text-ink/40">
+                    <LoadingDots />
+                  </div>
+                ) : (
+                  <div className="flex h-11 items-center justify-center rounded-lg bg-black/[0.05] text-sm text-ink/45">
+                    Unavailable
+                  </div>
+                )}
+              </div>
             </div>
           );
         })}
       </div>
+
+      {paypal.capturing && (
+        <div className="mt-4 flex items-center gap-2 rounded-lg bg-primary-tint px-4 py-3 text-sm font-medium text-primary">
+          <Spinner className="size-3.5" /> Confirming your payment and adding credits…
+        </div>
+      )}
+      {(paypal.status === "unavailable" || paypal.status === "error") && (
+        <div className="mt-4 flex items-start gap-2 rounded-lg bg-danger-tint px-4 py-3 text-sm text-danger">
+          <AlertTriangle className="mt-0.5 size-4 shrink-0" />
+          {paypal.status === "unavailable"
+            ? "Purchasing isn't set up on this deployment yet."
+            : "PayPal couldn't load. Disable ad-blockers for this site or try again later."}
+        </div>
+      )}
+      <p className="mt-3 text-caption text-ink/40">
+        Payments are processed securely by PayPal. You can pay with a PayPal account or a card.
+      </p>
 
       <h2 id="history" className="mt-14 scroll-mt-24 text-heading-sm font-semibold">
         History

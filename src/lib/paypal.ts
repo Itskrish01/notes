@@ -1,10 +1,21 @@
 import "server-only";
 import { CREDIT_PACKAGES, type CreditPackage } from "./credits";
 
+/** "production" for live payments, "sandbox" for testing (PAYPAL_ENV=sandbox). */
+export function paypalEnvironment(): "production" | "sandbox" {
+  const env = (process.env.PAYPAL_ENV ?? (process.env.NODE_ENV === "production" ? "live" : "sandbox"))
+    .trim()
+    .toLowerCase();
+  return env === "live" || env === "production" ? "production" : "sandbox";
+}
+
 const PAYPAL_API =
-  (process.env.PAYPAL_ENV ?? (process.env.NODE_ENV === "production" ? "live" : "sandbox")) === "live"
-    ? "https://api-m.paypal.com"
-    : "https://api-m.sandbox.paypal.com";
+  paypalEnvironment() === "production" ? "https://api-m.paypal.com" : "https://api-m.sandbox.paypal.com";
+
+/** Public, browser-safe identifier used to initialise the PayPal Web SDK. */
+export function paypalClientId() {
+  return process.env.PAYPAL_CLIENT_ID?.trim() ?? "";
+}
 
 export function paypalConfigured() {
   return !!(process.env.PAYPAL_CLIENT_ID && process.env.PAYPAL_CLIENT_SECRET);
@@ -35,17 +46,22 @@ interface PayPalOrder {
   purchase_units?: { custom_id?: string; payments?: { captures?: { custom_id?: string }[] } }[];
 }
 
-export async function createOrder(
-  uid: string,
-  pkg: CreditPackage,
-  returnUrl: string,
-  cancelUrl: string
-) {
+/**
+ * Creates an order for the PayPal Web SDK v6 one-time payment flow. The SDK
+ * opens checkout in a popup/modal and calls back with the order id, so no
+ * approval link is needed.
+ */
+export async function createOrder(uid: string, pkg: CreditPackage, origin: string) {
   const { credits, amount } = CREDIT_PACKAGES[pkg];
   const token = await accessToken();
   const res = await fetch(`${PAYPAL_API}/v2/checkout/orders`, {
     method: "POST",
-    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+      "PayPal-Request-Id": crypto.randomUUID(),
+      Prefer: "return=minimal",
+    },
     body: JSON.stringify({
       intent: "CAPTURE",
       purchase_units: [
@@ -55,21 +71,26 @@ export async function createOrder(
           custom_id: JSON.stringify({ uid, pkg }),
         },
       ],
-      application_context: {
-        brand_name: "Notes AI",
-        user_action: "PAY_NOW",
-        shipping_preference: "NO_SHIPPING",
-        return_url: returnUrl,
-        cancel_url: cancelUrl,
+      payment_source: {
+        paypal: {
+          experience_context: {
+            brand_name: "Notes AI",
+            user_action: "PAY_NOW",
+            shipping_preference: "NO_SHIPPING",
+            return_url: `${origin}/dashboard/billing`,
+            cancel_url: `${origin}/dashboard/billing`,
+          },
+        },
       },
     }),
     cache: "no-store",
   });
   const data = (await res.json()) as PayPalOrder;
-  if (!res.ok) throw new Error(`PayPal order failed (${res.status})`);
-  const approve = data.links?.find((l) => l.rel === "approve")?.href;
-  if (!approve) throw new Error("PayPal did not return an approval link");
-  return { id: data.id, approveUrl: approve };
+  if (!res.ok || !data.id) {
+    console.error("[paypal] create order failed", res.status, JSON.stringify(data).slice(0, 500));
+    throw new Error(`PayPal order failed (${res.status})`);
+  }
+  return { orderId: data.id };
 }
 
 /** Captures (or re-reads an already captured) order and returns who paid for what. */
