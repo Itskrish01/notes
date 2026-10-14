@@ -1,14 +1,14 @@
 import { cn } from "@/lib/utils";
 
-/** The single word of colour in a headline. */
+/** The quieter half of a headline — set in grey against the black. */
 export function BlueWord({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <span className={cn("text-primary", className)}>{children}</span>;
+  return <span className={cn("text-muted", className)}>{children}</span>;
 }
 
 const DOTS = {
   blue: "bg-cobalt",
-  green: "bg-mint",
-  red: "bg-coral",
+  green: "bg-ink",
+  red: "bg-muted",
   orange: "bg-amber",
   royal: "bg-royal",
 } as const;
@@ -31,11 +31,11 @@ export function MiniAvatar({
   className?: string;
 }) {
   const bg = {
-    blue: "bg-cobalt/15 text-cobalt",
-    green: "bg-mint/15 text-[#0f9d24]",
-    red: "bg-coral/15 text-coral",
-    orange: "bg-amber/20 text-[#c46a12]",
-    royal: "bg-royal/12 text-royal",
+    blue: "bg-fog text-body",
+    green: "bg-line text-ink",
+    red: "bg-line-strong/70 text-ink",
+    orange: "bg-fog text-ink",
+    royal: "bg-ink text-canvas",
   }[tone];
   return (
     <span
@@ -59,14 +59,14 @@ export function IconTile({
 }) {
   const style = {
     royal: "bg-primary-tint text-primary",
-    green: "bg-mint/15 text-[#0f9d24]",
+    green: "bg-ink text-canvas",
     red: "bg-danger-tint text-danger",
-    orange: "bg-amber/20 text-[#c46a12]",
+    orange: "bg-amber/20 text-ink",
   }[tone];
   return (
     <span
       className={cn(
-        "grid size-14 place-items-center rounded-2xl border border-line shadow-card [&_svg]:size-6",
+        "grid size-14 place-items-center rounded-2xl border border-line [&_svg]:size-6",
         style,
         className
       )}

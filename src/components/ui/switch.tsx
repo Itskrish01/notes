@@ -31,7 +31,7 @@ export function Switch({
     >
       <span
         className={cn(
-          "absolute size-4 rounded-full bg-white shadow-sm transition-transform duration-200",
+          "absolute size-4 rounded-full bg-white transition-transform duration-200",
           checked ? "translate-x-[18px]" : "translate-x-[2px]"
         )}
       />

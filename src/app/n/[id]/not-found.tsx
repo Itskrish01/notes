@@ -7,10 +7,6 @@ import { IconTile } from "@/components/ui/marks";
 export default function PublicNoteNotFound() {
   return (
     <main className="relative flex min-h-dvh flex-col bg-canvas">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-[radial-gradient(60%_60%_at_50%_0%,var(--wash),transparent)]"
-      />
       <header className="relative flex h-16 items-center px-5 sm:px-8">
         <Logo />
       </header>

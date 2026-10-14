@@ -80,7 +80,7 @@ const SlashMenu = forwardRef<MenuHandle, SuggestionProps<SlashItem, SlashItem>>(
   return (
     <div
       ref={listRef}
-      className="thin-scrollbar z-50 max-h-[320px] w-[280px] overflow-y-auto rounded-2xl border border-line bg-surface p-1.5 text-ink shadow-float animate-in fade-in-0 zoom-in-95"
+      className="thin-scrollbar z-50 max-h-[320px] w-[280px] overflow-y-auto rounded-2xl border border-line bg-surface p-1.5 text-ink animate-in fade-in-0 zoom-in-95"
     >
       {props.items.length === 0 ? (
         <p className="px-2 py-2 text-sm text-muted">No results</p>
@@ -102,7 +102,7 @@ const SlashMenu = forwardRef<MenuHandle, SuggestionProps<SlashItem, SlashItem>>(
               >
                 <span
                   className={cn(
-                    "grid size-9 shrink-0 place-items-center rounded-xl border border-line bg-surface shadow-sm",
+                    "grid size-9 shrink-0 place-items-center rounded-xl border border-line bg-surface",
                     item.title === "Ask AI" && "border-transparent bg-primary-tint text-primary"
                   )}
                 >

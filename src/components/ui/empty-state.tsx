@@ -17,13 +17,13 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "relative flex flex-col items-center overflow-hidden rounded-3xl border border-line bg-surface px-6 py-16 text-center shadow-sm",
+        "relative flex flex-col items-center overflow-hidden rounded-3xl border border-line bg-surface px-6 py-16 text-center",
         className
       )}
     >
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-wash to-transparent" />
       {icon && (
-        <span className="relative grid size-12 place-items-center rounded-2xl border border-line bg-surface text-primary shadow-card [&_svg]:size-5">
+        <span className="relative grid size-12 place-items-center rounded-2xl border border-line bg-surface text-primary [&_svg]:size-5">
           {icon}
         </span>
       )}

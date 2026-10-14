@@ -13,7 +13,7 @@ import {
   Search,
   Sparkles,
   SpellCheck,
-  Star,
+  Pin,
 } from "lucide-react";
 import { LogoMark } from "@/components/ui/logo";
 import { MiniAvatar, StatusDot, type DotTone } from "@/components/ui/marks";
@@ -103,7 +103,7 @@ function AICard({ className }: { className?: string }) {
   const done = typed.length >= demo.out.length;
 
   return (
-    <div className={cn("w-[300px] rounded-2xl border border-line bg-surface p-3 shadow-float", className)}>
+    <div className={cn("w-[300px] rounded-2xl border border-line bg-surface p-3", className)}>
       <div className="flex items-center justify-between px-1">
         <p className="flex items-center gap-1.5 text-[13px] font-semibold text-ink">
           <Sparkles className="size-3.5 text-primary" /> AI co-writer
@@ -143,7 +143,7 @@ function AICard({ className }: { className?: string }) {
 function CommandCard({ className }: { className?: string }) {
   const typed = useTypewriter("q4 memo", 110);
   return (
-    <div className={cn("w-[250px] rounded-2xl border border-line bg-surface p-2 shadow-float", className)}>
+    <div className={cn("w-[250px] rounded-2xl border border-line bg-surface p-2", className)}>
       <div className="flex items-center gap-2 rounded-xl bg-fog px-2.5 py-2 text-[12.5px]">
         <Search className="size-3.5 text-muted" />
         <span className="text-text">
@@ -154,7 +154,7 @@ function CommandCard({ className }: { className?: string }) {
       </div>
       <div className="mt-1.5 flex items-center gap-2 rounded-xl bg-primary-tint px-2.5 py-2 text-[12.5px] font-medium text-primary">
         <FileText className="size-3.5" /> Q4 product memo
-        <Star className="ml-auto size-3 fill-amber text-amber" />
+        <Pin className="ml-auto size-3 fill-current text-ink" />
       </div>
       <div className="flex items-center gap-2 px-2.5 py-2 text-[12.5px] text-body">
         <Command className="size-3.5 text-muted" /> New note in #product
@@ -165,8 +165,8 @@ function CommandCard({ className }: { className?: string }) {
 
 function SavedToast({ className }: { className?: string }) {
   return (
-    <div className={cn("flex items-center gap-2.5 rounded-full border border-line bg-surface py-1.5 pl-1.5 pr-4 shadow-float", className)}>
-      <span className="grid size-6 place-items-center rounded-full bg-mint/15 text-[#0f9d24]">
+    <div className={cn("flex items-center gap-2.5 rounded-full border border-line bg-surface py-1.5 pl-1.5 pr-4", className)}>
+      <span className="grid size-6 place-items-center rounded-full bg-ink text-canvas">
         <Check className="size-3.5" strokeWidth={3} />
       </span>
       <span className="text-[12.5px] font-medium text-ink">Saved · synced to 3 devices</span>
@@ -178,16 +178,13 @@ function SavedToast({ className }: { className?: string }) {
 export function HeroStage() {
   return (
     <div className="relative mx-auto max-w-[1160px]">
-      {/* glow */}
-      <div aria-hidden className="pointer-events-none absolute -inset-x-10 -top-10 bottom-0 rounded-[64px] bg-[radial-gradient(60%_60%_at_50%_30%,rgba(20,90,255,0.18),transparent)]" />
-
-      <div className="relative overflow-hidden rounded-[22px] border border-white/70 bg-white/60 p-2 shadow-mock backdrop-blur-xl dark:border-white/10 dark:bg-white/5 sm:rounded-[28px] sm:p-2.5">
-        <div className="overflow-hidden rounded-[16px] border border-line bg-canvas sm:rounded-[20px]">
+      <div className="relative overflow-hidden rounded-[18px] border border-line bg-surface p-1.5 sm:rounded-[28px] sm:p-2">
+        <div className="overflow-hidden rounded-[13px] border border-line bg-canvas sm:rounded-[20px]">
           {/* window bar */}
           <div className="flex h-10 items-center gap-2 border-b border-line bg-surface px-4">
-            <span className="size-2.5 rounded-full bg-[#ff5f57]" />
-            <span className="size-2.5 rounded-full bg-[#febc2e]" />
-            <span className="size-2.5 rounded-full bg-[#28c840]" />
+            <span className="size-2.5 rounded-full bg-line-strong" />
+            <span className="size-2.5 rounded-full bg-line-strong" />
+            <span className="size-2.5 rounded-full bg-line-strong" />
             <div className="mx-auto hidden h-6 items-center gap-1.5 rounded-full bg-fog px-3 font-mono text-[11px] text-muted sm:flex">
               <Globe2 className="size-3" /> n0tez.vercel.app/dashboard
             </div>
@@ -205,7 +202,7 @@ export function HeroStage() {
               </div>
               {[
                 { l: "All notes", i: Home, c: 24, a: true },
-                { l: "Favorites", i: Star, c: 6 },
+                { l: "Pinned", i: Pin, c: 6 },
                 { l: "Published", i: Globe2, c: 3 },
               ].map(({ l, i: Icon, c, a }) => (
                 <div key={l} className={cn("flex items-center gap-2 rounded-full px-2.5 py-1.5", a ? "bg-primary-tint font-medium text-primary" : "text-body")}>
@@ -255,10 +252,10 @@ export function HeroStage() {
                     </div>
                     <div className="space-y-2">
                       {col.notes.map((n) => (
-                        <div key={n.title} className="rounded-lg border border-line bg-surface px-3 py-2.5 shadow-sm">
+                        <div key={n.title} className="rounded-lg border border-line bg-surface px-3 py-2.5">
                           <div className="flex items-start gap-1.5">
                             <p className="text-[12.5px] font-medium leading-snug text-ink">{n.title}</p>
-                            {n.star && <Star className="ml-auto mt-0.5 size-3 shrink-0 fill-amber text-amber" />}
+                            {n.star && <Pin className="ml-auto mt-0.5 size-3 shrink-0 fill-current text-ink" />}
                           </div>
                           <span className={cn("mt-2 rounded-full px-2 py-px text-[11px]", n.tagTone)}>{n.tag}</span>
                           <div className="mt-2 flex items-center justify-between">
@@ -280,9 +277,6 @@ export function HeroStage() {
       <AICard className="absolute -right-6 top-[150px] hidden animate-float lg:block xl:-right-16" />
       <CommandCard className="absolute -bottom-8 -left-10 hidden animate-float [animation-delay:-3s] lg:block xl:-left-16" />
       <SavedToast className="absolute -top-5 left-1/2 hidden -translate-x-1/2 animate-pop sm:flex" />
-      <div className="mt-4 flex justify-center lg:hidden">
-        <AICard />
-      </div>
     </div>
   );
 }

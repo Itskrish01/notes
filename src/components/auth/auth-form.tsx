@@ -110,7 +110,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
 
   return (
     <div className="animate-rise text-center">
-      <LogoMark className="mx-auto size-11 shadow-glow" />
+      <LogoMark className="mx-auto size-11" />
       <h1 className="mt-6 text-heading font-semibold text-ink">
         {isLogin ? "Welcome back" : "Think it. Write it."}
       </h1>

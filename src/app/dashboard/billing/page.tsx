@@ -53,9 +53,9 @@ export default function BillingPage() {
       />
 
       <div className="mt-8 grid gap-3 md:grid-cols-3">
-        <div className="relative overflow-hidden rounded-[28px] bg-[linear-gradient(180deg,#145aff_0%,#6d97ff_100%)] p-7 text-white shadow-glow md:col-span-2 dark:bg-[linear-gradient(180deg,#1d4fd8_0%,#0b1235_100%)]">
+        <div className="relative overflow-hidden rounded-[28px] bg-midnight p-7 text-white md:col-span-2 dark:border dark:border-line dark:bg-surface">
           <p className="flex items-center gap-2 text-sm font-medium text-white/80">
-            <span className="size-1.5 rounded-full bg-mint" /> Available credits
+            <span className="size-1.5 rounded-full bg-white" /> Available credits
           </p>
           <p className="mt-4 text-[72px] font-semibold tabular-nums leading-none tracking-[-0.05em]">{credits ?? "—"}</p>
           <div className="mt-6 h-1.5 overflow-hidden rounded-full bg-white/20">
@@ -66,7 +66,7 @@ export default function BillingPage() {
           </p>
         </div>
         <div className="grid gap-3">
-          <div className="rounded-3xl border border-line bg-surface p-5 shadow-sm">
+          <div className="rounded-3xl border border-line bg-surface p-5">
             <p className="text-sm text-muted">Actions used so far</p>
             <p className="mt-1 text-[32px] font-semibold tabular-nums tracking-[-0.04em] text-ink">{used}</p>
           </div>
@@ -87,7 +87,7 @@ export default function BillingPage() {
               key={key}
               className={cn(
                 "flex flex-col rounded-3xl border bg-surface p-6",
-                featured ? "border-primary shadow-glow" : "border-line shadow-sm"
+                featured ? "border-primary" : "border-line"
               )}
             >
               <div className="flex items-center justify-between">
@@ -155,7 +155,7 @@ export default function BillingPage() {
       <h2 id="history" className="mt-14 scroll-mt-24 text-heading-sm font-semibold text-ink">
         History
       </h2>
-      <div className="mt-4 overflow-hidden rounded-3xl border border-line bg-surface shadow-sm">
+      <div className="mt-4 overflow-hidden rounded-3xl border border-line bg-surface">
         {payments === null ? (
           <div className="grid place-items-center py-12 text-muted">
             <Spinner />
@@ -181,7 +181,7 @@ export default function BillingPage() {
                   <td className="px-4 py-3 font-mono">+{p.credits.toLocaleString()}</td>
                   <td className="px-4 py-3 font-mono">${p.amount.toFixed(2)}</td>
                   <td className="px-5 py-3 text-right">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-mint/12 px-2 py-0.5 text-caption font-medium capitalize text-[#0f9d24]">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-mint/12 px-2 py-0.5 text-caption font-medium capitalize text-success">
                       <span className="size-1.5 rounded-full bg-mint" />
                       {p.status}
                     </span>

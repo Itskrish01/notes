@@ -43,13 +43,8 @@ export default async function PublicNotePage({ params }: Props) {
           </Button>
         </nav>
       </header>
-
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-[radial-gradient(60%_60%_at_50%_0%,var(--wash),transparent)]"
-      />
       <main className="mx-auto max-w-[720px] px-6 pb-16 pt-14 sm:px-10 sm:pt-20">
-        <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-[13px] font-medium text-ink shadow-sm">
+        <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-[13px] font-medium text-ink">
           <StatusDot tone="green" /> Published note
         </p>
         <h1 className="mt-5 text-[36px] font-semibold leading-[1.1] tracking-[-0.035em] text-balance text-ink sm:text-[48px]">
@@ -82,10 +77,10 @@ export default async function PublicNotePage({ params }: Props) {
       </main>
 
       <section className="px-4 pb-8 sm:px-6">
-        <div className="relative mx-auto flex max-w-[1080px] flex-col gap-6 overflow-hidden rounded-[32px] bg-[linear-gradient(180deg,#145aff_0%,#6d97ff_100%)] p-8 text-white sm:rounded-[40px] sm:p-12 md:flex-row md:items-center md:justify-between dark:bg-[linear-gradient(180deg,#1d4fd8_0%,#0b1235_100%)]">
+        <div className="relative mx-auto flex max-w-[1080px] flex-col gap-6 overflow-hidden rounded-[32px] bg-midnight p-8 text-white sm:rounded-[40px] sm:p-12 md:flex-row md:items-center md:justify-between dark:border dark:border-line dark:bg-surface">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-white/30 px-3 py-1 text-[13px] font-medium">
-              <span className="size-1.5 rounded-full bg-mint" /> Free forever
+              <span className="size-1.5 rounded-full bg-white" /> Free forever
             </p>
             <p className="mt-5 text-display-sm font-semibold">Written with Notes AI.</p>
             <p className="mt-3 max-w-md text-[18px] leading-[1.56] text-white/80">
