@@ -18,7 +18,7 @@ export function PageHeader({
     <div className={cn("flex flex-wrap items-end justify-between gap-4", className)}>
       <div className="min-w-0">
         {icon && (
-          <span className="mb-4 grid size-11 place-items-center rounded-2xl border border-line bg-surface text-primary shadow-card [&_svg]:size-5">
+          <span className="mb-4 grid size-11 place-items-center rounded-2xl border border-line bg-surface text-primary [&_svg]:size-5">
             {icon}
           </span>
         )}

@@ -39,7 +39,7 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section className="grid gap-4 rounded-3xl border border-line bg-surface p-6 shadow-sm sm:p-8 md:grid-cols-[220px_1fr] md:gap-10">
+    <section className="grid gap-4 rounded-3xl border border-line bg-surface p-6 sm:p-8 md:grid-cols-[220px_1fr] md:gap-10">
       <div>
         <h2 className="text-[16px] font-semibold text-ink">{title}</h2>
         {description && <p className="mt-1 text-sm leading-relaxed text-body">{description}</p>}
@@ -156,7 +156,7 @@ export default function SettingsPage() {
     <div className="mx-auto max-w-[900px] px-4 pb-24 pt-8 sm:px-10 lg:pt-14">
       <PageHeader icon={<Settings />} title="Settings" description="Your profile, appearance, security and data." />
 
-      <div className="mt-8 flex flex-col gap-5 rounded-3xl bg-[linear-gradient(180deg,var(--wash),var(--surface))] p-6 shadow-card sm:flex-row sm:items-center">
+      <div className="mt-8 flex flex-col gap-5 rounded-3xl bg-fog p-6 sm:flex-row sm:items-center">
         <Avatar name={user.displayName || user.email} photo={user.photoURL} className="size-14 text-lg ring-4 ring-surface" />
         <div className="min-w-0 flex-1">
           <p className="truncate text-heading-sm font-semibold text-ink">{user.displayName || "Unnamed writer"}</p>
@@ -165,11 +165,11 @@ export default function SettingsPage() {
           </p>
         </div>
         <div className="flex gap-2">
-          <div className="rounded-2xl border border-line bg-surface px-4 py-2.5 shadow-sm">
+          <div className="rounded-2xl border border-line bg-surface px-4 py-2.5">
             <p className="font-mono text-[22px] font-medium leading-none tracking-[-0.04em] text-ink">{notes.length}</p>
             <p className="mt-1.5 text-caption text-muted">notes</p>
           </div>
-          <div className="rounded-2xl border border-line bg-surface px-4 py-2.5 shadow-sm">
+          <div className="rounded-2xl border border-line bg-surface px-4 py-2.5">
             <p className="font-mono text-[22px] font-medium leading-none tracking-[-0.04em] text-primary">{credits ?? "—"}</p>
             <p className="mt-1.5 text-caption text-muted">credits</p>
           </div>
@@ -195,7 +195,7 @@ export default function SettingsPage() {
           </form>
         </Section>
 
-        <Section title="Appearance" description="A calm canvas by day, deep navy by night.">
+        <Section title="Appearance" description="Crisp white by day, true black by night.">
           <ThemeSegmented />
         </Section>
 

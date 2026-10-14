@@ -10,8 +10,8 @@ import {
   Globe2,
   MoreHorizontal,
   Share2,
-  Star,
-  StarOff,
+  Pin,
+  PinOff,
   Trash2,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -57,7 +57,7 @@ export function useNoteCommands() {
   return {
     toggleFavorite: (note: Note) => {
       void patchNote(note.id, { isFavorite: !note.isFavorite });
-      toast.success(note.isFavorite ? "Removed from favorites" : "Added to favorites");
+      toast.success(note.isFavorite ? "Note unpinned" : "Note pinned");
     },
     toggleArchive: (note: Note) => {
       void patchNote(note.id, { isArchived: !note.isArchived, ...(note.isArchived ? {} : { isFavorite: false }) });
@@ -111,8 +111,8 @@ export function NoteActionsMenu({
         <DropdownMenuContent align={align} onClick={(e) => e.stopPropagation()}>
           {!note.isArchived && (
             <DropdownMenuItem onSelect={() => cmd.toggleFavorite(note)}>
-              {note.isFavorite ? <StarOff /> : <Star />}
-              {note.isFavorite ? "Remove favorite" : "Add to favorites"}
+              {note.isFavorite ? <PinOff /> : <Pin />}
+              {note.isFavorite ? "Unpin" : "Pin to top"}
             </DropdownMenuItem>
           )}
           {!note.isArchived && (

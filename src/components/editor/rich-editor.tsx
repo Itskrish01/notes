@@ -207,7 +207,7 @@ export function EditorToolbar({
       role="toolbar"
       aria-label="Formatting"
       className={cn(
-        "no-scrollbar flex items-center gap-0.5 overflow-x-auto rounded-full border border-line bg-surface p-1 shadow-sm",
+        "no-scrollbar flex items-center gap-0.5 overflow-x-auto rounded-full border border-line bg-surface p-1",
         className
       )}
     >
@@ -304,7 +304,7 @@ export function SelectionBubble({
       shouldShow={({ editor: e, from, to }) =>
         from !== to && !e.isActive("codeBlock") && !e.isActive("inlineMath") && !e.isActive("blockMath")
       }
-      className="flex items-center gap-0.5 rounded-full border border-line bg-surface p-1 text-ink shadow-float"
+      className="flex items-center gap-0.5 rounded-full border border-line bg-surface p-1 text-ink"
     >
       <button
         onMouseDown={(e) => e.preventDefault()}

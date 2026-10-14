@@ -14,7 +14,7 @@ import {
   Plus,
   Search,
   Settings,
-  Star,
+  Pin,
   Trash2,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -64,7 +64,7 @@ export function Sidebar({ onNavigate, onCollapse }: { onNavigate?: () => void; o
 
   const nav = [
     { href: "/dashboard", label: "All notes", icon: Home, count: counts.all },
-    { href: "/dashboard/favorites", label: "Favorites", icon: Star, count: counts.favorites },
+    { href: "/dashboard/favorites", label: "Pinned", icon: Pin, count: counts.favorites },
     { href: "/dashboard/published", label: "Published", icon: Globe2, count: counts.published },
     { href: "/dashboard/archived", label: "Archive", icon: Archive, count: counts.archived },
   ];
@@ -103,7 +103,7 @@ export function Sidebar({ onNavigate, onCollapse }: { onNavigate?: () => void; o
             openCommand();
             onNavigate?.();
           }}
-          className="flex h-9 w-full items-center gap-2.5 rounded-full border border-line bg-canvas px-3.5 text-sm text-muted shadow-sm transition-colors hover:border-line-strong hover:text-text"
+          className="flex h-9 w-full items-center gap-2.5 rounded-full border border-line bg-canvas px-3.5 text-sm text-muted transition-colors hover:border-line-strong hover:text-text"
         >
           <Search className="size-4" /> Search
           <Kbd className="ml-auto">{isMac() ? "⌘K" : "Ctrl K"}</Kbd>
@@ -135,7 +135,7 @@ export function Sidebar({ onNavigate, onCollapse }: { onNavigate?: () => void; o
 
         {favorites.length > 0 && (
           <>
-            <p className="mb-1 mt-6 px-3 text-caption font-medium text-muted">Favorites</p>
+            <p className="mb-1 mt-6 px-3 text-caption font-medium text-muted">Pinned</p>
             <ul className="space-y-px">
               {favorites.map((n) => {
                 const href = `/dashboard/notes/${n.id}`;

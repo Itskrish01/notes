@@ -16,7 +16,7 @@ export function CreditsCard({ onNavigate }: { onNavigate?: () => void }) {
     <Link
       href="/dashboard/billing"
       onClick={onNavigate}
-      className="block rounded-2xl border border-line bg-canvas p-3.5 shadow-sm transition-[border-color,box-shadow] duration-200 hover:border-primary/40 hover:shadow-glow"
+      className="block rounded-2xl border border-line bg-canvas p-3.5 transition-[border-color,box-shadow] duration-200 hover:border-primary/40"
     >
       <div className="flex items-center gap-1.5 text-caption font-medium text-body">
         <Sparkles className="size-3.5 text-primary" /> AI credits

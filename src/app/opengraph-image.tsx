@@ -46,7 +46,7 @@ export default async function OpengraphImage() {
             <div style={{ display: "flex", fontSize: 76, fontWeight: 600, letterSpacing: -3, lineHeight: 1, marginTop: 40 }}>
               Notes that
             </div>
-            <div style={{ display: "flex", fontSize: 76, fontWeight: 600, letterSpacing: -3, lineHeight: 1.05, color: OG.royal }}>
+            <div style={{ display: "flex", fontSize: 76, fontWeight: 600, letterSpacing: -3, lineHeight: 1.05, color: OG.soft }}>
               write back.
             </div>
           </div>
@@ -78,12 +78,11 @@ export default async function OpengraphImage() {
             right: 72,
             top: 290,
             height: 300,
-            background: "rgba(255,255,255,0.7)",
-            border: "1px solid rgba(255,255,255,0.8)",
+            background: "#ffffff",
+            border: `1px solid ${OG.line}`,
             borderRadius: 28,
             padding: 10,
-            boxShadow: "0 24px 60px -24px rgba(2,5,32,0.35)",
-          }}
+                      }}
         >
           <div style={{ display: "flex", flex: 1, background: OG.canvas, borderRadius: 20, border: `1px solid ${OG.line}`, padding: 22, gap: 14 }}>
             {COLUMNS.map((col) => (
@@ -126,8 +125,7 @@ export default async function OpengraphImage() {
                 border: `1px solid ${OG.line}`,
                 borderRadius: 16,
                 padding: 16,
-                boxShadow: "0 12px 32px -12px rgba(20,90,255,0.35)",
-              }}
+                              }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 16, fontWeight: 600 }}>
                 <OgDot color={OG.royal} size={8} /> AI co-writer

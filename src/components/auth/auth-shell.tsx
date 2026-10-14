@@ -10,10 +10,6 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="grid min-h-dvh bg-canvas lg:grid-cols-[1fr_minmax(0,1.05fr)]">
       <div className="relative flex flex-col">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(70%_60%_at_50%_0%,var(--wash),transparent)]"
-        />
         <header className="relative flex h-16 items-center justify-between px-5 sm:px-8">
           <Logo />
           <Link href="/" className="flex items-center gap-1 text-sm text-muted transition-colors hover:text-primary">
@@ -27,10 +23,10 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
       </div>
 
       <aside className="hidden p-3 lg:block">
-        <div className="sticky top-3 flex h-[calc(100dvh-24px)] flex-col justify-between overflow-hidden rounded-[40px] bg-[linear-gradient(180deg,#145aff_0%,#6d97ff_100%)] p-12 text-white dark:bg-[linear-gradient(180deg,#1d4fd8_0%,#0b1235_100%)]">
+        <div className="sticky top-3 flex h-[calc(100dvh-24px)] flex-col justify-between overflow-hidden rounded-[40px] bg-midnight p-12 text-white dark:border dark:border-line dark:bg-surface">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-white/30 px-3 py-1 text-[13px] font-medium">
-              <span className="size-1.5 rounded-full bg-mint" /> Free forever
+              <span className="size-1.5 rounded-full bg-white" /> Free forever
             </p>
             <h2 className="mt-6 max-w-md text-display-sm font-semibold text-balance">Notes that write back.</h2>
             <ul className="mt-6 space-y-2.5">
@@ -47,7 +43,7 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
 
           <div className="relative mx-auto w-full max-w-[440px]">
             <div className="rounded-3xl border border-white/40 bg-white/20 p-2 backdrop-blur-xl">
-              <div className="rounded-[20px] bg-surface p-5 text-text shadow-float">
+              <div className="rounded-[20px] bg-surface p-5 text-text">
                 <div className="flex items-center gap-2 text-[12px] text-muted">
                   <StatusDot tone="orange" /> Drafting
                   <span className="ml-auto rounded-full bg-fog px-2 py-0.5 font-mono text-[10.5px]">12m</span>

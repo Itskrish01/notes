@@ -116,8 +116,9 @@ function ShellFrame({ children }: { children: React.ReactNode }) {
     <ShellContext.Provider value={ctx}>
       <TooltipProvider>
         <div
+          data-collapsed={collapsed}
           className={cn(
-            "min-h-dvh bg-canvas transition-[grid-template-columns] duration-200 lg:grid",
+            "group/shell min-h-dvh bg-canvas transition-[grid-template-columns] duration-200 lg:grid",
             collapsed ? "lg:grid-cols-[0px_1fr]" : "lg:grid-cols-[264px_1fr]"
           )}
         >
@@ -144,7 +145,7 @@ function ShellFrame({ children }: { children: React.ReactNode }) {
             </button>
             <button
               onClick={() => setCommandOpen(true)}
-              className="flex h-9 flex-1 items-center gap-2 rounded-full border border-line bg-surface px-3.5 text-sm text-muted shadow-sm"
+              className="flex h-9 flex-1 items-center gap-2 rounded-full border border-line bg-surface px-3.5 text-sm text-muted"
             >
               <Search className="size-4" /> Search
             </button>
@@ -162,7 +163,7 @@ function ShellFrame({ children }: { children: React.ReactNode }) {
               <button
                 onClick={toggleSidebar}
                 aria-label="Show sidebar"
-                className="fixed left-3 top-3 z-40 hidden size-9 place-items-center rounded-full border border-line bg-surface text-muted shadow-sm hover:text-primary lg:grid"
+                className="fixed left-3 top-3 z-40 hidden size-9 place-items-center rounded-full border border-line bg-surface text-muted hover:text-primary lg:grid"
               >
                 <ChevronsRight className="size-4" />
               </button>

@@ -20,7 +20,7 @@ export function RotatingWord({ words, interval = 2600, className }: { words: str
           key={w}
           aria-hidden={i !== index}
           className={cn(
-            "col-start-1 row-start-1 self-start text-balance pb-[0.12em] sm:whitespace-nowrap text-primary transition-[transform,opacity,filter] duration-500 ease-out",
+            "col-start-1 row-start-1 self-start text-balance pb-[0.12em] sm:whitespace-nowrap text-muted transition-[transform,opacity,filter] duration-500 ease-out",
             i === index
               ? "translate-y-0 opacity-100 blur-0"
               : i === (index - 1 + words.length) % words.length

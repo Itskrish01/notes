@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { memo } from "react";
-import { FileText, Globe2, Star } from "lucide-react";
+import { Globe2, Pin } from "lucide-react";
 import { NoteActionsMenu } from "./note-actions";
 import { tagColor } from "@/lib/tag-colors";
-import { cn, relativeTime } from "@/lib/utils";
+import { listTimestamp } from "@/lib/note-groups";
+import { cn } from "@/lib/utils";
 import type { Note, Tag } from "@/lib/types";
 
 function highlight(text: string, query: string) {
@@ -25,7 +26,7 @@ function TagPills({ tags, max = 3 }: { tags: Tag[]; max?: number }) {
   return (
     <>
       {tags.slice(0, max).map((t) => (
-        <span key={t.id} className={cn("max-w-[140px] truncate rounded-full px-2 text-[11.5px] leading-[22px]", tagColor(t.id))}>
+        <span key={t.id} className={cn("max-w-[120px] truncate rounded-full px-2 text-[11.5px] leading-[20px]", tagColor(t.id))}>
           {t.name}
         </span>
       ))}
@@ -34,71 +35,106 @@ function TagPills({ tags, max = 3 }: { tags: Tag[]; max?: number }) {
   );
 }
 
-export const NoteCard = memo(function NoteCard({
+function resolveTags(note: Note, tags: Tag[]) {
+  return note.tagIds.map((id) => tags.find((t) => t.id === id)).filter(Boolean) as Tag[];
+}
+
+/** One line in the notes list — title, time and the first line of text. */
+export const NoteRow = memo(function NoteRow({
   note,
   tags,
   query = "",
-  layout = "grid",
+  active = false,
+  compact = false,
 }: {
   note: Note;
   tags: Tag[];
   query?: string;
-  layout?: "grid" | "list";
+  active?: boolean;
+  compact?: boolean;
 }) {
-  const noteTags = note.tagIds.map((id) => tags.find((t) => t.id === id)).filter(Boolean) as Tag[];
+  const noteTags = resolveTags(note, tags);
   const title = note.title || "Untitled";
 
-  if (layout === "list") {
-    return (
-      <div className="group relative flex h-12 items-center gap-3 border-b border-line px-4 text-sm transition-colors duration-150 last:border-b-0 hover:bg-primary-tint/50">
-        <Link href={`/dashboard/notes/${note.id}`} className="absolute inset-0 z-0" aria-label={title} />
-        <FileText className="size-4 shrink-0 text-muted" />
-        <p className={cn("min-w-0 flex-1 truncate font-medium text-ink", !note.title && "text-muted")}>{highlight(title, query)}</p>
-        {note.isFavorite && <Star className="size-3.5 shrink-0 fill-amber text-amber" />}
-        {note.isPublic && <Globe2 className="size-3.5 shrink-0 text-primary" />}
-        <div className="hidden w-56 shrink-0 items-center gap-1 overflow-hidden md:flex">
-          <TagPills tags={noteTags} max={2} />
-        </div>
-        <span className="hidden w-24 shrink-0 text-right font-mono text-[11px] text-muted sm:block">{relativeTime(note.updatedAt)}</span>
-        <NoteActionsMenu note={note} className="relative z-10 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100" />
-      </div>
-    );
-  }
-
   return (
-    <div className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-sm transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-glow">
+    <div
+      className={cn(
+        "group relative flex items-start gap-3 px-4 transition-colors duration-150",
+        compact ? "py-2.5" : "py-3.5",
+        active ? "bg-active" : "hover:bg-hover"
+      )}
+    >
       <Link href={`/dashboard/notes/${note.id}`} className="absolute inset-0 z-0" aria-label={title} />
-
-      <div className="relative m-1.5 mb-0 h-[118px] overflow-hidden rounded-xl bg-[linear-gradient(180deg,var(--wash),var(--canvas))] px-4 pt-4">
-        <p className="line-clamp-5 text-[12.5px] leading-[1.55] text-body">
-          {note.excerpt ? highlight(note.excerpt, query) : <span className="italic text-muted">Nothing written yet…</span>}
-        </p>
-        <div className="absolute right-2 top-2 z-10 flex items-center gap-0.5 rounded-full bg-surface opacity-100 shadow-float sm:opacity-0 sm:group-hover:opacity-100 sm:focus-within:opacity-100 has-[[data-state=open]]:opacity-100">
-          <NoteActionsMenu note={note} className="size-7" />
-        </div>
-      </div>
-
-      <div className="flex flex-1 flex-col p-4">
-        <div className="flex items-start gap-2">
-          <FileText className="mt-0.5 size-4 shrink-0 text-muted" />
-          <h3 className={cn("line-clamp-2 text-[15px] font-semibold leading-snug tracking-[-0.01em] text-ink", !note.title && "text-muted")}>
+      <div className="min-w-0 flex-1">
+        <div className="flex items-center gap-1.5">
+          <p className={cn("truncate font-semibold text-ink", compact ? "text-[14px]" : "text-[15px]", !note.title && "text-muted")}>
             {highlight(title, query)}
-          </h3>
-          <span className="ml-auto flex shrink-0 items-center gap-1 pt-0.5">
-            {note.isPublic && <Globe2 className="size-3.5 text-primary" aria-label="Published" />}
-            {note.isFavorite && <Star className="size-3.5 fill-amber text-amber" aria-label="Favorite" />}
-          </span>
+          </p>
+          {note.isFavorite && <Pin className="size-3 shrink-0 fill-current text-ink" aria-label="Pinned" />}
+          {note.isPublic && <Globe2 className="size-3 shrink-0 text-muted" aria-label="Published" />}
         </div>
-        {noteTags.length > 0 && (
-          <div className="mt-2.5 flex flex-wrap gap-1">
-            <TagPills tags={noteTags} />
+        <p className={cn("mt-0.5 flex min-w-0 gap-2 text-muted", compact ? "text-[12.5px]" : "text-[13.5px]")}>
+          <span className="shrink-0 tabular-nums text-text">{listTimestamp(note.updatedAt)}</span>
+          <span className="truncate">
+            {note.excerpt ? highlight(note.excerpt, query) : "No additional text"}
+          </span>
+        </p>
+        {!compact && noteTags.length > 0 && (
+          <div className="mt-2 flex flex-wrap gap-1 md:hidden">
+            <TagPills tags={noteTags} max={2} />
           </div>
         )}
-        <p className="mt-auto flex items-center gap-2 pt-3.5 text-caption text-muted">
-          <span className="rounded-full bg-fog px-2 py-0.5 font-mono text-[10.5px]">{relativeTime(note.updatedAt)}</span>
-          {note.wordCount > 0 && <span>{note.wordCount.toLocaleString()} words</span>}
-        </p>
       </div>
+      {!compact && (
+        <div className="hidden shrink-0 items-center gap-1 pt-0.5 md:flex">
+          <TagPills tags={noteTags} max={2} />
+        </div>
+      )}
+      {!compact && (
+        <NoteActionsMenu
+          note={note}
+          className="relative z-10 -mr-1 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100 sm:data-[state=open]:opacity-100"
+        />
+      )}
+    </div>
+  );
+});
+
+/** A sheet of paper: title, date and the opening lines of the note. */
+export const NoteCard = memo(function NoteCard({ note, tags, query = "" }: { note: Note; tags: Tag[]; query?: string }) {
+  const noteTags = resolveTags(note, tags);
+  const title = note.title || "Untitled";
+
+  return (
+    <div className="group relative flex aspect-[4/5] flex-col overflow-hidden rounded-xl border border-line bg-surface p-4 transition-colors duration-200 hover:border-ink/40 sm:p-5">
+      <Link href={`/dashboard/notes/${note.id}`} className="absolute inset-0 z-0" aria-label={title} />
+      <div className="flex items-center justify-between gap-2 text-caption text-muted">
+        <span className="tabular-nums">{listTimestamp(note.updatedAt)}</span>
+        <span className="flex items-center gap-1">
+          {note.isFavorite && <Pin className="size-3 fill-current text-ink" aria-label="Pinned" />}
+          {note.isPublic && <Globe2 className="size-3" aria-label="Published" />}
+          <NoteActionsMenu
+            note={note}
+            className="relative z-10 -my-1 -mr-1.5 size-6 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100 sm:data-[state=open]:opacity-100"
+          />
+        </span>
+      </div>
+      <h3
+        className={cn(
+          "mt-3 line-clamp-2 text-[16px] font-semibold leading-snug tracking-[-0.015em] text-ink",
+          !note.title && "text-muted"
+        )}
+      >
+        {highlight(title, query)}
+      </h3>
+      <p className="relative mt-2 line-clamp-[7] flex-1 overflow-hidden text-[13px] leading-[1.6] text-body">
+        {note.excerpt ? highlight(note.excerpt, query) : <span className="text-muted">Nothing written yet…</span>}
+      </p>
+      {noteTags.length > 0 && (
+        <div className="relative mt-3 flex flex-wrap gap-1">
+          <TagPills tags={noteTags} max={2} />
+        </div>
+      )}
     </div>
   );
 });

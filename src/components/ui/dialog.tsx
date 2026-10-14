@@ -32,7 +32,7 @@ export function DialogContent({
       <Overlay />
       <DialogPrimitive.Content
         className={cn(
-          "fixed left-1/2 top-1/2 z-50 w-[calc(100%-24px)] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-3xl border border-line bg-surface p-6 text-text shadow-float sm:p-7",
+          "fixed left-1/2 top-1/2 z-50 w-[calc(100%-24px)] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-3xl border border-line bg-surface p-6 text-text sm:p-7",
           "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-[0.97] data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-[0.97]",
           "max-h-[calc(100dvh-32px)] overflow-y-auto thin-scrollbar",
           className
@@ -84,7 +84,7 @@ export function SheetContent({
       <Overlay className="bg-midnight/15" />
       <DialogPrimitive.Content
         className={cn(
-          "fixed inset-y-0 right-0 z-50 flex w-full flex-col bg-surface text-text shadow-float outline-none sm:inset-y-3 sm:right-3 sm:w-[420px] sm:rounded-3xl sm:border sm:border-line",
+          "fixed inset-y-0 right-0 z-50 flex w-full flex-col bg-surface text-text outline-none sm:inset-y-3 sm:right-3 sm:w-[420px] sm:rounded-3xl sm:border sm:border-line",
           "data-[state=open]:animate-in data-[state=open]:slide-in-from-right data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right duration-300",
           className
         )}
@@ -107,7 +107,7 @@ export function DrawerContent({
       <Overlay />
       <DialogPrimitive.Content
         className={cn(
-          "fixed inset-y-2 left-2 z-50 flex w-[280px] max-w-[calc(100%-40px)] flex-col overflow-hidden rounded-3xl border border-line shadow-float outline-none",
+          "fixed inset-y-2 left-2 z-50 flex w-[280px] max-w-[calc(100%-40px)] flex-col overflow-hidden rounded-3xl border border-line outline-none",
           "data-[state=open]:animate-in data-[state=open]:slide-in-from-left data-[state=closed]:animate-out data-[state=closed]:slide-out-to-left duration-300",
           className
         )}

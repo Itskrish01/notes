@@ -15,7 +15,7 @@ import {
   Plus,
   Search,
   Settings,
-  Star,
+  Pin,
   Sun,
 } from "lucide-react";
 import { useTheme } from "next-themes";
@@ -58,7 +58,7 @@ export function CommandMenu({
       <DialogPrimitive.Portal>
         <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-midnight/30 backdrop-blur-[2px] data-[state=open]:animate-in data-[state=open]:fade-in-0" />
         <DialogPrimitive.Content
-          className="fixed left-1/2 top-[12vh] z-50 w-[calc(100%-24px)] max-w-[620px] -translate-x-1/2 overflow-hidden rounded-xl bg-surface text-ink shadow-float data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-[0.98]"
+          className="fixed left-1/2 top-[12vh] z-50 w-[calc(100%-24px)] max-w-[620px] -translate-x-1/2 overflow-hidden rounded-xl bg-surface text-ink data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-[0.98]"
           aria-describedby={undefined}
         >
           <DialogPrimitive.Title className="sr-only">Search notes and commands</DialogPrimitive.Title>
@@ -126,7 +126,7 @@ export function CommandMenu({
                       className={item}
                       onSelect={() => run(() => router.push(`/dashboard/notes/${note.id}`))}
                     >
-                      {note.isArchived ? <Archive /> : note.isFavorite ? <Star /> : <FileText />}
+                      {note.isArchived ? <Archive /> : note.isFavorite ? <Pin /> : <FileText />}
                       <span className="min-w-0 flex-1 truncate">{note.title || "Untitled"}</span>
                       <span className="shrink-0 text-caption text-muted">{relativeTime(note.updatedAt)}</span>
                     </Command.Item>
@@ -152,7 +152,7 @@ export function CommandMenu({
               <Command.Group heading="Go to" className={group}>
                 {[
                   { href: "/dashboard", label: "All notes", icon: NotebookText },
-                  { href: "/dashboard/favorites", label: "Favorites", icon: Star },
+                  { href: "/dashboard/favorites", label: "Pinned", icon: Pin },
                   { href: "/dashboard/published", label: "Published", icon: Globe2 },
                   { href: "/dashboard/archived", label: "Archive", icon: Archive },
                   { href: "/dashboard/billing", label: "Credits & billing", icon: CreditCard },
