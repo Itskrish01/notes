@@ -84,9 +84,20 @@ security rules enforce the balance. No service account is needed.
 
 ### Selling credits (optional)
 
-Set `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET` and `FIREBASE_SERVICE_ACCOUNT_KEY`
-(a service-account JSON, raw or base64). The server uses the Admin SDK to add
-purchased credits idempotently.
+Credits are sold with the **PayPal Web SDK v6** (`@paypal/paypal-js/sdk-v6`): each pack
+shows an official `<paypal-button>`, checkout opens in a PayPal popup/modal, and the
+order is captured server-side and credited idempotently via the Firebase Admin SDK.
+
+Set these in Vercel:
+
+| Variable | Notes |
+| --- | --- |
+| `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET` | From developer.paypal.com → Apps & Credentials (Live or Sandbox tab) |
+| `PAYPAL_ENV` | `sandbox` for test credentials; defaults to live in production |
+| `FIREBASE_SERVICE_ACCOUNT_KEY` | Service-account JSON (raw or base64) — lets the server add purchased credits |
+
+You can't pay with the same PayPal account that receives the money — test with a
+different account (or a sandbox Personal account).
 
 ## Scripts
 
