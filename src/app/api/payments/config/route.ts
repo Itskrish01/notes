@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getAdminDb } from "@/lib/firebase/admin";
-import { checkPayPalCredentials, paypalClientId, paypalEnvironment } from "@/lib/paypal";
+import { checkPayPalCredentials, createClientToken, paypalClientId, paypalEnvironment } from "@/lib/paypal";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -23,10 +23,12 @@ export async function GET() {
   const reason = await missingConfig();
   const deployment = process.env.VERCEL_ENV ?? process.env.NODE_ENV;
   if (reason) console.warn(`[payments/config] purchasing disabled on ${deployment}: ${reason}`);
+  const clientToken = reason ? null : await createClientToken();
   return NextResponse.json(
     {
       enabled: !reason,
       clientId: reason ? null : paypalClientId(),
+      clientToken,
       environment: paypalEnvironment(),
       deployment,
       reason,
