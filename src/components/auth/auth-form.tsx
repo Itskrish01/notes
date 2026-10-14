@@ -9,7 +9,7 @@ import { useAuth } from "@/providers/auth-provider";
 import { Button } from "@/components/ui/button";
 import { Input, Label } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
-import { CharacterRow } from "@/components/ui/marks";
+import { LogoMark } from "@/components/ui/logo";
 import { errorCode, friendlyError } from "@/lib/firebase/errors";
 
 function GoogleG() {
@@ -110,8 +110,8 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
 
   return (
     <div className="animate-rise text-center">
-      <CharacterRow count={5} size={38} />
-      <h1 className="mt-6 text-heading font-bold">
+      <LogoMark className="mx-auto size-11 shadow-glow" />
+      <h1 className="mt-6 text-heading font-semibold text-ink">
         {isLogin ? "Welcome back" : "Think it. Write it."}
       </h1>
       <p className="mt-2 text-[15px] text-body">
@@ -129,9 +129,9 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
         Continue with Google
       </Button>
 
-      <div className="my-5 flex items-center gap-3 text-caption text-ink/40">
-        <span className="h-px flex-1 bg-line-strong" /> or
-        <span className="h-px flex-1 bg-line-strong" />
+      <div className="my-5 flex items-center gap-3 text-caption text-muted">
+        <span className="h-px flex-1 bg-line" /> or
+        <span className="h-px flex-1 bg-line" />
       </div>
 
       <form onSubmit={onSubmit} className="space-y-4 text-left" noValidate>
@@ -167,7 +167,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
                 type="button"
                 onClick={onReset}
                 disabled={!!busy}
-                className="mb-1.5 text-sm text-ink/50 underline-offset-4 hover:text-ink hover:underline"
+                className="mb-1.5 text-sm text-muted underline-offset-4 hover:text-primary hover:underline"
               >
                 {busy === "reset" ? "Sending…" : "Forgot password?"}
               </button>
@@ -187,7 +187,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
             <button
               type="button"
               onClick={() => setShowPassword((s) => !s)}
-              className="absolute right-1.5 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-md text-ink/40 hover:bg-hover hover:text-ink"
+              className="absolute right-1.5 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-full text-muted hover:bg-hover hover:text-ink"
               aria-label={showPassword ? "Hide password" : "Show password"}
             >
               {showPassword ? <EyeOff className="size-[18px]" /> : <Eye className="size-[18px]" />}
@@ -196,12 +196,12 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
         </div>
 
         {error && (
-          <p role="alert" className="rounded-lg bg-danger-tint px-3 py-2.5 text-sm text-danger">
+          <p role="alert" className="rounded-xl border border-danger/30 bg-danger-tint px-3 py-2.5 text-sm text-danger">
             {error}
           </p>
         )}
 
-        <Button type="submit" variant="primary" size="lg" className="w-full" disabled={!!busy}>
+        <Button type="submit" variant="solid" size="lg" className="w-full" disabled={!!busy}>
           {busy === "email" && <Spinner />}
           {isLogin ? "Continue with email" : "Create account"}
           {busy !== "email" && <ArrowRight />}

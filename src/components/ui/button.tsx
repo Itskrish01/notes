@@ -4,31 +4,33 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex shrink-0 select-none items-center justify-center gap-1.5 whitespace-nowrap font-medium transition-colors duration-200 ease-out disabled:pointer-events-none disabled:opacity-40 [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex shrink-0 select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-full font-medium transition-[background-color,color,border-color,box-shadow] duration-200 ease-out disabled:pointer-events-none disabled:opacity-40 [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        // The single filled, chromatic action per screen.
-        primary: "bg-primary text-white hover:bg-primary-hover",
-        // Lower-commitment companion to primary.
+        // Ghost-outline pill in royal blue — the primary action pattern.
+        primary:
+          "border border-primary bg-surface text-primary shadow-[0_0_4px_-2px_rgba(20,90,255,0.3)] hover:bg-primary-tint hover:shadow-glow",
+        // Solid blue — reserved for the single strongest conversion moment.
+        solid: "bg-primary text-white shadow-[0_8px_24px_-10px_rgba(20,90,255,0.7)] hover:bg-primary-hover",
+        // Frosted pill for secondary actions over washes and gradients.
+        frosted: "border border-white/70 bg-white/70 text-ink backdrop-blur-md hover:bg-white dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10",
         tint: "bg-primary-tint text-primary hover:bg-primary/15",
-        // Hairline button on white/warm surfaces (app UI).
-        outline: "border border-line-strong bg-surface text-ink/90 hover:bg-hover",
-        ghost: "text-ink/90 hover:bg-hover",
-        muted: "text-ink/55 hover:bg-hover hover:text-ink",
-        link: "px-0 text-primary underline-offset-4 hover:underline",
-        danger: "border border-danger/40 text-danger hover:bg-danger-tint",
-        // For use on accent / midnight panels.
-        white: "bg-white text-black hover:bg-white/90",
-        "outline-white": "border border-white/40 text-white hover:bg-white/10",
+        outline: "border border-line bg-surface text-text shadow-sm hover:border-line-strong hover:bg-hover",
+        ghost: "text-text hover:bg-hover",
+        muted: "text-muted hover:bg-hover hover:text-text",
+        link: "rounded-md px-0 text-primary underline-offset-4 hover:underline",
+        danger: "border border-danger/50 bg-surface text-danger hover:bg-danger-tint",
+        white: "bg-white text-midnight hover:bg-white/90",
+        "outline-white": "border border-white/30 text-white hover:bg-white/10",
       },
       size: {
-        xs: "h-7 rounded-md px-2 text-[13px]",
-        sm: "h-8 rounded-lg px-3 text-sm",
-        md: "h-9 rounded-lg px-4 text-sm",
-        lg: "h-11 rounded-lg px-5 text-[15px]",
-        icon: "size-8 rounded-md",
-        "icon-sm": "size-7 rounded-md [&_svg]:size-[15px]",
+        xs: "h-7 px-2.5 text-[13px]",
+        sm: "h-8 px-3.5 text-sm",
+        md: "h-10 px-5 text-sm",
+        lg: "h-12 px-7 text-[15px]",
+        icon: "size-8",
+        "icon-sm": "size-7 [&_svg]:size-[15px]",
       },
     },
     defaultVariants: { variant: "outline", size: "md" },

@@ -15,7 +15,7 @@ function highlight(text: string, query: string) {
   return (
     <>
       {text.slice(0, i)}
-      <mark className="rounded-[3px] bg-[#fbf3db] px-0.5 text-inherit dark:bg-[rgba(255,212,0,0.2)]">{text.slice(i, i + query.length)}</mark>
+      <mark className="rounded-[3px] bg-[var(--mark)] px-0.5 text-inherit">{text.slice(i, i + query.length)}</mark>
       {text.slice(i + query.length)}
     </>
   );
@@ -25,11 +25,11 @@ function TagPills({ tags, max = 3 }: { tags: Tag[]; max?: number }) {
   return (
     <>
       {tags.slice(0, max).map((t) => (
-        <span key={t.id} className={cn("max-w-[140px] truncate rounded px-1.5 text-[12px] leading-5", tagColor(t.id))}>
+        <span key={t.id} className={cn("max-w-[140px] truncate rounded-full px-2 text-[11.5px] leading-[22px]", tagColor(t.id))}>
           {t.name}
         </span>
       ))}
-      {tags.length > max && <span className="text-caption text-ink/40">+{tags.length - max}</span>}
+      {tags.length > max && <span className="text-caption text-muted">+{tags.length - max}</span>}
     </>
   );
 }
@@ -50,43 +50,43 @@ export const NoteCard = memo(function NoteCard({
 
   if (layout === "list") {
     return (
-      <div className="group relative flex h-11 items-center gap-3 border-b border-line px-2 text-sm transition-colors duration-150 last:border-b-0 hover:bg-hover">
+      <div className="group relative flex h-12 items-center gap-3 border-b border-line px-4 text-sm transition-colors duration-150 last:border-b-0 hover:bg-primary-tint/50">
         <Link href={`/dashboard/notes/${note.id}`} className="absolute inset-0 z-0" aria-label={title} />
-        <FileText className="size-4 shrink-0 text-ink/40" />
-        <p className={cn("min-w-0 flex-1 truncate font-medium", !note.title && "text-ink/45")}>{highlight(title, query)}</p>
-        {note.isFavorite && <Star className="size-3.5 shrink-0 fill-marigold text-marigold" />}
+        <FileText className="size-4 shrink-0 text-muted" />
+        <p className={cn("min-w-0 flex-1 truncate font-medium text-ink", !note.title && "text-muted")}>{highlight(title, query)}</p>
+        {note.isFavorite && <Star className="size-3.5 shrink-0 fill-amber text-amber" />}
         {note.isPublic && <Globe2 className="size-3.5 shrink-0 text-primary" />}
         <div className="hidden w-56 shrink-0 items-center gap-1 overflow-hidden md:flex">
           <TagPills tags={noteTags} max={2} />
         </div>
-        <span className="hidden w-24 shrink-0 text-right text-caption text-ink/45 sm:block">{relativeTime(note.updatedAt)}</span>
+        <span className="hidden w-24 shrink-0 text-right font-mono text-[11px] text-muted sm:block">{relativeTime(note.updatedAt)}</span>
         <NoteActionsMenu note={note} className="relative z-10 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100" />
       </div>
     );
   }
 
   return (
-    <div className="group relative flex flex-col overflow-hidden rounded-xl border border-line bg-surface transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-line-strong">
+    <div className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-sm transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-glow">
       <Link href={`/dashboard/notes/${note.id}`} className="absolute inset-0 z-0" aria-label={title} />
 
-      <div className="relative h-[124px] overflow-hidden bg-canvas/70 px-4 pt-4">
+      <div className="relative m-1.5 mb-0 h-[118px] overflow-hidden rounded-xl bg-[linear-gradient(180deg,var(--wash),var(--canvas))] px-4 pt-4">
         <p className="line-clamp-5 text-[12.5px] leading-[1.55] text-body">
-          {note.excerpt ? highlight(note.excerpt, query) : <span className="italic text-ink/35">Nothing written yet…</span>}
+          {note.excerpt ? highlight(note.excerpt, query) : <span className="italic text-muted">Nothing written yet…</span>}
         </p>
-        <div className="absolute right-2 top-2 z-10 flex items-center gap-0.5 rounded-md bg-surface opacity-100 shadow-float sm:opacity-0 sm:group-hover:opacity-100 sm:focus-within:opacity-100 has-[[data-state=open]]:opacity-100">
+        <div className="absolute right-2 top-2 z-10 flex items-center gap-0.5 rounded-full bg-surface opacity-100 shadow-float sm:opacity-0 sm:group-hover:opacity-100 sm:focus-within:opacity-100 has-[[data-state=open]]:opacity-100">
           <NoteActionsMenu note={note} className="size-7" />
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col border-t border-line p-4">
+      <div className="flex flex-1 flex-col p-4">
         <div className="flex items-start gap-2">
-          <FileText className="mt-0.5 size-4 shrink-0 text-ink/40" />
-          <h3 className={cn("line-clamp-2 text-[15px] font-semibold leading-snug", !note.title && "text-ink/45")}>
+          <FileText className="mt-0.5 size-4 shrink-0 text-muted" />
+          <h3 className={cn("line-clamp-2 text-[15px] font-semibold leading-snug tracking-[-0.01em] text-ink", !note.title && "text-muted")}>
             {highlight(title, query)}
           </h3>
           <span className="ml-auto flex shrink-0 items-center gap-1 pt-0.5">
             {note.isPublic && <Globe2 className="size-3.5 text-primary" aria-label="Published" />}
-            {note.isFavorite && <Star className="size-3.5 fill-marigold text-marigold" aria-label="Favorite" />}
+            {note.isFavorite && <Star className="size-3.5 fill-amber text-amber" aria-label="Favorite" />}
           </span>
         </div>
         {noteTags.length > 0 && (
@@ -94,9 +94,9 @@ export const NoteCard = memo(function NoteCard({
             <TagPills tags={noteTags} />
           </div>
         )}
-        <p className="mt-auto pt-3 text-caption text-ink/40">
-          {relativeTime(note.updatedAt)}
-          {note.wordCount > 0 && ` · ${note.wordCount.toLocaleString()} words`}
+        <p className="mt-auto flex items-center gap-2 pt-3.5 text-caption text-muted">
+          <span className="rounded-full bg-fog px-2 py-0.5 font-mono text-[10.5px]">{relativeTime(note.updatedAt)}</span>
+          {note.wordCount > 0 && <span>{note.wordCount.toLocaleString()} words</span>}
         </p>
       </div>
     </div>

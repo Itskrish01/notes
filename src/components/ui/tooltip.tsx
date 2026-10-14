@@ -25,7 +25,7 @@ export function Tooltip({
           side={side}
           sideOffset={6}
           className={cn(
-            "z-[60] flex items-center gap-1.5 rounded-md bg-[#0f0f0f] px-2 py-1 text-caption font-medium text-white",
+            "z-[60] flex items-center gap-1.5 rounded-full bg-midnight px-2.5 py-1 text-caption font-medium text-white shadow-float",
             "data-[state=delayed-open]:animate-in data-[state=delayed-open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0"
           )}
         >

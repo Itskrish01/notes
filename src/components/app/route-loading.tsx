@@ -4,7 +4,7 @@ export function RouteLoading({ variant = "grid" }: { variant?: "grid" | "page" |
   if (variant === "editor") {
     return (
       <div className="mx-auto max-w-[720px] px-6 pt-28">
-        <Skeleton className="size-12 rounded-lg" />
+        <Skeleton className="size-11 rounded-2xl" />
         <Skeleton className="mt-6 h-10 w-3/4" />
         <Skeleton className="mt-6 h-4 w-48" />
         <div className="mt-10 space-y-3">

@@ -43,7 +43,7 @@ function ShellSplash() {
     <div className="grid min-h-dvh place-items-center bg-canvas">
       <div className="flex flex-col items-center gap-4 text-ink">
         <LogoMark className="size-8 animate-pop" />
-        <LoadingDots className="text-ink/40" />
+        <LoadingDots className="text-muted" />
       </div>
     </div>
   );
@@ -118,39 +118,39 @@ function ShellFrame({ children }: { children: React.ReactNode }) {
         <div
           className={cn(
             "min-h-dvh bg-canvas transition-[grid-template-columns] duration-200 lg:grid",
-            collapsed ? "lg:grid-cols-[0px_1fr]" : "lg:grid-cols-[248px_1fr]"
+            collapsed ? "lg:grid-cols-[0px_1fr]" : "lg:grid-cols-[264px_1fr]"
           )}
         >
           {/* Desktop sidebar */}
           <aside
             className={cn(
-              "sticky top-0 hidden h-dvh overflow-hidden border-r border-line lg:block",
+              "sticky top-0 hidden h-dvh overflow-hidden border-r border-line bg-surface lg:block",
               collapsed && "border-r-0"
             )}
           >
-            <div className="h-full w-[248px]">
+            <div className="h-full w-[264px]">
               <Sidebar onCollapse={toggleSidebar} />
             </div>
           </aside>
 
           {/* Mobile top bar */}
-          <header className="sticky top-0 z-30 flex h-12 items-center gap-1 border-b border-line bg-canvas/95 px-2 backdrop-blur lg:hidden">
+          <header className="sticky top-0 z-30 flex h-14 items-center gap-1.5 border-b border-line bg-canvas/80 px-2.5 backdrop-blur-xl lg:hidden">
             <button
               onClick={() => setNavOpen(true)}
-              className="grid size-8 place-items-center rounded-md text-ink/60 hover:bg-hover"
+              className="grid size-9 place-items-center rounded-full text-body hover:bg-hover"
               aria-label="Open navigation"
             >
               <Menu className="size-[18px]" />
             </button>
             <button
               onClick={() => setCommandOpen(true)}
-              className="flex h-8 flex-1 items-center gap-2 rounded-md px-2 text-sm text-ink/45 hover:bg-hover"
+              className="flex h-9 flex-1 items-center gap-2 rounded-full border border-line bg-surface px-3.5 text-sm text-muted shadow-sm"
             >
               <Search className="size-4" /> Search
             </button>
             <button
               onClick={() => newNote()}
-              className="grid size-8 place-items-center rounded-md text-ink/60 hover:bg-hover"
+              className="grid size-9 place-items-center rounded-full border border-primary bg-surface text-primary hover:bg-primary-tint"
               aria-label="New note"
             >
               <Plus className="size-[18px]" />
@@ -162,20 +162,20 @@ function ShellFrame({ children }: { children: React.ReactNode }) {
               <button
                 onClick={toggleSidebar}
                 aria-label="Show sidebar"
-                className="fixed left-2 top-2 z-40 hidden size-8 place-items-center rounded-md text-ink/50 hover:bg-hover hover:text-ink lg:grid"
+                className="fixed left-3 top-3 z-40 hidden size-9 place-items-center rounded-full border border-line bg-surface text-muted shadow-sm hover:text-primary lg:grid"
               >
                 <ChevronsRight className="size-4" />
               </button>
             )}
             {error && (
-              <div className="mx-4 mt-4 rounded-lg bg-danger-tint px-4 py-3 text-sm text-danger sm:mx-8">{error}</div>
+              <div className="mx-4 mt-4 rounded-2xl border border-danger/30 bg-danger-tint px-4 py-3 text-sm text-danger sm:mx-8">{error}</div>
             )}
             {children}
           </main>
         </div>
 
         <Dialog open={navOpen} onOpenChange={setNavOpen}>
-          <DrawerContent aria-describedby={undefined} className="overflow-hidden bg-canvas">
+          <DrawerContent aria-describedby={undefined} className="overflow-hidden bg-surface">
             <DialogPrimitive.Title className="sr-only">Navigation</DialogPrimitive.Title>
             <Sidebar onNavigate={() => setNavOpen(false)} />
           </DrawerContent>
