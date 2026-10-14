@@ -2,12 +2,10 @@
 
 import Link from "next/link";
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
-import { format } from "date-fns";
 import {
   Archive,
   ArrowDownUp,
   ArrowRight,
-  FileText,
   Globe2,
   Hash,
   LayoutGrid,
@@ -15,19 +13,18 @@ import {
   PenLine,
   Plus,
   Search,
-  Star,
+  Pin,
   Trash2,
   X,
 } from "lucide-react";
 import { toast } from "sonner";
 import { useWorkspace } from "@/providers/workspace-provider";
 import { useShell } from "./shell-context";
-import { NoteCard } from "./note-card";
+import { NoteCard, NoteRow } from "./note-card";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/spinner";
 import { EmptyState } from "@/components/ui/empty-state";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
-import { BlueWord, StatusDot } from "@/components/ui/marks";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -38,7 +35,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { deleteNotes } from "@/lib/notes-db";
 import { htmlToText } from "@/lib/text";
-import { tagColor } from "@/lib/tag-colors";
+import { groupNotesByDate } from "@/lib/note-groups";
 import { cn, firstName, greeting } from "@/lib/utils";
 import type { Note, NoteSort } from "@/lib/types";
 
@@ -69,7 +66,7 @@ export function NotesBrowser({ view, tagId }: { view: NotesView; tagId?: string 
   const [search, setSearch] = useState("");
   const [filterTag, setFilterTag] = useState<string | null>(null);
   const [sort, setSort] = usePersistentState<NoteSort>("notes.sort", "updated");
-  const [layout, setLayout] = usePersistentState<"grid" | "list">("notes.layout", "grid");
+  const [layout, setLayout] = usePersistentState<"grid" | "list">("notes.view", "list");
   const [limit, setLimit] = useState(PAGE);
   const [emptyArchive, setEmptyArchive] = useState(false);
   const query = useDeferredValue(search.trim().toLowerCase());
@@ -98,207 +95,139 @@ export function NotesBrowser({ view, tagId }: { view: NotesView; tagId?: string 
 
   useEffect(() => setLimit(PAGE), [view, tagId, filterTag, query, sort]);
 
-  const activeNotes = notes.filter((n) => !n.isArchived);
-  const recent = useMemo(
-    () =>
-      notes
-        .filter((n) => !n.isArchived)
-        .sort((a, b) => b.updatedAt - a.updatedAt)
-        .slice(0, 4),
-    [notes]
-  );
   const name = firstName(user.displayName) || user.email?.split("@")[0] || "friend";
+  const groups = useMemo(
+    () =>
+      sort === "title"
+        ? [{ key: "all", label: "A–Z", notes: visible.slice(0, limit) }]
+        : layout === "grid"
+          ? splitPinned(visible.slice(0, limit), view !== "favorites")
+          : groupNotesByDate(visible.slice(0, limit), {
+              field: sort === "created" ? "createdAt" : "updatedAt",
+              pinFavorites: view !== "favorites",
+            }),
+    [visible, limit, sort, view, layout]
+  );
 
   const header = (() => {
     switch (view) {
       case "favorites":
-        return { icon: <Star />, title: "Favorites", sub: "The notes you keep coming back to." };
+        return { title: "Pinned", sub: "Notes you keep at the top." };
       case "published":
-        return { icon: <Globe2 />, title: "Published", sub: "Notes anyone with the link can read." };
+        return { title: "Published", sub: "Notes anyone with the link can read." };
       case "archived":
-        return { icon: <Archive />, title: "Archive", sub: "Archived notes stay searchable. Restore them any time." };
+        return { title: "Archive", sub: "Tucked away but still searchable. Restore any time." };
       case "tag":
-        return {
-          icon: <Hash />,
-          title: tag?.name ?? "…",
-          sub: `${visible.length} note${visible.length === 1 ? "" : "s"} with this tag`,
-        };
+        return { title: tag ? `#${tag.name}` : "…", sub: "Notes with this tag." };
       default:
-        return null;
+        return { title: "Notes", sub: `${greeting()}, ${name}.` };
     }
   })();
 
+  const canCreate = view !== "archived";
+  const create = () => newNote(view === "tag" && tagId ? { tagIds: [tagId] } : undefined);
+
   return (
-    <div className="mx-auto max-w-[1080px] px-4 pb-24 pt-8 sm:px-10 lg:pt-14">
+    <div className="mx-auto w-full max-w-[920px] px-4 pb-24 pt-6 sm:px-8 lg:pt-12">
       {/* Header */}
-      {view === "all" ? (
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-[13px] font-medium text-body shadow-sm">
-              <StatusDot tone="green" /> {format(new Date(), "EEEE, MMMM d")}
-            </p>
-            <h1 className="mt-4 text-heading font-semibold text-ink">
-              {greeting()}, <BlueWord>{name}</BlueWord>
-            </h1>
-          </div>
-          {ready && (
-            <dl className="flex divide-x divide-line overflow-hidden rounded-2xl border border-line bg-surface shadow-sm">
-              {[
-                ["notes", activeNotes.length],
-                ["words", activeNotes.reduce((s, n) => s + n.wordCount, 0)],
-                ["tags", tags.length],
-              ].map(([label, value]) => (
-                <div key={label} className="px-4 py-2.5 sm:px-5">
-                  <dd className="font-mono text-[20px] font-medium leading-none tracking-[-0.04em] text-ink">
-                    {Number(value).toLocaleString()}
-                  </dd>
-                  <dt className="mt-1.5 text-caption text-muted">{label}</dt>
-                </div>
-              ))}
-            </dl>
-          )}
+      <div className="flex items-end justify-between gap-4">
+        <div className="min-w-0">
+          <p className="text-[13px] text-muted">{header.sub}</p>
+          <h1 className="mt-1 flex items-baseline gap-3 truncate text-[32px] font-semibold leading-tight tracking-[-0.035em] text-ink sm:text-[40px]">
+            {header.title}
+            {ready && <span className="text-[15px] font-medium tracking-normal text-muted tabular-nums">{visible.length}</span>}
+          </h1>
         </div>
-      ) : (
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div className="min-w-0">
-            <span className="grid size-11 place-items-center rounded-2xl border border-line bg-surface text-primary shadow-card [&_svg]:size-5">
-              {header?.icon}
-            </span>
-            <h1 className="mt-4 flex items-center gap-3 break-words text-heading font-semibold text-ink">
-              {view === "tag" && tag ? (
-                <span className={cn("rounded-full px-4", tagColor(tag.id))}>{tag.name}</span>
-              ) : (
-                header?.title
-              )}
-            </h1>
-            <p className="mt-2 text-[15px] text-body">{header?.sub}</p>
-          </div>
+        <div className="flex shrink-0 items-center gap-1.5">
           {view === "archived" && visible.length > 0 && (
             <Button variant="danger" size="sm" onClick={() => setEmptyArchive(true)}>
-              <Trash2 /> Empty archive
+              <Trash2 /> <span className="hidden sm:inline">Empty archive</span>
+            </Button>
+          )}
+          {canCreate && (
+            <Button variant="solid" size="sm" className="h-9 px-4" onClick={create}>
+              <Plus /> <span className="hidden sm:inline">New note</span>
             </Button>
           )}
         </div>
-      )}
+      </div>
 
-      {/* Quick capture + recents */}
-      {view === "all" && ready && (
-        <>
-          <QuickCapture onCreate={(title) => newNote({ title })} />
-          {recent.length > 0 && !query && (
-            <div className="mt-8">
-              <p className="mb-3 text-sm font-medium text-ink">Jump back in</p>
-              <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
-                {recent.map((n) => (
-                  <Link
-                    key={n.id}
-                    href={`/dashboard/notes/${n.id}`}
-                    className="flex w-[190px] shrink-0 flex-col rounded-2xl border border-line bg-surface p-3.5 shadow-sm transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-glow"
-                  >
-                    <span className="grid size-8 place-items-center rounded-lg bg-primary-tint text-primary">
-                      <FileText className="size-4" />
-                    </span>
-                    <span className="mt-3 line-clamp-2 text-sm font-semibold leading-snug text-ink">{n.title || "Untitled"}</span>
-                    <span className="mt-auto self-start pt-2.5">
-                      <span className="rounded-full bg-fog px-2 py-0.5 font-mono text-[10.5px] text-muted">
-                        {format(new Date(n.updatedAt), "MMM d")}
-                      </span>
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          )}
-        </>
-      )}
+      {/* Quick capture */}
+      {view === "all" && ready && <QuickCapture onCreate={(title) => newNote({ title })} />}
 
-      {/* Database-style toolbar */}
-      <div className="sticky top-14 z-20 -mx-4 mt-10 bg-canvas/85 px-4 pt-2 backdrop-blur-xl sm:-mx-10 sm:px-10 lg:top-0">
-        <div className="flex items-center gap-1">
-          <div className="flex rounded-full border border-line bg-surface p-0.5 shadow-sm">
-            {(["grid", "list"] as const).map((l) => (
+      {/* Toolbar */}
+      <div className="sticky top-14 z-20 -mx-4 mt-6 border-b border-line bg-canvas/90 px-4 py-2.5 backdrop-blur-xl sm:-mx-8 sm:px-8 lg:top-0">
+        <div className="flex items-center gap-2">
+          <div className="relative min-w-0 flex-1">
+            <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
+            <input
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search notes"
+              aria-label="Search notes"
+              className="h-9 w-full rounded-full border border-line bg-surface pl-9 pr-8 text-sm transition-colors placeholder:text-muted focus:border-ink focus:outline-none"
+            />
+            {search && (
+              <button
+                onClick={() => setSearch("")}
+                className="absolute right-1.5 top-1/2 grid size-6 -translate-y-1/2 place-items-center rounded-full text-muted hover:text-ink"
+                aria-label="Clear search"
+              >
+                <X className="size-3.5" />
+              </button>
+            )}
+          </div>
+          <div className="flex shrink-0 rounded-full border border-line bg-surface p-0.5">
+            {(["list", "grid"] as const).map((l) => (
               <button
                 key={l}
                 onClick={() => setLayout(l)}
                 aria-pressed={layout === l}
+                aria-label={l === "grid" ? "Cards" : "List"}
                 className={cn(
-                  "flex h-8 items-center gap-1.5 rounded-full px-3 text-sm font-medium transition-colors duration-150",
-                  layout === l ? "bg-primary-tint text-primary" : "text-muted hover:text-text"
+                  "grid h-8 w-9 place-items-center rounded-full transition-colors duration-150",
+                  layout === l ? "bg-ink text-canvas" : "text-muted hover:text-ink"
                 )}
               >
                 {l === "grid" ? <LayoutGrid className="size-4" /> : <List className="size-4" />}
-                <span className="hidden sm:inline">{l === "grid" ? "Gallery" : "List"}</span>
               </button>
             ))}
           </div>
-
-          <div className="ml-auto flex items-center gap-1.5 py-1.5">
-            <div className="relative">
-              <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted" />
-              <input
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search"
-                aria-label="Search notes"
-                className="h-9 w-9 rounded-full border border-line bg-surface pl-8 pr-2 text-sm shadow-sm transition-[width,border-color,box-shadow] duration-200 placeholder:text-transparent focus:w-40 focus:border-azure focus:pr-7 focus:shadow-[0_0_0_4px_rgba(0,153,255,0.15)] focus:outline-none focus:placeholder:text-muted sm:w-40 sm:pr-7 sm:placeholder:text-muted sm:focus:w-60"
-              />
-              {search && (
-                <button
-                  onClick={() => setSearch("")}
-                  className="absolute right-1.5 top-1/2 grid size-6 -translate-y-1/2 place-items-center rounded-full text-muted hover:text-ink"
-                  aria-label="Clear search"
-                >
-                  <X className="size-3.5" />
-                </button>
-              )}
-            </div>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="outline" size="sm" className="h-9" aria-label="Sort">
-                  <ArrowDownUp />
-                  <span className="hidden sm:inline">Sort</span>
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                <DropdownMenuLabel>Sort by</DropdownMenuLabel>
-                <DropdownMenuRadioGroup value={sort} onValueChange={(v) => setSort(v as NoteSort)}>
-                  <DropdownMenuRadioItem value="updated">Last edited</DropdownMenuRadioItem>
-                  <DropdownMenuRadioItem value="created">Date created</DropdownMenuRadioItem>
-                  <DropdownMenuRadioItem value="title">Title (A–Z)</DropdownMenuRadioItem>
-                </DropdownMenuRadioGroup>
-              </DropdownMenuContent>
-            </DropdownMenu>
-            {view !== "archived" && (
-              <Button
-                variant="primary"
-                size="sm"
-                className="ml-1 hidden h-9 sm:inline-flex"
-                onClick={() => newNote(view === "tag" && tagId ? { tagIds: [tagId] } : undefined)}
-              >
-                <Plus /> New
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" size="icon" className="size-9 shrink-0" aria-label="Sort">
+                <ArrowDownUp />
               </Button>
-            )}
-          </div>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuLabel>Sort by</DropdownMenuLabel>
+              <DropdownMenuRadioGroup value={sort} onValueChange={(v) => setSort(v as NoteSort)}>
+                <DropdownMenuRadioItem value="updated">Last edited</DropdownMenuRadioItem>
+                <DropdownMenuRadioItem value="created">Date created</DropdownMenuRadioItem>
+                <DropdownMenuRadioItem value="title">Title (A–Z)</DropdownMenuRadioItem>
+              </DropdownMenuRadioGroup>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
 
         {(view === "all" || view === "favorites" || view === "published") && tags.length > 0 && (
-          <div className="no-scrollbar -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-3 pt-2">
+          <div className="no-scrollbar -mx-1 mt-2.5 flex gap-1.5 overflow-x-auto px-1">
             <button
               onClick={() => setFilterTag(null)}
               className={cn(
-                "h-8 shrink-0 rounded-full border px-3.5 text-[13px] font-medium transition-colors duration-150",
-                !filterTag ? "border-primary bg-primary-tint text-primary" : "border-line bg-surface text-body hover:border-line-strong"
+                "h-7 shrink-0 rounded-full border px-3 text-[12.5px] font-medium transition-colors duration-150",
+                !filterTag ? "border-ink bg-ink text-canvas" : "border-line bg-surface text-body hover:border-line-strong"
               )}
             >
-              All tags
+              All
             </button>
             {tags.map((t) => (
               <button
                 key={t.id}
                 onClick={() => setFilterTag(filterTag === t.id ? null : t.id)}
                 className={cn(
-                  "flex h-8 shrink-0 items-center gap-1 rounded-full border px-3.5 text-[13px] font-medium transition-colors duration-150",
-                  filterTag === t.id ? "border-primary bg-primary-tint text-primary" : "border-line bg-surface text-body hover:border-line-strong"
+                  "flex h-7 shrink-0 items-center gap-1 rounded-full border px-3 text-[12.5px] font-medium transition-colors duration-150",
+                  filterTag === t.id ? "border-ink bg-ink text-canvas" : "border-line bg-surface text-body hover:border-line-strong"
                 )}
               >
                 <Hash className="size-3 opacity-60" />
@@ -310,32 +239,48 @@ export function NotesBrowser({ view, tagId }: { view: NotesView; tagId?: string 
       </div>
 
       {/* Content */}
-      <div className="mt-5">
+      <div className="mt-6">
         {!ready ? (
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="overflow-hidden rounded-xl border border-line bg-surface">
             {Array.from({ length: 6 }).map((_, i) => (
-              <Skeleton key={i} className="h-[228px] rounded-2xl" />
+              <div key={i} className="border-b border-line px-4 py-3.5 last:border-0">
+                <Skeleton className="h-4 w-1/3 rounded-md" />
+                <Skeleton className="mt-2 h-3 w-2/3 rounded-md" />
+              </div>
             ))}
           </div>
         ) : visible.length === 0 ? (
-          <Empty view={view} searching={!!query || !!filterTag} onNew={() => newNote(tagId ? { tagIds: [tagId] } : undefined)} />
-        ) : layout === "grid" ? (
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {visible.slice(0, limit).map((note) => (
-              <NoteCard key={note.id} note={note} tags={tags} query={query} />
-            ))}
-          </div>
+          <Empty view={view} searching={!!query || !!filterTag} onNew={create} />
         ) : (
-          <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-sm">
-            {visible.slice(0, limit).map((note) => (
-              <NoteCard key={note.id} note={note} tags={tags} query={query} layout="list" />
+          <div className="space-y-8">
+            {groups.map((g) => (
+              <section key={g.key} aria-label={g.label}>
+                <h2 className="mb-2 flex items-center gap-2 px-1 text-[13px] font-semibold text-ink">
+                  {g.key === "pinned" && <Pin className="size-3.5 fill-current" />}
+                  {g.label}
+                  <span className="font-normal text-muted tabular-nums">{g.notes.length}</span>
+                </h2>
+                {layout === "grid" ? (
+                  <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
+                    {g.notes.map((note) => (
+                      <NoteCard key={note.id} note={note} tags={tags} query={query} />
+                    ))}
+                  </div>
+                ) : (
+                  <div className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface">
+                    {g.notes.map((note) => (
+                      <NoteRow key={note.id} note={note} tags={tags} query={query} />
+                    ))}
+                  </div>
+                )}
+              </section>
             ))}
           </div>
         )}
 
         {visible.length > limit && (
           <div className="mt-6 flex justify-center">
-            <Button variant="ghost" onClick={() => setLimit((l) => l + PAGE)}>
+            <Button variant="outline" onClick={() => setLimit((l) => l + PAGE)}>
               Load {Math.min(PAGE, visible.length - limit)} more
             </Button>
           </div>
@@ -358,6 +303,16 @@ export function NotesBrowser({ view, tagId }: { view: NotesView; tagId?: string 
   );
 }
 
+/** Cards read best in one flowing grid, with pinned notes lifted above. */
+function splitPinned(notes: Note[], pin: boolean) {
+  const pinned = pin ? notes.filter((n) => n.isFavorite) : [];
+  const rest = pin ? notes.filter((n) => !n.isFavorite) : notes;
+  return [
+    ...(pinned.length ? [{ key: "pinned", label: "Pinned", notes: pinned }] : []),
+    ...(rest.length ? [{ key: "notes", label: pinned.length ? "Notes" : "All notes", notes: rest }] : []),
+  ];
+}
+
 function QuickCapture({ onCreate }: { onCreate: (title: string) => void }) {
   const [value, setValue] = useState("");
   return (
@@ -367,17 +322,17 @@ function QuickCapture({ onCreate }: { onCreate: (title: string) => void }) {
         onCreate(value.trim());
         setValue("");
       }}
-      className="mt-8 flex items-center gap-2 rounded-full border border-line bg-surface py-1.5 pl-5 pr-1.5 shadow-card transition-[border-color,box-shadow] duration-200 focus-within:border-azure focus-within:shadow-[0_0_0_4px_rgba(0,153,255,0.15)]"
+      className="mt-6 flex items-center gap-2 rounded-xl border border-dashed border-line-strong bg-surface py-1.5 pl-4 pr-1.5 transition-colors duration-200 focus-within:border-solid focus-within:border-ink"
     >
       <PenLine className="size-4 shrink-0 text-muted" />
       <input
         value={value}
         onChange={(e) => setValue(e.target.value)}
-        placeholder="Write a quick note — give it a title and press Enter"
+        placeholder="Type a title and press Enter"
         aria-label="Quick note title"
         className="h-9 min-w-0 flex-1 bg-transparent text-[15px] placeholder:text-muted focus:outline-none"
       />
-      <Button type="submit" variant={value.trim() ? "solid" : "tint"} size="icon" className="size-9" aria-label="Create note">
+      <Button type="submit" variant={value.trim() ? "solid" : "ghost"} size="icon" className="size-8" aria-label="Create note">
         <ArrowRight />
       </Button>
     </form>
@@ -390,7 +345,7 @@ function Empty({ view, searching, onNew }: { view: NotesView; searching: boolean
   }
   const map = {
     all: { icon: <PenLine />, character: 0, title: "Your notebook is empty", description: "Write your first note — it autosaves as you type and syncs everywhere." },
-    favorites: { icon: <Star />, character: 2, title: "No favorites yet", description: "Star a note from its ••• menu and it will live here." },
+    favorites: { icon: <Pin />, character: 2, title: "Nothing pinned", description: "Pin a note from its ••• menu to keep it at the top." },
     published: { icon: <Globe2 />, character: 5, title: "Nothing published", description: "Open a note and choose Share to give it a public link." },
     archived: { icon: <Archive />, character: 3, title: "Archive is empty", description: "Archived notes are tucked away here, still searchable." },
     tag: { icon: <Hash />, character: 1, title: "No notes with this tag", description: "Add the tag from inside any note, or start a new one here." },

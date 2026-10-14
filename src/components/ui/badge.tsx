@@ -9,8 +9,8 @@ const badgeVariants = cva(
       variant: {
         soft: "bg-fog text-text",
         tint: "bg-primary-tint text-primary",
-        outline: "border border-line bg-surface text-text shadow-sm",
-        royal: "bg-royal text-white",
+        outline: "border border-line bg-surface text-text",
+        royal: "bg-primary text-on-primary",
         midnight: "bg-midnight text-white",
         "outline-white": "border border-white/30 text-white",
       },

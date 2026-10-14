@@ -31,7 +31,7 @@ export function NavPill() {
     <header
       className={cn(
         "sticky top-0 z-40 border-b transition-[background-color,border-color,box-shadow] duration-200",
-        scrolled ? "border-line bg-canvas/80 shadow-nav backdrop-blur-xl" : "border-transparent bg-transparent"
+        scrolled ? "border-line bg-canvas/80 backdrop-blur-xl" : "border-transparent bg-transparent"
       )}
     >
       <nav className="mx-auto flex h-16 max-w-[1200px] items-center gap-6 px-5 sm:px-8">

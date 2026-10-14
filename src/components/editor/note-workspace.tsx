@@ -7,16 +7,13 @@ import { getDoc } from "firebase/firestore";
 import { useEditorState } from "@tiptap/react";
 import {
   AlertTriangle,
-  AlignLeft,
   ArchiveRestore,
-  CalendarDays,
   ChevronRight,
-  Clock,
   CloudOff,
   Globe2,
   Lock,
   Sparkles,
-  Star,
+  Pin,
   Tags,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -222,10 +219,10 @@ function NoteEditorView({ note }: { note: Note }) {
   const mod = isMac() ? "⌘" : "Ctrl ";
 
   return (
-    <div className="relative min-h-dvh bg-canvas">
+    <div className="relative min-h-dvh bg-surface">
       {/* Top bar */}
-      <div className="sticky top-14 z-30 border-b border-line/70 bg-canvas/80 backdrop-blur-xl lg:top-0">
-        <div className="flex h-14 items-center gap-1 px-3 lg:pl-14 lg:pr-4">
+      <div className="sticky top-14 z-30 border-b border-line bg-surface/90 backdrop-blur-xl lg:top-0">
+        <div className="flex h-14 items-center gap-1 px-3 lg:px-4 lg:group-data-[collapsed=true]/shell:pl-14 xl:group-data-[collapsed=true]/shell:pl-4">
           <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-0.5 text-sm">
             <Link href="/dashboard" className="shrink-0 rounded-full px-2.5 py-1 text-body hover:bg-hover hover:text-primary">
               Notes
@@ -240,14 +237,14 @@ function NoteEditorView({ note }: { note: Note }) {
               {note.isPublic && <Globe2 />}
               {note.isPublic ? "Published" : "Share"}
             </Button>
-            <Tooltip content={note.isFavorite ? "Remove from favorites" : "Add to favorites"}>
+            <Tooltip content={note.isFavorite ? "Unpin note" : "Pin note"}>
               <button
                 onClick={() => void patchNote(note.id, { isFavorite: !note.isFavorite })}
                 className="grid size-8 place-items-center rounded-full text-body hover:bg-hover hover:text-ink"
                 aria-pressed={note.isFavorite}
-                aria-label="Favorite"
+                aria-label="Pin note"
               >
-                <Star className={cn("size-[18px]", note.isFavorite && "fill-amber text-amber")} />
+                <Pin className={cn("size-[17px]", note.isFavorite && "fill-current text-ink")} />
               </button>
             </Tooltip>
             <Tooltip content="AI co-writer" shortcut={`${mod}J`}>
@@ -285,8 +282,8 @@ function NoteEditorView({ note }: { note: Note }) {
         </div>
       )}
 
-      <div className="px-0 pb-16 sm:px-4 sm:pt-6 lg:px-8">
-      <article className="mx-auto max-w-[860px] bg-surface px-6 pb-16 pt-10 sm:rounded-[32px] sm:border sm:border-line sm:px-16 sm:pt-16 sm:shadow-card">
+      <div className="pb-24">
+      <article className="mx-auto max-w-[760px] px-5 pt-8 sm:px-10 sm:pt-14">
         <textarea
           ref={titleEl}
           value={title}
@@ -300,40 +297,31 @@ function NoteEditorView({ note }: { note: Note }) {
           }}
           placeholder="Untitled"
           aria-label="Note title"
-          className="w-full resize-none overflow-hidden bg-transparent text-[34px] font-semibold leading-[1.1] tracking-[-0.035em] text-ink placeholder:text-line-strong focus:outline-none sm:text-[44px]"
+          className="w-full resize-none overflow-hidden bg-transparent text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-ink placeholder:text-line-strong focus:outline-none sm:text-[40px]"
         />
 
-        {/* Properties */}
-        <div className="mt-6 space-y-0.5 rounded-2xl bg-fog/60 p-2 text-sm">
-          <Property icon={Tags} label="Tags">
-            <TagPicker note={note} />
-          </Property>
-          <Property icon={CalendarDays} label="Created">
-            <span className="px-1.5 text-text">{formatDate(note.createdAt)}</span>
-          </Property>
-          <Property icon={Clock} label="Last edited">
-            <span className="px-1.5 text-text">{relativeTime(note.updatedAt)}</span>
-          </Property>
-          <Property icon={AlignLeft} label="Length">
-            <span className="px-1.5 text-text">
-              {words.toLocaleString()} words · {readingTime(words)}
-            </span>
-          </Property>
-          <Property icon={note.isPublic ? Globe2 : Lock} label="Visibility">
-            <button
-              onClick={() => openShare(note.id)}
-              className={cn(
-                "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-caption font-medium transition-colors",
-                note.isPublic ? "border-mint/40 bg-mint/10 text-[#0f9d24]" : "border-line bg-surface text-body hover:border-line-strong"
-              )}
-            >
-              <span className={cn("size-1.5 rounded-full", note.isPublic ? "bg-mint" : "bg-muted")} />
-              {note.isPublic ? "Published" : "Private"}
-            </button>
-          </Property>
+        {/* Meta */}
+        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] text-muted">
+          <span title={`Created ${formatDate(note.createdAt)}`}>Edited {relativeTime(note.updatedAt)}</span>
+          <span aria-hidden>·</span>
+          <span className="tabular-nums">
+            {words.toLocaleString()} words · {readingTime(words)}
+          </span>
+          <span aria-hidden>·</span>
+          <button
+            onClick={() => openShare(note.id)}
+            className="inline-flex items-center gap-1 rounded-full transition-colors hover:text-ink"
+          >
+            {note.isPublic ? <Globe2 className="size-3.5" /> : <Lock className="size-3.5" />}
+            {note.isPublic ? "Published" : "Private"}
+          </button>
+        </div>
+        <div className="mt-3 flex items-center gap-2 border-b border-line pb-5 text-sm">
+          <Tags className="size-4 shrink-0 text-muted" />
+          <TagPicker note={note} />
         </div>
 
-        <div className="mt-8">
+        <div className="mt-6">
           {editor ? (
             <>
               <EditorContent editor={editor} />
@@ -349,25 +337,6 @@ function NoteEditorView({ note }: { note: Note }) {
       </div>
 
       <AIPanel open={aiOpen} onOpenChange={setAiOpen} editor={editor} title={title} onTitle={updateTitle} />
-    </div>
-  );
-}
-
-function Property({
-  icon: Icon,
-  label,
-  children,
-}: {
-  icon: typeof Tags;
-  label: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="flex min-h-9 items-center rounded-xl px-2">
-      <div className="flex w-32 shrink-0 items-center gap-2 text-muted sm:w-40">
-        <Icon className="size-4" /> {label}
-      </div>
-      <div className="min-w-0 flex-1">{children}</div>
     </div>
   );
 }

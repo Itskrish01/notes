@@ -154,10 +154,10 @@ export function AIPanel({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <SheetContent aria-describedby={undefined}>
-        <div className="flex items-center justify-between gap-3 border-b border-line bg-[linear-gradient(180deg,var(--wash),var(--surface))] px-5 py-4">
+        <div className="flex items-center justify-between gap-3 border-b border-line bg-fog px-5 py-4">
           <div>
             <DialogPrimitive.Title className="flex items-center gap-2 text-[16px] font-semibold text-ink">
-              <span className="grid size-7 place-items-center rounded-lg bg-primary text-white">
+              <span className="grid size-7 place-items-center rounded-lg bg-primary text-on-primary">
                 <Sparkles className="size-3.5" />
               </span>
               AI co-writer
@@ -173,7 +173,7 @@ export function AIPanel({
           <div className="flex items-center gap-1">
             <Link
               href="/dashboard/billing"
-              className="inline-flex h-7 items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 font-mono text-[11.5px] font-medium shadow-sm hover:border-primary/40"
+              className="inline-flex h-7 items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 font-mono text-[11.5px] font-medium hover:border-primary/40"
             >
               <span className={cn("size-1.5 rounded-full", (credits ?? 1) <= 5 ? "bg-coral" : "bg-primary")} />
               {credits ?? "—"}
@@ -237,7 +237,7 @@ export function AIPanel({
               {result?.kind === "sentiment" && <SentimentCard raw={result.raw} />}
 
               {result?.kind === "html" && (
-                <div className="overflow-hidden rounded-2xl border border-primary/30 bg-surface shadow-glow">
+                <div className="overflow-hidden rounded-2xl border border-primary/30 bg-surface">
                   <div className="flex items-center justify-between border-b border-line bg-primary-tint/60 px-4 py-2">
                     <p className="flex items-center gap-1.5 text-caption font-medium text-primary">
                       <Sparkles className="size-3.5" />
@@ -290,11 +290,11 @@ export function AIPanel({
                   disabled={busy}
                   onClick={() => run(action)}
                   className={cn(
-                    "group flex items-center gap-2.5 rounded-2xl border border-line bg-surface p-2.5 text-left shadow-sm transition-[border-color,box-shadow] duration-150 hover:border-primary/40 hover:shadow-glow disabled:opacity-50",
+                    "group flex items-center gap-2.5 rounded-2xl border border-line bg-surface p-2.5 text-left transition-[border-color,box-shadow] duration-150 hover:border-primary/40 disabled:opacity-50",
                     running === action && "border-primary bg-primary-tint"
                   )}
                 >
-                  <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-primary-tint text-primary transition-colors group-hover:bg-primary group-hover:text-white">
+                  <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-primary-tint text-primary transition-colors group-hover:bg-primary group-hover:text-on-primary">
                     <Icon className="size-4" />
                   </span>
                   <span className="min-w-0">
@@ -315,7 +315,7 @@ export function AIPanel({
                   key={tone}
                   disabled={busy}
                   onClick={() => run("changeTone", { tone })}
-                  className="h-8 rounded-full border border-line bg-surface px-3.5 text-sm font-medium capitalize shadow-sm transition-colors duration-150 hover:border-primary hover:text-primary disabled:opacity-50"
+                  className="h-8 rounded-full border border-line bg-surface px-3.5 text-sm font-medium capitalize transition-colors duration-150 hover:border-primary hover:text-primary disabled:opacity-50"
                 >
                   {tone}
                 </button>
@@ -332,7 +332,7 @@ export function AIPanel({
                 <select
                   value={language}
                   onChange={(e) => setLanguage(e.target.value)}
-                  className="h-10 w-full appearance-none rounded-full border border-line bg-surface pl-9 pr-3 text-sm shadow-sm focus:border-azure focus:shadow-[0_0_0_4px_rgba(0,153,255,0.15)] focus:outline-none"
+                  className="h-10 w-full appearance-none rounded-full border border-line bg-surface pl-9 pr-3 text-sm focus:border-azure focus:outline-none"
                   aria-label="Target language"
                 >
                   {LANGUAGES.map((l) => (
@@ -354,7 +354,7 @@ export function AIPanel({
                 e.preventDefault();
                 if (prompt.trim() && promptWords <= CUSTOM_PROMPT_WORD_LIMIT) run("customPrompt", { userPrompt: prompt.trim() });
               }}
-              className="rounded-2xl border border-line bg-surface p-1.5 shadow-sm transition-[border-color,box-shadow] duration-200 focus-within:border-azure focus-within:shadow-[0_0_0_4px_rgba(0,153,255,0.15)]"
+              className="rounded-2xl border border-line bg-surface p-1.5 transition-[border-color,box-shadow] duration-200 focus-within:border-azure"
             >
               <textarea
                 value={prompt}

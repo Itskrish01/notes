@@ -37,8 +37,7 @@ export default async function NoteOgImage({ params }: { params: Promise<{ id: st
             borderRadius: 32,
             padding: "48px 60px",
             justifyContent: "space-between",
-            boxShadow: "0 24px 60px -24px rgba(2,5,32,0.4)",
-          }}
+                      }}
         >
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <OgLogo size={26} />

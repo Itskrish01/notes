@@ -1,16 +1,18 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-/** Rounded royal-blue badge with a white dog-eared page and spark. */
-export function LogoMark({ className }: { className?: string }) {
+/** Rounded ink badge with a dog-eared page and spark; inverts in dark mode. */
+export function LogoMark({ className, inverted = false }: { className?: string; inverted?: boolean }) {
+  const bg = inverted ? "#ffffff" : "var(--ink)";
+  const fg = inverted ? "#0a0a0a" : "var(--canvas)";
   return (
     <svg viewBox="0 0 32 32" aria-hidden className={cn("size-7", className)}>
-      <rect width="32" height="32" rx="9" fill="#145aff" />
-      <path d="M9.5 7h8.6l4.4 4.4V25H9.5z" fill="#fff" />
-      <path d="M18.1 7v4.4h4.4z" fill="#b6cbfd" />
+      <rect width="32" height="32" rx="9" fill={bg} />
+      <path d="M9.5 7h8.6l4.4 4.4V25H9.5z" fill={fg} />
+      <path d="M18.1 7v4.4h4.4z" fill="var(--muted)" />
       <path
         d="M15.8 13.6c.4 2.6 1.2 3.4 3.8 3.8-2.6.4-3.4 1.2-3.8 3.8-.4-2.6-1.2-3.4-3.8-3.8 2.6-.4 3.4-1.2 3.8-3.8z"
-        fill="#145aff"
+        fill={bg}
       />
     </svg>
   );

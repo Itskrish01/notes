@@ -10,13 +10,13 @@ const buttonVariants = cva(
       variant: {
         // Ghost-outline pill in royal blue — the primary action pattern.
         primary:
-          "border border-primary bg-surface text-primary shadow-[0_0_4px_-2px_rgba(20,90,255,0.3)] hover:bg-primary-tint hover:shadow-glow",
+          "border border-primary bg-surface text-primary hover:bg-primary-tint",
         // Solid blue — reserved for the single strongest conversion moment.
-        solid: "bg-primary text-white shadow-[0_8px_24px_-10px_rgba(20,90,255,0.7)] hover:bg-primary-hover",
+        solid: "bg-primary text-on-primary hover:bg-primary-hover",
         // Frosted pill for secondary actions over washes and gradients.
         frosted: "border border-white/70 bg-white/70 text-ink backdrop-blur-md hover:bg-white dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10",
         tint: "bg-primary-tint text-primary hover:bg-primary/15",
-        outline: "border border-line bg-surface text-text shadow-sm hover:border-line-strong hover:bg-hover",
+        outline: "border border-line bg-surface text-text hover:border-line-strong hover:bg-hover",
         ghost: "text-text hover:bg-hover",
         muted: "text-muted hover:bg-hover hover:text-text",
         link: "rounded-md px-0 text-primary underline-offset-4 hover:underline",
