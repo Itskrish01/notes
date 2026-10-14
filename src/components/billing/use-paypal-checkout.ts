@@ -42,6 +42,7 @@ export function usePayPalCheckout() {
   const [status, setStatus] = useState<CheckoutStatus>("loading");
   const [pending, setPending] = useState<CreditPackage | null>(null);
   const [capturing, setCapturing] = useState(false);
+  const [reason, setReason] = useState<string | null>(null);
   const session = useRef<OneTimePaymentSession | null>(null);
 
   useEffect(() => {
@@ -53,9 +54,16 @@ export function usePayPalCheckout() {
           enabled: boolean;
           clientId: string | null;
           environment: "production" | "sandbox";
+          deployment?: string;
+          reason?: string | null;
         };
         if (!config.enabled || !config.clientId) {
-          if (!cancelled) setStatus("unavailable");
+          if (!cancelled) {
+            setReason(
+              `${config.reason ?? "PayPal isn't configured"}${config.deployment ? ` for the ${config.deployment} environment` : ""}.`
+            );
+            setStatus("unavailable");
+          }
           return;
         }
 
@@ -69,7 +77,12 @@ export function usePayPalCheckout() {
         });
         const methods = await sdk.findEligibleMethods({ currencyCode: "USD" });
         if (!methods.isEligible("paypal")) {
-          if (!cancelled) setStatus("unavailable");
+          if (!cancelled) {
+            setReason(
+              `PayPal says this account isn't eligible in ${config.environment} mode — check that PAYPAL_ENV matches your client ID (sandbox vs live).`
+            );
+            setStatus("unavailable");
+          }
           return;
         }
 
@@ -100,7 +113,10 @@ export function usePayPalCheckout() {
         if (!cancelled) setStatus("ready");
       } catch (e) {
         console.error("[paypal] init failed", e);
-        if (!cancelled) setStatus("error");
+        if (!cancelled) {
+          setReason(e instanceof Error ? e.message : null);
+          setStatus("error");
+        }
       }
     })();
     return () => {
@@ -124,5 +140,5 @@ export function usePayPalCheckout() {
     }
   }, []);
 
-  return { status, checkout, pending, capturing };
+  return { status, reason, checkout, pending, capturing };
 }
