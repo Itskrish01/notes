@@ -222,36 +222,36 @@ function NoteEditorView({ note }: { note: Note }) {
   const mod = isMac() ? "⌘" : "Ctrl ";
 
   return (
-    <div className="relative min-h-dvh bg-surface">
+    <div className="relative min-h-dvh bg-canvas">
       {/* Top bar */}
-      <div className="sticky top-12 z-30 bg-surface/95 backdrop-blur lg:top-0">
-        <div className="flex h-11 items-center gap-1 px-3 lg:pl-12">
+      <div className="sticky top-14 z-30 border-b border-line/70 bg-canvas/80 backdrop-blur-xl lg:top-0">
+        <div className="flex h-14 items-center gap-1 px-3 lg:pl-14 lg:pr-4">
           <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-0.5 text-sm">
-            <Link href="/dashboard" className="shrink-0 rounded-md px-1.5 py-1 text-ink/55 hover:bg-hover hover:text-ink">
+            <Link href="/dashboard" className="shrink-0 rounded-full px-2.5 py-1 text-body hover:bg-hover hover:text-primary">
               Notes
             </Link>
-            <ChevronRight className="size-3.5 shrink-0 text-ink/30" />
-            <span className="truncate rounded-md px-1.5 py-1 text-ink/85">{title || "Untitled"}</span>
+            <ChevronRight className="size-3.5 shrink-0 text-muted" />
+            <span className="truncate px-1.5 py-1 font-medium text-ink">{title || "Untitled"}</span>
           </nav>
           <SaveStatus status={status} updatedAt={note.updatedAt} />
 
-          <div className="ml-auto flex shrink-0 items-center gap-0.5">
-            <Button variant="ghost" size="sm" onClick={() => openShare(note.id)} className={note.isPublic ? "text-primary" : undefined}>
+          <div className="ml-auto flex shrink-0 items-center gap-1">
+            <Button variant={note.isPublic ? "tint" : "ghost"} size="sm" onClick={() => openShare(note.id)}>
               {note.isPublic && <Globe2 />}
               {note.isPublic ? "Published" : "Share"}
             </Button>
             <Tooltip content={note.isFavorite ? "Remove from favorites" : "Add to favorites"}>
               <button
                 onClick={() => void patchNote(note.id, { isFavorite: !note.isFavorite })}
-                className="grid size-8 place-items-center rounded-md text-ink/55 hover:bg-hover hover:text-ink"
+                className="grid size-8 place-items-center rounded-full text-body hover:bg-hover hover:text-ink"
                 aria-pressed={note.isFavorite}
                 aria-label="Favorite"
               >
-                <Star className={cn("size-[18px]", note.isFavorite && "fill-marigold text-marigold")} />
+                <Star className={cn("size-[18px]", note.isFavorite && "fill-amber text-amber")} />
               </button>
             </Tooltip>
             <Tooltip content="AI co-writer" shortcut={`${mod}J`}>
-              <Button variant="tint" size="sm" className="ml-0.5" onClick={() => setAiOpen(true)}>
+              <Button variant="primary" size="sm" className="ml-0.5" onClick={() => setAiOpen(true)}>
                 <Sparkles /> <span className="hidden sm:inline">Ask AI</span>
               </Button>
             </Tooltip>
@@ -259,7 +259,7 @@ function NoteEditorView({ note }: { note: Note }) {
           </div>
         </div>
         {editor && (
-          <div className="hidden justify-center px-4 pb-2 md:flex">
+          <div className="hidden justify-center px-4 pb-2.5 md:flex">
             <EditorToolbar
               editor={editor}
               onLink={() => setLinkOpen(true)}
@@ -271,21 +271,22 @@ function NoteEditorView({ note }: { note: Note }) {
       </div>
 
       {note.isArchived && (
-        <div className="flex flex-wrap items-center justify-center gap-3 bg-danger px-4 py-2 text-sm text-white">
-          This note is in your archive.
+        <div className="mx-auto mt-4 flex max-w-[860px] flex-wrap items-center justify-center gap-3 rounded-full border border-amber/40 bg-amber/10 px-4 py-2 text-sm text-text">
+          <span className="size-1.5 rounded-full bg-amber" /> This note is in your archive.
           <button
             onClick={() => {
               void patchNote(note.id, { isArchived: false });
               toast.success("Note restored");
             }}
-            className="inline-flex items-center gap-1.5 rounded-md border border-white/60 px-2 py-0.5 font-medium hover:bg-white/10"
+            className="inline-flex items-center gap-1.5 rounded-full border border-primary bg-surface px-3 py-0.5 font-medium text-primary hover:bg-primary-tint"
           >
             <ArchiveRestore className="size-3.5" /> Restore
           </button>
         </div>
       )}
 
-      <article className="mx-auto max-w-[720px] px-6 pb-10 pt-12 sm:px-10 sm:pt-20">
+      <div className="px-0 pb-16 sm:px-4 sm:pt-6 lg:px-8">
+      <article className="mx-auto max-w-[860px] bg-surface px-6 pb-16 pt-10 sm:rounded-[32px] sm:border sm:border-line sm:px-16 sm:pt-16 sm:shadow-card">
         <textarea
           ref={titleEl}
           value={title}
@@ -299,22 +300,22 @@ function NoteEditorView({ note }: { note: Note }) {
           }}
           placeholder="Untitled"
           aria-label="Note title"
-          className="w-full resize-none overflow-hidden bg-transparent text-[34px] font-bold leading-[1.15] tracking-[-0.025em] placeholder:text-ink/20 focus:outline-none sm:text-[40px]"
+          className="w-full resize-none overflow-hidden bg-transparent text-[34px] font-semibold leading-[1.1] tracking-[-0.035em] text-ink placeholder:text-line-strong focus:outline-none sm:text-[44px]"
         />
 
         {/* Properties */}
-        <div className="mt-5 space-y-0.5 text-sm">
+        <div className="mt-6 space-y-0.5 rounded-2xl bg-fog/60 p-2 text-sm">
           <Property icon={Tags} label="Tags">
             <TagPicker note={note} />
           </Property>
           <Property icon={CalendarDays} label="Created">
-            <span className="px-1.5 text-ink/80">{formatDate(note.createdAt)}</span>
+            <span className="px-1.5 text-text">{formatDate(note.createdAt)}</span>
           </Property>
           <Property icon={Clock} label="Last edited">
-            <span className="px-1.5 text-ink/80">{relativeTime(note.updatedAt)}</span>
+            <span className="px-1.5 text-text">{relativeTime(note.updatedAt)}</span>
           </Property>
           <Property icon={AlignLeft} label="Length">
-            <span className="px-1.5 text-ink/80">
+            <span className="px-1.5 text-text">
               {words.toLocaleString()} words · {readingTime(words)}
             </span>
           </Property>
@@ -322,16 +323,17 @@ function NoteEditorView({ note }: { note: Note }) {
             <button
               onClick={() => openShare(note.id)}
               className={cn(
-                "rounded-full px-2 py-0.5 text-caption font-medium transition-opacity hover:opacity-80",
-                note.isPublic ? "bg-primary text-white" : "bg-active text-ink/70"
+                "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-caption font-medium transition-colors",
+                note.isPublic ? "border-mint/40 bg-mint/10 text-[#0f9d24]" : "border-line bg-surface text-body hover:border-line-strong"
               )}
             >
+              <span className={cn("size-1.5 rounded-full", note.isPublic ? "bg-mint" : "bg-muted")} />
               {note.isPublic ? "Published" : "Private"}
             </button>
           </Property>
         </div>
 
-        <div className="mt-6 border-t border-line pt-6">
+        <div className="mt-8">
           {editor ? (
             <>
               <EditorContent editor={editor} />
@@ -340,10 +342,11 @@ function NoteEditorView({ note }: { note: Note }) {
               <MathDialog editor={editor} state={mathEdit} onClose={() => setMathEdit(null)} />
             </>
           ) : (
-            <div className="note-prose min-h-[50vh] text-ink/40">Loading editor…</div>
+            <div className="note-prose min-h-[50vh] text-muted">Loading editor…</div>
           )}
         </div>
       </article>
+      </div>
 
       <AIPanel open={aiOpen} onOpenChange={setAiOpen} editor={editor} title={title} onTitle={updateTitle} />
     </div>
@@ -360,8 +363,8 @@ function Property({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-8 items-center">
-      <div className="flex w-32 shrink-0 items-center gap-1.5 text-ink/50 sm:w-40">
+    <div className="flex min-h-9 items-center rounded-xl px-2">
+      <div className="flex w-32 shrink-0 items-center gap-2 text-muted sm:w-40">
         <Icon className="size-4" /> {label}
       </div>
       <div className="min-w-0 flex-1">{children}</div>
@@ -377,15 +380,15 @@ function SaveStatus({ status, updatedAt }: { status: SaveState; updatedAt: numbe
   }, []);
 
   const content = {
-    pending: { icon: null, label: "Editing" },
-    saving: { icon: <LoadingDots className="text-ink/40" />, label: "Saving" },
-    saved: { icon: null, label: `Saved · ${relativeTime(updatedAt)}` },
+    pending: { icon: <span className="size-1.5 rounded-full bg-amber" />, label: "Editing" },
+    saving: { icon: <LoadingDots className="text-muted" />, label: "Saving" },
+    saved: { icon: <span className="size-1.5 rounded-full bg-mint" />, label: `Saved · ${relativeTime(updatedAt)}` },
     offline: { icon: <CloudOff className="size-3.5" />, label: "Saved on this device" },
     error: { icon: <AlertTriangle className="size-3.5 text-danger" />, label: "Couldn't save — will retry" },
   }[status];
 
   return (
-    <div role="status" aria-live="polite" className="ml-2 hidden min-w-0 items-center gap-1.5 text-caption text-ink/40 sm:flex">
+    <div role="status" aria-live="polite" className="ml-2 hidden min-w-0 items-center gap-1.5 rounded-full bg-fog px-2.5 py-1 text-caption text-muted sm:flex">
       {content.icon}
       <span className="truncate">{content.label}</span>
     </div>

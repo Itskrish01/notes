@@ -80,13 +80,13 @@ const SlashMenu = forwardRef<MenuHandle, SuggestionProps<SlashItem, SlashItem>>(
   return (
     <div
       ref={listRef}
-      className="thin-scrollbar z-50 max-h-[320px] w-[280px] overflow-y-auto rounded-lg bg-surface p-1 text-ink shadow-float animate-in fade-in-0 zoom-in-95"
+      className="thin-scrollbar z-50 max-h-[320px] w-[280px] overflow-y-auto rounded-2xl border border-line bg-surface p-1.5 text-ink shadow-float animate-in fade-in-0 zoom-in-95"
     >
       {props.items.length === 0 ? (
-        <p className="px-2 py-2 text-sm text-ink/45">No results</p>
+        <p className="px-2 py-2 text-sm text-muted">No results</p>
       ) : (
         <>
-          <p className="px-2 pb-1 pt-1.5 text-caption font-medium text-ink/45">Blocks</p>
+          <p className="px-2 pb-1 pt-1.5 text-caption font-medium text-muted">Blocks</p>
           {props.items.map((item, i) => {
             const Icon = item.icon;
             return (
@@ -96,21 +96,21 @@ const SlashMenu = forwardRef<MenuHandle, SuggestionProps<SlashItem, SlashItem>>(
                 onMouseEnter={() => setIndex(i)}
                 onClick={() => props.command(item)}
                 className={cn(
-                  "flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-left transition-colors duration-100",
-                  i === index && "bg-hover"
+                  "flex w-full items-center gap-2.5 rounded-xl px-2 py-1.5 text-left transition-colors duration-100",
+                  i === index && "bg-primary-tint"
                 )}
               >
                 <span
                   className={cn(
-                    "grid size-9 shrink-0 place-items-center rounded-md border border-line bg-surface",
+                    "grid size-9 shrink-0 place-items-center rounded-xl border border-line bg-surface shadow-sm",
                     item.title === "Ask AI" && "border-transparent bg-primary-tint text-primary"
                   )}
                 >
                   <Icon className="size-[18px]" />
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-sm">{item.title}</span>
-                  <span className="block truncate text-caption text-ink/45">{item.hint}</span>
+                  <span className="block text-sm font-medium text-ink">{item.title}</span>
+                  <span className="block truncate text-caption text-muted">{item.hint}</span>
                 </span>
               </button>
             );

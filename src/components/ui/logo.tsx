@@ -1,19 +1,17 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-/** A dog-eared page with a spark — the Notes AI mark. */
+/** Rounded royal-blue badge with a white dog-eared page and spark. */
 export function LogoMark({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden className={cn("size-6", className)}>
+    <svg viewBox="0 0 32 32" aria-hidden className={cn("size-7", className)}>
+      <rect width="32" height="32" rx="9" fill="#145aff" />
+      <path d="M9.5 7h8.6l4.4 4.4V25H9.5z" fill="#fff" />
+      <path d="M18.1 7v4.4h4.4z" fill="#b6cbfd" />
       <path
-        d="M5 3.5h9.5L19 8v12.5H5z"
-        fill="var(--surface)"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinejoin="round"
+        d="M15.8 13.6c.4 2.6 1.2 3.4 3.8 3.8-2.6.4-3.4 1.2-3.8 3.8-.4-2.6-1.2-3.4-3.8-3.8 2.6-.4 3.4-1.2 3.8-3.8z"
+        fill="#145aff"
       />
-      <path d="M14.5 3.5V8H19" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-      <path d="M11 11.2c.35 2.3 1.1 3.05 3.4 3.4-2.3.35-3.05 1.1-3.4 3.4-.35-2.3-1.1-3.05-3.4-3.4 2.3-.35 3.05-1.1 3.4-3.4Z" fill="#0075de" />
     </svg>
   );
 }
@@ -30,11 +28,11 @@ export function Logo({
   return (
     <Link
       href={href}
-      className={cn("inline-flex items-center gap-2 text-[17px] font-semibold tracking-[-0.01em]", className)}
+      className={cn("inline-flex items-center gap-2 text-[17px] font-semibold tracking-[-0.02em] text-ink", className)}
       aria-label="Notes AI home"
     >
       <LogoMark />
-      {showWordmark && <span>Notes AI</span>}
+      {showWordmark && <span>notes ai</span>}
     </Link>
   );
 }

@@ -1,5 +1,4 @@
 import { cn } from "@/lib/utils";
-import { CharacterMark } from "./marks";
 
 export function EmptyState({
   icon,
@@ -7,7 +6,6 @@ export function EmptyState({
   description,
   action,
   className,
-  character = 2,
 }: {
   icon?: React.ReactNode;
   title: string;
@@ -19,21 +17,19 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "flex flex-col items-center rounded-xl border border-line bg-surface px-6 py-14 text-center",
+        "relative flex flex-col items-center overflow-hidden rounded-3xl border border-line bg-surface px-6 py-16 text-center shadow-sm",
         className
       )}
     >
-      <div className="relative">
-        <CharacterMark variant={character} size={52} className="animate-bob" />
-        {icon && (
-          <span className="absolute -bottom-1 -right-2 grid size-6 place-items-center rounded-full border border-line bg-surface text-ink/70 [&_svg]:size-3.5">
-            {icon}
-          </span>
-        )}
-      </div>
-      <h3 className="mt-5 text-heading-sm font-semibold">{title}</h3>
-      {description && <p className="mt-1.5 max-w-sm text-[15px] text-body">{description}</p>}
-      {action && <div className="mt-6">{action}</div>}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-wash to-transparent" />
+      {icon && (
+        <span className="relative grid size-12 place-items-center rounded-2xl border border-line bg-surface text-primary shadow-card [&_svg]:size-5">
+          {icon}
+        </span>
+      )}
+      <h3 className="relative mt-5 text-heading-sm font-semibold text-ink">{title}</h3>
+      {description && <p className="relative mt-1.5 max-w-sm text-[15px] text-body">{description}</p>}
+      {action && <div className="relative mt-6">{action}</div>}
     </div>
   );
 }

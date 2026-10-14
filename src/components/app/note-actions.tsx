@@ -101,7 +101,7 @@ export function NoteActionsMenu({
         <DropdownMenuTrigger
           onClick={(e) => e.stopPropagation()}
           className={cn(
-            "grid size-7 place-items-center rounded-md text-ink/50 transition-colors hover:bg-hover hover:text-ink data-[state=open]:bg-hover",
+            "grid size-7 place-items-center rounded-full text-muted transition-colors hover:bg-hover hover:text-ink data-[state=open]:bg-hover",
             className
           )}
           aria-label="Note options"
