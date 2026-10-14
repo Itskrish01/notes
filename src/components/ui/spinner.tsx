@@ -11,5 +11,5 @@ export function Spinner({ className }: { className?: string }) {
 }
 
 export function Skeleton({ className }: { className?: string }) {
-  return <div className={cn("animate-pulse rounded-lg bg-active", className)} />;
+  return <div className={cn("animate-pulse rounded-xl bg-fog", className)} />;
 }

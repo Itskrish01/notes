@@ -71,15 +71,15 @@ export function ShareDialog({ noteId, onClose }: { noteId: string | null; onClos
           </DialogDescription>
         </DialogHeader>
 
-        <div className="flex items-center gap-3 rounded-lg border border-line p-3">
+        <div className="flex items-center gap-3 rounded-2xl border border-line bg-canvas p-3.5">
           <span
-            className={`grid size-9 shrink-0 place-items-center rounded-lg ${note?.isPublic ? "bg-primary-tint text-primary" : "bg-active text-ink/60"}`}
+            className={`grid size-10 shrink-0 place-items-center rounded-xl ${note?.isPublic ? "bg-primary-tint text-primary" : "bg-fog text-body"}`}
           >
             {note?.isPublic ? <Globe2 className="size-[18px]" /> : <Lock className="size-[18px]" />}
           </span>
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-medium">{note?.isPublic ? "Published to the web" : "Private"}</p>
-            <p className="text-caption text-ink/50">
+            <p className="text-sm font-medium text-ink">{note?.isPublic ? "Published to the web" : "Private"}</p>
+            <p className="text-caption text-muted">
               {note?.isPublic ? "Anyone with the link can view" : "Only you can see this note"}
             </p>
           </div>
@@ -89,7 +89,7 @@ export function ShareDialog({ noteId, onClose }: { noteId: string | null; onClos
         {note?.isPublic && (
           <div className="mt-4 animate-rise space-y-4">
             <div className="flex gap-2">
-              <div className="flex h-9 min-w-0 flex-1 items-center rounded-lg border border-line bg-canvas px-3 text-sm text-ink/70">
+              <div className="flex h-10 min-w-0 flex-1 items-center rounded-full border border-line bg-canvas px-4 font-mono text-[12.5px] text-body">
                 <span className="truncate">{publicUrl(note.id)}</span>
               </div>
               <Button variant="primary" onClick={copy}>
@@ -99,10 +99,10 @@ export function ShareDialog({ noteId, onClose }: { noteId: string | null; onClos
             </div>
             <div className="flex items-center justify-between gap-3">
               <div className="flex gap-2 text-sm">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-active px-3 py-1">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1 font-mono text-[12.5px]">
                   <ThumbsUp className="size-4" /> {stats?.likes ?? "–"}
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-active px-3 py-1">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1 font-mono text-[12.5px]">
                   <ThumbsDown className="size-4" /> {stats?.dislikes ?? "–"}
                 </span>
               </div>

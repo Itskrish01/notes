@@ -49,14 +49,14 @@ export function CommandMenu({
   }
 
   const item =
-    "flex h-9 cursor-pointer items-center gap-2.5 rounded-md px-2 text-sm text-ink/90 outline-none data-[selected=true]:bg-hover [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-ink/50";
+    "flex h-10 cursor-pointer items-center gap-2.5 rounded-xl px-2.5 text-sm text-text outline-none data-[selected=true]:bg-primary-tint data-[selected=true]:text-primary data-[selected=true]:[&_svg]:text-primary [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted";
   const group =
-    "[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:pb-1 [&_[cmdk-group-heading]]:pt-3 [&_[cmdk-group-heading]]:text-caption [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-ink/45";
+    "[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:pb-1 [&_[cmdk-group-heading]]:pt-3 [&_[cmdk-group-heading]]:text-caption [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted";
 
   return (
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/25 data-[state=open]:animate-in data-[state=open]:fade-in-0" />
+        <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-midnight/30 backdrop-blur-[2px] data-[state=open]:animate-in data-[state=open]:fade-in-0" />
         <DialogPrimitive.Content
           className="fixed left-1/2 top-[12vh] z-50 w-[calc(100%-24px)] max-w-[620px] -translate-x-1/2 overflow-hidden rounded-xl bg-surface text-ink shadow-float data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-[0.98]"
           aria-describedby={undefined}
@@ -75,18 +75,18 @@ export function CommandMenu({
             }}
           >
             <div className="flex items-center gap-2.5 border-b border-line px-4">
-              <Search className="size-[18px] text-ink/40" />
+              <Search className="size-[18px] text-muted" />
               <Command.Input
                 autoFocus
                 value={search}
                 onValueChange={setSearch}
                 placeholder="Search notes, tags and actions…"
-                className="h-12 flex-1 bg-transparent text-[16px] outline-none placeholder:text-ink/35"
+                className="h-12 flex-1 bg-transparent text-[16px] outline-none placeholder:text-muted"
               />
-              <kbd className="rounded bg-active px-1.5 py-0.5 text-caption text-ink/45">Esc</kbd>
+              <kbd className="rounded-md border border-line bg-surface px-1.5 py-0.5 font-mono text-[10px] text-muted">Esc</kbd>
             </div>
             <Command.List className="thin-scrollbar max-h-[min(60vh,440px)] overflow-y-auto p-1.5">
-              <Command.Empty className="px-4 py-10 text-center text-sm text-ink/45">
+              <Command.Empty className="px-4 py-10 text-center text-sm text-muted">
                 Nothing matches “{search}”.
               </Command.Empty>
 
@@ -128,7 +128,7 @@ export function CommandMenu({
                     >
                       {note.isArchived ? <Archive /> : note.isFavorite ? <Star /> : <FileText />}
                       <span className="min-w-0 flex-1 truncate">{note.title || "Untitled"}</span>
-                      <span className="shrink-0 text-caption text-ink/40">{relativeTime(note.updatedAt)}</span>
+                      <span className="shrink-0 text-caption text-muted">{relativeTime(note.updatedAt)}</span>
                     </Command.Item>
                   ))}
                 </Command.Group>

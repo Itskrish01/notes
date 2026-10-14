@@ -1,9 +1,15 @@
 import { ImageResponse } from "next/og";
-import { OG_SIZE, OgFace, OgLogo, ogFonts } from "@/lib/og";
+import { OG, OG_SIZE, OgDot, OgLogo, ogFonts } from "@/lib/og";
 
-export const alt = "Notes AI — write it down, let AI polish it";
+export const alt = "Notes AI — notes that write back";
 export const size = OG_SIZE;
 export const contentType = "image/png";
+
+const COLUMNS = [
+  { title: "Ideas", dot: OG.cobalt, cards: ["Offline-first sync", "Podcast outline"] },
+  { title: "Drafting", dot: OG.amber, cards: ["Q4 product memo", "Onboarding emails"] },
+  { title: "Published", dot: OG.mint, cards: ["How we write specs"] },
+];
 
 export default async function OpengraphImage() {
   return new ImageResponse(
@@ -13,94 +19,151 @@ export default async function OpengraphImage() {
           width: "100%",
           height: "100%",
           display: "flex",
-          background: "#f6f5f4",
+          flexDirection: "column",
+          background: OG.canvas,
           fontFamily: "Inter",
-          color: "#000",
-          padding: "64px 72px",
+          color: OG.ink,
+          position: "relative",
         }}
       >
-        <div style={{ display: "flex", flexDirection: "column", flex: 1, justifyContent: "space-between" }}>
-          <OgLogo />
-          <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ display: "flex", fontSize: 84, fontWeight: 700, letterSpacing: -4, lineHeight: 1 }}>
-              Write it down.
-            </div>
-            <div style={{ display: "flex", alignItems: "center", fontSize: 84, fontWeight: 700, letterSpacing: -4, lineHeight: 1, marginTop: 10 }}>
-              Let AI
-              <div style={{ display: "flex", background: "#f6d5b8", borderRadius: 999, padding: "0 26px 8px", margin: "0 18px" }}>
-                polish
-              </div>
-              it.
-            </div>
-            <div style={{ display: "flex", fontFamily: "Serif", fontSize: 30, color: "#615d59", marginTop: 30, maxWidth: 620, lineHeight: 1.4 }}>
-              A warm notebook with an AI co-writer.
-            </div>
-          </div>
-          <div style={{ display: "flex", gap: 12 }}>
-            {["Summarize", "Translate", "Fix grammar", "Key points"].map((t, i) => (
-              <div
-                key={t}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 10,
-                  fontSize: 22,
-                  fontWeight: 500,
-                  background: "#fff",
-                  border: "1px solid rgba(0,0,0,0.08)",
-                  borderRadius: 999,
-                  padding: "10px 20px",
-                }}
-              >
-                <div style={{ display: "flex", width: 12, height: 12, borderRadius: 12, background: ["#ffb110", "#f64932", "#62aef0", "#02093a"][i] }} />
-                {t}
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", alignSelf: "center", gap: 26 }}>
-        <div style={{ display: "flex", marginLeft: 8 }}>
-          {[0, 1, 2, 3, 4].map((v) => (
-            <OgFace key={v} variant={v} size={58} />
-          ))}
-        </div>
+        {/* blue band */}
         <div
           style={{
             display: "flex",
-            flexDirection: "column",
-            width: 330,
-            background: "#ffb110",
-            borderRadius: 16,
-            padding: 22,
+            position: "absolute",
+            left: 16,
+            right: 16,
+            bottom: 16,
+            top: 330,
+            borderRadius: 44,
+            backgroundImage: `linear-gradient(180deg, ${OG.royal} 0%, ${OG.royalSoft} 100%)`,
           }}
-        >
+        />
+
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", padding: "52px 72px 0" }}>
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            <OgLogo size={28} />
+            <div style={{ display: "flex", fontSize: 76, fontWeight: 600, letterSpacing: -3, lineHeight: 1, marginTop: 40 }}>
+              Notes that
+            </div>
+            <div style={{ display: "flex", fontSize: 76, fontWeight: 600, letterSpacing: -3, lineHeight: 1.05, color: OG.royal }}>
+              write back.
+            </div>
+          </div>
           <div
             style={{
               display: "flex",
-              flexDirection: "column",
+              alignItems: "center",
+              gap: 10,
+              marginTop: 4,
+              fontSize: 20,
+              fontWeight: 500,
               background: "#fff",
-              borderRadius: 12,
-              padding: 22,
-              boxShadow: "0 4px 12px rgba(0,0,0,0.12)",
+              border: `1px solid ${OG.line}`,
+              borderRadius: 999,
+              padding: "8px 18px 8px 8px",
             }}
           >
-            <div style={{ display: "flex", fontSize: 26, fontWeight: 700, letterSpacing: -0.8, lineHeight: 1.15 }}>
-              Field notes on slow software
-            </div>
-            <div style={{ display: "flex", gap: 8, marginTop: 14 }}>
-              <div style={{ display: "flex", fontSize: 16, background: "#d3e5ef", color: "#183347", borderRadius: 4, padding: "2px 8px" }}>research</div>
-              <div style={{ display: "flex", fontSize: 16, background: "#f5e0e9", color: "#4c2337", borderRadius: 4, padding: "2px 8px" }}>product</div>
-            </div>
-            <div style={{ display: "flex", fontSize: 17, color: "#615d59", marginTop: 14, lineHeight: 1.45 }}>
-              The best tools feel like paper: they wait for you.
-            </div>
-            <div style={{ display: "flex", gap: 8, marginTop: 18 }}>
-              <div style={{ display: "flex", fontSize: 15, fontWeight: 500, color: "#fff", background: "#0075de", borderRadius: 8, padding: "6px 12px" }}>Replace</div>
-              <div style={{ display: "flex", fontSize: 15, fontWeight: 500, color: "#0075de", background: "#e6f3fe", borderRadius: 8, padding: "6px 12px" }}>Insert below</div>
-            </div>
+            <div style={{ display: "flex", background: OG.royal, color: "#fff", borderRadius: 999, padding: "4px 12px", fontSize: 16 }}>New</div>
+            AI co-writer by Groq
           </div>
         </div>
+
+        {/* product card */}
+        <div
+          style={{
+            display: "flex",
+            position: "absolute",
+            left: 72,
+            right: 72,
+            top: 290,
+            height: 300,
+            background: "rgba(255,255,255,0.7)",
+            border: "1px solid rgba(255,255,255,0.8)",
+            borderRadius: 28,
+            padding: 10,
+            boxShadow: "0 24px 60px -24px rgba(2,5,32,0.35)",
+          }}
+        >
+          <div style={{ display: "flex", flex: 1, background: OG.canvas, borderRadius: 20, border: `1px solid ${OG.line}`, padding: 22, gap: 14 }}>
+            {COLUMNS.map((col) => (
+              <div key={col.title} style={{ display: "flex", flexDirection: "column", flex: 1, background: OG.fog, borderRadius: 16, padding: 10 }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 17, fontWeight: 500, padding: "2px 6px 10px" }}>
+                  <OgDot color={col.dot} size={8} />
+                  {col.title}
+                  <div style={{ display: "flex", marginLeft: "auto", fontFamily: "Mono", color: OG.royal, fontSize: 15 }}>{col.cards.length}</div>
+                </div>
+                {col.cards.map((c) => (
+                  <div
+                    key={c}
+                    style={{
+                      display: "flex",
+                      flexDirection: "column",
+                      background: "#fff",
+                      border: `1px solid ${OG.line}`,
+                      borderRadius: 10,
+                      padding: "12px 14px",
+                      marginBottom: 8,
+                    }}
+                  >
+                    <div style={{ display: "flex", fontSize: 17, fontWeight: 500 }}>{c}</div>
+                    <div style={{ display: "flex", justifyContent: "space-between", marginTop: 10 }}>
+                      <div style={{ display: "flex", fontSize: 13, color: OG.body, background: OG.fog, borderRadius: 999, padding: "2px 10px" }}>
+                        note
+                      </div>
+                      <div style={{ display: "flex", fontFamily: "Mono", fontSize: 12, color: OG.muted }}>2m</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ))}
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                width: 300,
+                background: "#fff",
+                border: `1px solid ${OG.line}`,
+                borderRadius: 16,
+                padding: 16,
+                boxShadow: "0 12px 32px -12px rgba(20,90,255,0.35)",
+              }}
+            >
+              <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 16, fontWeight: 600 }}>
+                <OgDot color={OG.royal} size={8} /> AI co-writer
+              </div>
+              <div style={{ display: "flex", gap: 6, marginTop: 12 }}>
+                {["Summarize", "Translate"].map((t, i) => (
+                  <div
+                    key={t}
+                    style={{
+                      display: "flex",
+                      fontSize: 13,
+                      fontWeight: 500,
+                      borderRadius: 999,
+                      padding: "4px 10px",
+                      border: `1px solid ${i === 0 ? OG.royal : OG.line}`,
+                      color: i === 0 ? OG.royal : OG.body,
+                      background: i === 0 ? OG.wash : "#fff",
+                    }}
+                  >
+                    {t}
+                  </div>
+                ))}
+              </div>
+              <div style={{ display: "flex", fontSize: 15, lineHeight: 1.45, color: OG.body, marginTop: 12 }}>
+                Calm tools work offline, stay quiet, and let you write first.
+              </div>
+              <div style={{ display: "flex", gap: 6, marginTop: "auto" }}>
+                <div style={{ display: "flex", fontSize: 13, fontWeight: 500, color: OG.royal, border: `1px solid ${OG.royal}`, borderRadius: 999, padding: "4px 12px" }}>
+                  Replace
+                </div>
+                <div style={{ display: "flex", fontSize: 13, fontWeight: 500, color: OG.body, background: OG.fog, borderRadius: 999, padding: "4px 12px" }}>
+                  Insert below
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     ),

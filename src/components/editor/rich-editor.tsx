@@ -154,8 +154,8 @@ function ToolButton({
         onMouseDown={(e) => e.preventDefault()}
         onClick={onClick}
         className={cn(
-          "grid size-8 shrink-0 place-items-center rounded-md transition-colors duration-150 disabled:opacity-30 [&_svg]:size-4",
-          active ? "bg-active text-ink" : "text-ink/55 hover:bg-hover hover:text-ink"
+          "grid size-8 shrink-0 place-items-center rounded-full transition-colors duration-150 disabled:opacity-30 [&_svg]:size-4",
+          active ? "bg-primary-tint text-primary" : "text-body hover:bg-hover hover:text-ink"
         )}
       >
         {children}
@@ -164,7 +164,7 @@ function ToolButton({
   );
 }
 
-const Divider = () => <span className="mx-1 h-5 w-px shrink-0 bg-line-strong" />;
+const Divider = () => <span className="mx-1 h-5 w-px shrink-0 bg-line" />;
 
 export function EditorToolbar({
   editor,
@@ -207,7 +207,7 @@ export function EditorToolbar({
       role="toolbar"
       aria-label="Formatting"
       className={cn(
-        "no-scrollbar flex items-center gap-0.5 overflow-x-auto rounded-lg border border-line bg-surface p-1",
+        "no-scrollbar flex items-center gap-0.5 overflow-x-auto rounded-full border border-line bg-surface p-1 shadow-sm",
         className
       )}
     >
@@ -304,12 +304,12 @@ export function SelectionBubble({
       shouldShow={({ editor: e, from, to }) =>
         from !== to && !e.isActive("codeBlock") && !e.isActive("inlineMath") && !e.isActive("blockMath")
       }
-      className="flex items-center gap-0.5 rounded-lg bg-surface p-1 text-ink shadow-float"
+      className="flex items-center gap-0.5 rounded-full border border-line bg-surface p-1 text-ink shadow-float"
     >
       <button
         onMouseDown={(e) => e.preventDefault()}
         onClick={onAskAI}
-        className="mr-0.5 flex h-7 items-center gap-1.5 rounded-md px-2 text-sm font-medium text-primary transition-colors hover:bg-primary-tint"
+        className="mr-0.5 flex h-7 items-center gap-1.5 rounded-full bg-primary-tint px-2.5 text-sm font-medium text-primary transition-colors hover:bg-primary/15"
       >
         <Sparkles className="size-4" /> Ask AI
       </button>
@@ -323,7 +323,7 @@ export function SelectionBubble({
           aria-label={label}
           onMouseDown={(e) => e.preventDefault()}
           onClick={run}
-          className={cn("grid size-7 place-items-center rounded-md transition-colors", on ? "bg-active text-ink" : "text-ink/60 hover:bg-hover hover:text-ink")}
+          className={cn("grid size-7 place-items-center rounded-full transition-colors", on ? "bg-primary-tint text-primary" : "text-body hover:bg-hover hover:text-ink")}
         >
           <Icon className="size-4" />
         </button>
@@ -332,7 +332,7 @@ export function SelectionBubble({
         aria-label={s.link ? "Remove link" : "Add link"}
         onMouseDown={(e) => e.preventDefault()}
         onClick={() => (s.link ? editor.chain().focus().unsetLink().run() : onLink())}
-        className="grid size-7 place-items-center rounded-md text-ink/60 transition-colors hover:bg-hover hover:text-ink"
+        className="grid size-7 place-items-center rounded-full text-body transition-colors hover:bg-hover hover:text-ink"
       >
         {s.link ? <Unlink className="size-4" /> : <Link2 className="size-4" />}
       </button>
@@ -460,8 +460,8 @@ export function MathDialog({
         <DialogHeader>
           <DialogTitle>{state?.pos !== undefined ? "Edit equation" : "Insert equation"}</DialogTitle>
           <DialogDescription>
-            Write LaTeX. Tip: type <code className="rounded bg-active px-1">$$x^2$$</code> inline or{" "}
-            <code className="rounded bg-active px-1">$$$…$$$</code> on its own line while writing.
+            Write LaTeX. Tip: type <code className="rounded bg-primary-tint px-1 text-primary">$$x^2$$</code> inline or{" "}
+            <code className="rounded bg-primary-tint px-1 text-primary">$$$…$$$</code> on its own line while writing.
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={save} className="space-y-4">
@@ -473,8 +473,8 @@ export function MathDialog({
                   type="button"
                   onClick={() => setKind(k)}
                   className={cn(
-                    "rounded-md px-3 py-1 text-sm font-medium transition-colors",
-                    kind === k ? "bg-primary-tint text-primary" : "text-ink/60 hover:bg-hover"
+                    "rounded-full px-3 py-1 text-sm font-medium transition-colors",
+                    kind === k ? "bg-primary-tint text-primary" : "text-body hover:bg-hover"
                   )}
                 >
                   {k === "inline" ? "Inline" : "Display block"}
@@ -493,7 +493,7 @@ export function MathDialog({
             }}
           />
           <div
-            className="min-h-16 overflow-x-auto rounded-lg border border-dashed border-line-strong px-4 py-4 text-center text-lg"
+            className="min-h-16 overflow-x-auto rounded-2xl border border-dashed border-line-strong bg-fog/50 px-4 py-4 text-center text-lg"
             dangerouslySetInnerHTML={{ __html: preview }}
           />
           <div className="flex justify-end gap-2">

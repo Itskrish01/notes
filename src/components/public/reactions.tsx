@@ -86,7 +86,7 @@ export function Reactions({
       aria-label={label}
       className={cn(
         "flex h-9 items-center gap-1.5 rounded-full px-3.5 text-sm font-medium transition-colors duration-200",
-        mine === type ? "bg-primary-tint text-primary" : "text-ink/70 hover:bg-hover"
+        mine === type ? "bg-primary-tint text-primary" : "text-body hover:bg-hover"
       )}
     >
       <Icon className={cn("size-4", mine === type && "fill-current")} />

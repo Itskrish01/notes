@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { AlertTriangle, ArrowRight } from "lucide-react";
+import { AlertTriangle, ArrowRight, Check } from "lucide-react";
 import { authedFetch } from "@/lib/firebase/auth";
 import { track } from "@/lib/firebase/analytics";
 import { Button } from "@/components/ui/button";
 import { LoadingDots } from "@/components/ui/loading-dots";
-import { CharacterMark, HighlightPill } from "@/components/ui/marks";
+import { BlueWord, IconTile } from "@/components/ui/marks";
 
 function Capture() {
   const params = useSearchParams();
@@ -40,19 +40,17 @@ function Capture() {
       {state.kind === "working" && (
         <>
           <LoadingDots className="text-primary" />
-          <h1 className="mt-6 text-heading font-bold">Confirming your payment…</h1>
+          <h1 className="mt-6 text-heading font-semibold text-ink">Confirming your payment…</h1>
           <p className="mt-3 text-[16px] text-body">This only takes a moment. Please keep this tab open.</p>
         </>
       )}
       {state.kind === "done" && (
         <>
-          <div className="flex gap-2">
-            <CharacterMark variant={0} size={48} className="animate-pop" />
-            <CharacterMark variant={2} size={48} className="animate-pop [animation-delay:80ms]" />
-            <CharacterMark variant={4} size={48} className="animate-pop [animation-delay:160ms]" />
-          </div>
-          <h1 className="mt-8 text-display font-bold">
-            +{state.credits} <HighlightPill tone="marigold">credits</HighlightPill>
+          <IconTile tone="green" className="animate-pop">
+            <Check strokeWidth={3} />
+          </IconTile>
+          <h1 className="mt-8 text-display font-semibold text-ink">
+            <span className="tabular-nums">+{state.credits}</span> <BlueWord>credits</BlueWord>
           </h1>
           <p className="mt-4 text-[16px] text-body">Thank you — your balance has been topped up.</p>
           <div className="mt-8 flex gap-2">
@@ -61,7 +59,7 @@ function Capture() {
                 Back to writing <ArrowRight />
               </Link>
             </Button>
-            <Button asChild variant="tint">
+            <Button asChild variant="outline">
               <Link href="/dashboard/billing">View billing</Link>
             </Button>
           </div>
@@ -69,10 +67,10 @@ function Capture() {
       )}
       {state.kind === "error" && (
         <>
-          <span className="grid size-12 place-items-center rounded-xl bg-coral text-white">
-            <AlertTriangle className="size-6" />
-          </span>
-          <h1 className="mt-6 text-heading font-bold">We couldn&apos;t confirm that payment</h1>
+          <IconTile tone="red">
+            <AlertTriangle />
+          </IconTile>
+          <h1 className="mt-6 text-heading font-semibold text-ink">We couldn&apos;t confirm that payment</h1>
           <p className="mt-3 max-w-md text-[16px] text-body">{state.message}</p>
           <Button asChild variant="primary" className="mt-8">
             <Link href="/dashboard/billing">Back to billing</Link>

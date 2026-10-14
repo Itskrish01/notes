@@ -29,14 +29,14 @@ export function ConfirmDialog({
   return (
     <AlertDialog.Root open={open} onOpenChange={(o) => !busy && onOpenChange(o)}>
       <AlertDialog.Portal>
-        <AlertDialog.Overlay className="fixed inset-0 z-50 bg-black/35 data-[state=open]:animate-in data-[state=open]:fade-in-0" />
+        <AlertDialog.Overlay className="fixed inset-0 z-50 bg-midnight/30 backdrop-blur-[2px] data-[state=open]:animate-in data-[state=open]:fade-in-0" />
         <AlertDialog.Content
           className={cn(
-            "fixed left-1/2 top-1/2 z-50 w-[calc(100%-24px)] max-w-sm -translate-x-1/2 -translate-y-1/2 rounded-xl bg-surface p-6 text-ink shadow-float",
+            "fixed left-1/2 top-1/2 z-50 w-[calc(100%-24px)] max-w-sm -translate-x-1/2 -translate-y-1/2 rounded-3xl border border-line bg-surface p-6 text-text shadow-float",
             "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-[0.97]"
           )}
         >
-          <AlertDialog.Title className="text-[18px] font-semibold leading-tight">
+          <AlertDialog.Title className="text-[18px] font-semibold leading-tight tracking-[-0.02em] text-ink">
             {title}
           </AlertDialog.Title>
           {description && (
@@ -53,7 +53,7 @@ export function ConfirmDialog({
             </AlertDialog.Cancel>
             <Button
               variant="primary"
-              className={destructive ? "bg-danger hover:bg-danger/90" : undefined}
+              className={destructive ? "border-danger text-danger hover:bg-danger-tint" : undefined}
               disabled={busy}
               onClick={async () => {
                 setBusy(true);

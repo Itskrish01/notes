@@ -7,6 +7,7 @@ import {
   Archive,
   ArrowDownUp,
   ArrowRight,
+  FileText,
   Globe2,
   Hash,
   LayoutGrid,
@@ -26,7 +27,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/spinner";
 import { EmptyState } from "@/components/ui/empty-state";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
-import { HighlightPill } from "@/components/ui/marks";
+import { BlueWord, StatusDot } from "@/components/ui/marks";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -111,14 +112,14 @@ export function NotesBrowser({ view, tagId }: { view: NotesView; tagId?: string 
   const header = (() => {
     switch (view) {
       case "favorites":
-        return { icon: "⭐", title: "Favorites", sub: "The notes you keep coming back to." };
+        return { icon: <Star />, title: "Favorites", sub: "The notes you keep coming back to." };
       case "published":
-        return { icon: "🌐", title: "Published", sub: "Notes anyone with the link can read." };
+        return { icon: <Globe2 />, title: "Published", sub: "Notes anyone with the link can read." };
       case "archived":
-        return { icon: "🗄️", title: "Archive", sub: "Archived notes stay searchable. Restore them any time." };
+        return { icon: <Archive />, title: "Archive", sub: "Archived notes stay searchable. Restore them any time." };
       case "tag":
         return {
-          icon: "🏷️",
+          icon: <Hash />,
           title: tag?.name ?? "…",
           sub: `${visible.length} note${visible.length === 1 ? "" : "s"} with this tag`,
         };
@@ -131,25 +132,41 @@ export function NotesBrowser({ view, tagId }: { view: NotesView; tagId?: string 
     <div className="mx-auto max-w-[1080px] px-4 pb-24 pt-8 sm:px-10 lg:pt-14">
       {/* Header */}
       {view === "all" ? (
-        <div>
-          <p className="text-sm text-ink/45">{format(new Date(), "EEEE, MMMM d")}</p>
-          <h1 className="mt-2 text-heading font-bold">
-            {greeting()}, <HighlightPill>{name}</HighlightPill>
-          </h1>
-          {ready && (
-            <p className="mt-3 text-[15px] text-body">
-              {activeNotes.length} notes · {activeNotes.reduce((s, n) => s + n.wordCount, 0).toLocaleString()} words ·{" "}
-              {tags.length} tags
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-[13px] font-medium text-body shadow-sm">
+              <StatusDot tone="green" /> {format(new Date(), "EEEE, MMMM d")}
             </p>
+            <h1 className="mt-4 text-heading font-semibold text-ink">
+              {greeting()}, <BlueWord>{name}</BlueWord>
+            </h1>
+          </div>
+          {ready && (
+            <dl className="flex divide-x divide-line overflow-hidden rounded-2xl border border-line bg-surface shadow-sm">
+              {[
+                ["notes", activeNotes.length],
+                ["words", activeNotes.reduce((s, n) => s + n.wordCount, 0)],
+                ["tags", tags.length],
+              ].map(([label, value]) => (
+                <div key={label} className="px-4 py-2.5 sm:px-5">
+                  <dd className="font-mono text-[20px] font-medium leading-none tracking-[-0.04em] text-ink">
+                    {Number(value).toLocaleString()}
+                  </dd>
+                  <dt className="mt-1.5 text-caption text-muted">{label}</dt>
+                </div>
+              ))}
+            </dl>
           )}
         </div>
       ) : (
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="min-w-0">
-            <p className="text-[40px] leading-none">{header?.icon}</p>
-            <h1 className="mt-3 flex items-center gap-3 break-words text-heading font-bold">
+            <span className="grid size-11 place-items-center rounded-2xl border border-line bg-surface text-primary shadow-card [&_svg]:size-5">
+              {header?.icon}
+            </span>
+            <h1 className="mt-4 flex items-center gap-3 break-words text-heading font-semibold text-ink">
               {view === "tag" && tag ? (
-                <span className={cn("rounded-md px-2", tagColor(tag.id))}>{tag.name}</span>
+                <span className={cn("rounded-full px-4", tagColor(tag.id))}>{tag.name}</span>
               ) : (
                 header?.title
               )}
@@ -170,17 +187,23 @@ export function NotesBrowser({ view, tagId }: { view: NotesView; tagId?: string 
           <QuickCapture onCreate={(title) => newNote({ title })} />
           {recent.length > 0 && !query && (
             <div className="mt-8">
-              <p className="mb-2 text-sm font-medium text-ink/50">Jump back in</p>
+              <p className="mb-3 text-sm font-medium text-ink">Jump back in</p>
               <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
                 {recent.map((n) => (
                   <Link
                     key={n.id}
                     href={`/dashboard/notes/${n.id}`}
-                    className="flex w-[180px] shrink-0 flex-col rounded-xl border border-line bg-surface p-3 transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-line-strong"
+                    className="flex w-[190px] shrink-0 flex-col rounded-2xl border border-line bg-surface p-3.5 shadow-sm transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-glow"
                   >
-                    <span className="text-[22px] leading-none">📄</span>
-                    <span className="mt-3 line-clamp-2 text-sm font-semibold leading-snug">{n.title || "Untitled"}</span>
-                    <span className="mt-auto pt-2 text-caption text-ink/40">{format(new Date(n.updatedAt), "MMM d")}</span>
+                    <span className="grid size-8 place-items-center rounded-lg bg-primary-tint text-primary">
+                      <FileText className="size-4" />
+                    </span>
+                    <span className="mt-3 line-clamp-2 text-sm font-semibold leading-snug text-ink">{n.title || "Untitled"}</span>
+                    <span className="mt-auto self-start pt-2.5">
+                      <span className="rounded-full bg-fog px-2 py-0.5 font-mono text-[10.5px] text-muted">
+                        {format(new Date(n.updatedAt), "MMM d")}
+                      </span>
+                    </span>
                   </Link>
                 ))}
               </div>
@@ -190,37 +213,39 @@ export function NotesBrowser({ view, tagId }: { view: NotesView; tagId?: string 
       )}
 
       {/* Database-style toolbar */}
-      <div className="sticky top-12 z-20 -mx-4 mt-10 border-b border-line bg-canvas/95 px-4 backdrop-blur sm:-mx-10 sm:px-10 lg:top-0">
+      <div className="sticky top-14 z-20 -mx-4 mt-10 bg-canvas/85 px-4 pt-2 backdrop-blur-xl sm:-mx-10 sm:px-10 lg:top-0">
         <div className="flex items-center gap-1">
-          {(["grid", "list"] as const).map((l) => (
-            <button
-              key={l}
-              onClick={() => setLayout(l)}
-              aria-pressed={layout === l}
-              className={cn(
-                "relative flex h-10 items-center gap-1.5 px-2 text-sm font-medium transition-colors duration-150",
-                layout === l ? "text-ink after:absolute after:inset-x-1 after:bottom-[-1px] after:h-0.5 after:rounded-full after:bg-ink" : "text-ink/45 hover:text-ink/80"
-              )}
-            >
-              {l === "grid" ? <LayoutGrid className="size-4" /> : <List className="size-4" />}
-              {l === "grid" ? "Gallery" : "List"}
-            </button>
-          ))}
+          <div className="flex rounded-full border border-line bg-surface p-0.5 shadow-sm">
+            {(["grid", "list"] as const).map((l) => (
+              <button
+                key={l}
+                onClick={() => setLayout(l)}
+                aria-pressed={layout === l}
+                className={cn(
+                  "flex h-8 items-center gap-1.5 rounded-full px-3 text-sm font-medium transition-colors duration-150",
+                  layout === l ? "bg-primary-tint text-primary" : "text-muted hover:text-text"
+                )}
+              >
+                {l === "grid" ? <LayoutGrid className="size-4" /> : <List className="size-4" />}
+                <span className="hidden sm:inline">{l === "grid" ? "Gallery" : "List"}</span>
+              </button>
+            ))}
+          </div>
 
-          <div className="ml-auto flex items-center gap-1 py-1.5">
+          <div className="ml-auto flex items-center gap-1.5 py-1.5">
             <div className="relative">
-              <Search className="pointer-events-none absolute left-2 top-1/2 size-4 -translate-y-1/2 text-ink/40" />
+              <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted" />
               <input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search"
                 aria-label="Search notes"
-                className="h-8 w-8 rounded-md bg-transparent pl-8 pr-2 text-sm transition-[width,background-color] duration-200 placeholder:text-transparent hover:bg-hover focus:w-40 focus:bg-hover focus:pr-7 focus:outline-none focus:placeholder:text-ink/40 sm:w-36 sm:pr-7 sm:placeholder:text-ink/40 sm:focus:w-56"
+                className="h-9 w-9 rounded-full border border-line bg-surface pl-8 pr-2 text-sm shadow-sm transition-[width,border-color,box-shadow] duration-200 placeholder:text-transparent focus:w-40 focus:border-azure focus:pr-7 focus:shadow-[0_0_0_4px_rgba(0,153,255,0.15)] focus:outline-none focus:placeholder:text-muted sm:w-40 sm:pr-7 sm:placeholder:text-muted sm:focus:w-60"
               />
               {search && (
                 <button
                   onClick={() => setSearch("")}
-                  className="absolute right-1 top-1/2 grid size-6 -translate-y-1/2 place-items-center rounded text-ink/40 hover:text-ink"
+                  className="absolute right-1.5 top-1/2 grid size-6 -translate-y-1/2 place-items-center rounded-full text-muted hover:text-ink"
                   aria-label="Clear search"
                 >
                   <X className="size-3.5" />
@@ -229,7 +254,7 @@ export function NotesBrowser({ view, tagId }: { view: NotesView; tagId?: string 
             </div>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="muted" size="sm" aria-label="Sort">
+                <Button variant="outline" size="sm" className="h-9" aria-label="Sort">
                   <ArrowDownUp />
                   <span className="hidden sm:inline">Sort</span>
                 </Button>
@@ -247,7 +272,7 @@ export function NotesBrowser({ view, tagId }: { view: NotesView; tagId?: string 
               <Button
                 variant="primary"
                 size="sm"
-                className="ml-1 hidden sm:inline-flex"
+                className="ml-1 hidden h-9 sm:inline-flex"
                 onClick={() => newNote(view === "tag" && tagId ? { tagIds: [tagId] } : undefined)}
               >
                 <Plus /> New
@@ -257,12 +282,12 @@ export function NotesBrowser({ view, tagId }: { view: NotesView; tagId?: string 
         </div>
 
         {(view === "all" || view === "favorites" || view === "published") && tags.length > 0 && (
-          <div className="no-scrollbar -mx-1 flex gap-1 overflow-x-auto px-1 pb-2">
+          <div className="no-scrollbar -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-3 pt-2">
             <button
               onClick={() => setFilterTag(null)}
               className={cn(
-                "h-7 shrink-0 rounded-full px-3 text-[13px] font-medium transition-colors duration-150",
-                !filterTag ? "bg-primary-tint text-primary" : "text-ink/55 hover:bg-hover"
+                "h-8 shrink-0 rounded-full border px-3.5 text-[13px] font-medium transition-colors duration-150",
+                !filterTag ? "border-primary bg-primary-tint text-primary" : "border-line bg-surface text-body hover:border-line-strong"
               )}
             >
               All tags
@@ -272,8 +297,8 @@ export function NotesBrowser({ view, tagId }: { view: NotesView; tagId?: string 
                 key={t.id}
                 onClick={() => setFilterTag(filterTag === t.id ? null : t.id)}
                 className={cn(
-                  "flex h-7 shrink-0 items-center gap-1 rounded-full px-3 text-[13px] font-medium transition-colors duration-150",
-                  filterTag === t.id ? tagColor(t.id) : "text-ink/55 hover:bg-hover"
+                  "flex h-8 shrink-0 items-center gap-1 rounded-full border px-3.5 text-[13px] font-medium transition-colors duration-150",
+                  filterTag === t.id ? "border-primary bg-primary-tint text-primary" : "border-line bg-surface text-body hover:border-line-strong"
                 )}
               >
                 <Hash className="size-3 opacity-60" />
@@ -289,7 +314,7 @@ export function NotesBrowser({ view, tagId }: { view: NotesView; tagId?: string 
         {!ready ? (
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {Array.from({ length: 6 }).map((_, i) => (
-              <Skeleton key={i} className="h-[228px] rounded-xl" />
+              <Skeleton key={i} className="h-[228px] rounded-2xl" />
             ))}
           </div>
         ) : visible.length === 0 ? (
@@ -301,7 +326,7 @@ export function NotesBrowser({ view, tagId }: { view: NotesView; tagId?: string 
             ))}
           </div>
         ) : (
-          <div className="border-t border-line">
+          <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-sm">
             {visible.slice(0, limit).map((note) => (
               <NoteCard key={note.id} note={note} tags={tags} query={query} layout="list" />
             ))}
@@ -342,17 +367,17 @@ function QuickCapture({ onCreate }: { onCreate: (title: string) => void }) {
         onCreate(value.trim());
         setValue("");
       }}
-      className="mt-8 flex items-center gap-2 rounded-xl border border-line bg-surface py-1.5 pl-4 pr-1.5 transition-[border-color,box-shadow] duration-200 focus-within:border-primary focus-within:ring-3 focus-within:ring-primary/15"
+      className="mt-8 flex items-center gap-2 rounded-full border border-line bg-surface py-1.5 pl-5 pr-1.5 shadow-card transition-[border-color,box-shadow] duration-200 focus-within:border-azure focus-within:shadow-[0_0_0_4px_rgba(0,153,255,0.15)]"
     >
-      <PenLine className="size-4 shrink-0 text-ink/40" />
+      <PenLine className="size-4 shrink-0 text-muted" />
       <input
         value={value}
         onChange={(e) => setValue(e.target.value)}
         placeholder="Write a quick note — give it a title and press Enter"
         aria-label="Quick note title"
-        className="h-9 min-w-0 flex-1 bg-transparent text-[15px] placeholder:text-ink/40 focus:outline-none"
+        className="h-9 min-w-0 flex-1 bg-transparent text-[15px] placeholder:text-muted focus:outline-none"
       />
-      <Button type="submit" variant={value.trim() ? "primary" : "ghost"} size="sm" aria-label="Create note">
+      <Button type="submit" variant={value.trim() ? "solid" : "tint"} size="icon" className="size-9" aria-label="Create note">
         <ArrowRight />
       </Button>
     </form>
@@ -375,7 +400,7 @@ function Empty({ view, searching, onNew }: { view: NotesView; searching: boolean
       {...map}
       action={
         view === "archived" ? (
-          <Button asChild variant="tint">
+          <Button asChild variant="outline">
             <Link href="/dashboard">Back to notes</Link>
           </Button>
         ) : view === "favorites" || view === "published" ? null : (
