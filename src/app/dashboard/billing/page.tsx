@@ -138,9 +138,14 @@ export default function BillingPage() {
       {(paypal.status === "unavailable" || paypal.status === "error") && (
         <div className="mt-4 flex items-start gap-2 rounded-2xl border border-danger/30 bg-danger-tint px-4 py-3 text-sm text-danger">
           <AlertTriangle className="mt-0.5 size-4 shrink-0" />
-          {paypal.status === "unavailable"
-            ? "Purchasing isn't set up on this deployment yet."
-            : "PayPal couldn't load. Disable ad-blockers for this site or try again later."}
+          <div>
+            <p className="font-medium">
+              {paypal.status === "unavailable"
+                ? "Purchasing isn't set up on this deployment yet."
+                : "PayPal couldn't load. Disable ad-blockers for this site or try again later."}
+            </p>
+            {paypal.reason && <p className="mt-0.5 text-danger/80">{paypal.reason}</p>}
+          </div>
         </div>
       )}
       <p className="mt-3 text-caption text-muted">
