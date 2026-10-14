@@ -50,7 +50,7 @@ function Capture() {
             <Check strokeWidth={3} />
           </IconTile>
           <h1 className="mt-8 text-display font-semibold text-ink">
-            <span className="font-mono tracking-[-0.05em]">+{state.credits}</span> <BlueWord>credits</BlueWord>
+            <span className="tabular-nums">+{state.credits}</span> <BlueWord>credits</BlueWord>
           </h1>
           <p className="mt-4 text-[16px] text-body">Thank you — your balance has been topped up.</p>
           <div className="mt-8 flex gap-2">

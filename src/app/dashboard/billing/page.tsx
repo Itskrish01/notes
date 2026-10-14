@@ -57,7 +57,7 @@ export default function BillingPage() {
           <p className="flex items-center gap-2 text-sm font-medium text-white/80">
             <span className="size-1.5 rounded-full bg-mint" /> Available credits
           </p>
-          <p className="mt-4 font-mono text-[72px] font-medium leading-none tracking-[-0.05em]">{credits ?? "—"}</p>
+          <p className="mt-4 text-[72px] font-semibold tabular-nums leading-none tracking-[-0.05em]">{credits ?? "—"}</p>
           <div className="mt-6 h-1.5 overflow-hidden rounded-full bg-white/20">
             <div className="h-full rounded-full bg-white transition-[width] duration-500" style={{ width: `${pct}%` }} />
           </div>
@@ -68,7 +68,7 @@ export default function BillingPage() {
         <div className="grid gap-3">
           <div className="rounded-3xl border border-line bg-surface p-5 shadow-sm">
             <p className="text-sm text-muted">Actions used so far</p>
-            <p className="mt-1 font-mono text-[32px] font-medium tracking-[-0.04em] text-ink">{used}</p>
+            <p className="mt-1 text-[32px] font-semibold tabular-nums tracking-[-0.04em] text-ink">{used}</p>
           </div>
           <div className="rounded-3xl border border-line bg-primary-tint p-5">
             <Sparkles className="size-5 text-primary" />
@@ -97,9 +97,9 @@ export default function BillingPage() {
                 )}
               </div>
               <p className="text-sm text-muted">{p.note}</p>
-              <p className="mt-6 font-mono text-[40px] font-medium leading-none tracking-[-0.04em] text-ink">${p.amount}</p>
+              <p className="mt-6 text-[40px] font-semibold tabular-nums leading-none tracking-[-0.04em] text-ink">${p.amount}</p>
               <p className="mt-2 text-sm text-body">
-                <span className="font-mono text-ink">{p.credits.toLocaleString()}</span> credits · ${(p.amount / p.credits).toFixed(2)} each
+                <span className="font-medium tabular-nums text-ink">{p.credits.toLocaleString()}</span> credits · ${(p.amount / p.credits).toFixed(2)} each
               </p>
               <div className="mt-6 min-h-[44px]">
                 {paypal.status === "ready" ? (

@@ -244,7 +244,7 @@ export default function HomePage() {
                 )}
               >
                 <p className="flex items-baseline gap-2">
-                  <span className="font-mono text-[44px] font-medium leading-none tracking-[-0.04em] text-ink">{s.k}</span>
+                  <span className="text-[44px] font-semibold tabular-nums leading-none tracking-[-0.04em] text-ink">{s.k}</span>
                   <span className="text-[15px] font-medium text-primary">{s.u}</span>
                 </p>
                 <p className="mt-3 text-[14px] text-body">{s.v}</p>
@@ -316,9 +316,9 @@ export default function HomePage() {
                   )}
                 </div>
                 <p className="text-sm text-muted">{p.note}</p>
-                <p className="mt-8 font-mono text-[40px] font-medium leading-none tracking-[-0.04em] text-ink">{p.price}</p>
+                <p className="mt-8 text-[40px] font-semibold tabular-nums leading-none tracking-[-0.04em] text-ink">{p.price}</p>
                 <p className="mt-2 text-sm text-body">
-                  <span className="font-mono text-ink">{p.credits.toLocaleString()}</span> AI credits
+                  <span className="font-medium tabular-nums text-ink">{p.credits.toLocaleString()}</span> AI credits
                 </p>
                 <Button
                   asChild
