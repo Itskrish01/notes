@@ -53,6 +53,7 @@ export function usePayPalCheckout() {
         const config = (await res.json()) as {
           enabled: boolean;
           clientId: string | null;
+          clientToken?: string | null;
           environment: "production" | "sandbox";
           deployment?: string;
           reason?: string | null;
@@ -70,19 +71,18 @@ export function usePayPalCheckout() {
         const paypal = await loadCoreSdkScript({ environment: config.environment });
         if (!paypal) throw new Error("PayPal SDK failed to load");
 
-        const sdk = await paypal.createInstance({
-          clientId: config.clientId,
-          components: ["paypal-payments"],
-          pageType: "checkout",
-        });
+        const base = { components: ["paypal-payments"] as const, pageType: "checkout" as const };
+        const sdk = await paypal.createInstance(
+          config.clientToken ? { ...base, clientToken: config.clientToken } : { ...base, clientId: config.clientId }
+        );
+        // Eligibility is advisory: the PayPal wallet is offered for USD almost
+        // everywhere, so a failed lookup shouldn't hide checkout. Any real
+        // problem surfaces in the PayPal window via onError.
         const methods = await sdk.findEligibleMethods({ currencyCode: "USD" }).catch((e: unknown) => {
-          throw new Error(
-            `PayPal couldn't check payment methods in ${config.environment === "production" ? "live" : "sandbox"} mode (${
-              e instanceof Error ? e.message : "unknown error"
-            }). Make sure PAYPAL_ENV matches your keys.`
-          );
+          console.warn("[paypal] eligibility lookup failed; offering PayPal anyway", e);
+          return null;
         });
-        if (!methods.isEligible("paypal")) {
+        if (methods && !methods.isEligible("paypal")) {
           if (!cancelled) {
             setReason(
               `PayPal says this account isn't eligible in ${config.environment} mode — check that PAYPAL_ENV matches your client ID (sandbox vs live).`

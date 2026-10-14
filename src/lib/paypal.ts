@@ -28,7 +28,7 @@ export function paypalConfigured() {
   return !!(process.env.PAYPAL_CLIENT_ID && process.env.PAYPAL_CLIENT_SECRET);
 }
 
-async function accessToken() {
+async function accessToken(extraParams = "") {
   const auth = Buffer.from(
     `${process.env.PAYPAL_CLIENT_ID?.trim()}:${process.env.PAYPAL_CLIENT_SECRET?.trim()}`
   ).toString("base64");
@@ -38,12 +38,26 @@ async function accessToken() {
       Authorization: `Basic ${auth}`,
       "Content-Type": "application/x-www-form-urlencoded",
     },
-    body: "grant_type=client_credentials",
+    body: `grant_type=client_credentials${extraParams}`,
     cache: "no-store",
   });
   if (!res.ok) throw new Error(`PayPal auth failed (${res.status})`);
   const data = (await res.json()) as { access_token: string };
   return data.access_token;
+}
+
+/**
+ * Browser-safe client token for the Web SDK v6 (`createInstance({ clientToken })`).
+ * PayPal's recommended auth for the SDK; returns null if PayPal won't issue one
+ * so the caller can fall back to the public client id.
+ */
+export async function createClientToken(): Promise<string | null> {
+  try {
+    return await accessToken("&response_type=client_token");
+  } catch (e) {
+    console.error("[paypal] client token request failed", e);
+    return null;
+  }
 }
 
 let credentialsChecked = false;
