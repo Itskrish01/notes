@@ -15,6 +15,6 @@ function normalizeUrl(raw: string | undefined): string {
 export const siteConfig = {
   name: "Notes AI",
   description:
-    "A warm, fast notebook with an AI co-writer. Summarize, translate, expand and polish your notes — synced everywhere, even offline.",
+    "A calm, fast notebook with an AI co-writer. Summarize, translate, expand and polish your notes — synced everywhere, even offline.",
   url: normalizeUrl(process.env.NEXT_PUBLIC_SITE_URL),
 };

@@ -4,7 +4,7 @@ export function Kbd({ className, ...props }: React.HTMLAttributes<HTMLElement>) 
   return (
     <kbd
       className={cn(
-        "inline-flex h-5 min-w-5 items-center justify-center rounded px-1 font-sans text-[11px] font-medium text-ink/45",
+        "inline-flex h-5 min-w-5 items-center justify-center rounded-md border border-line bg-surface px-1 font-mono text-[10px] font-medium text-muted",
         className
       )}
       {...props}

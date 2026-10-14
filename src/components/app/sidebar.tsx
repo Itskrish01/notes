@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import {
   Archive,
+  FileText,
   ChevronsLeft,
   Globe2,
   Home,
@@ -39,7 +40,8 @@ import { cn, isMac } from "@/lib/utils";
 import type { Tag } from "@/lib/types";
 
 const row =
-  "group flex h-8 w-full items-center gap-2 rounded-md px-2 text-sm transition-colors duration-150";
+  "group flex h-9 w-full items-center gap-2.5 rounded-full px-3 text-sm transition-colors duration-150";
+const activeRow = "bg-primary-tint font-medium text-primary";
 
 export function Sidebar({ onNavigate, onCollapse }: { onNavigate?: () => void; onCollapse?: () => void }) {
   const pathname = usePathname();
@@ -68,7 +70,7 @@ export function Sidebar({ onNavigate, onCollapse }: { onNavigate?: () => void; o
   ];
 
   return (
-    <div className="flex h-full flex-col bg-canvas text-ink">
+    <div className="flex h-full flex-col bg-surface text-ink">
       <div className="flex items-center gap-1 p-2">
         <div className="min-w-0 flex-1">
           <UserMenu onNavigate={onNavigate} />
@@ -77,40 +79,38 @@ export function Sidebar({ onNavigate, onCollapse }: { onNavigate?: () => void; o
           <button
             onClick={onCollapse}
             aria-label="Hide sidebar"
-            className="grid size-7 place-items-center rounded-md text-ink/45 hover:bg-hover hover:text-ink"
+            className="grid size-8 place-items-center rounded-full text-muted hover:bg-hover hover:text-ink"
           >
             <ChevronsLeft className="size-4" />
           </button>
         )}
       </div>
 
-      <div className="space-y-px px-2">
+      <div className="space-y-2 px-3 pt-1">
+        <Button
+          variant="primary"
+          className="w-full justify-start px-4"
+          onClick={() => {
+            newNote();
+            onNavigate?.();
+          }}
+        >
+          <Plus /> New note
+          <Kbd className="ml-auto border-primary/20 bg-primary-tint text-primary">{isMac() ? "⌥N" : "Alt N"}</Kbd>
+        </Button>
         <button
           onClick={() => {
             openCommand();
             onNavigate?.();
           }}
-          className={cn(row, "text-ink/60 hover:bg-hover")}
+          className="flex h-9 w-full items-center gap-2.5 rounded-full border border-line bg-canvas px-3.5 text-sm text-muted shadow-sm transition-colors hover:border-line-strong hover:text-text"
         >
           <Search className="size-4" /> Search
           <Kbd className="ml-auto">{isMac() ? "⌘K" : "Ctrl K"}</Kbd>
         </button>
-        <Link href="/dashboard/settings" onClick={onNavigate} className={cn(row, "text-ink/60 hover:bg-hover", pathname === "/dashboard/settings" && "bg-active font-medium text-ink")}>
-          <Settings className="size-4" /> Settings
-        </Link>
-        <button
-          onClick={() => {
-            newNote();
-            onNavigate?.();
-          }}
-          className={cn(row, "text-ink/60 hover:bg-hover")}
-        >
-          <Plus className="size-4" /> New note
-          <Kbd className="ml-auto">{isMac() ? "⌥N" : "Alt N"}</Kbd>
-        </button>
       </div>
 
-      <nav className="thin-scrollbar mt-4 flex-1 overflow-y-auto px-2 pb-4" aria-label="Notes">
+      <nav className="thin-scrollbar mt-4 flex-1 overflow-y-auto px-3 pb-4" aria-label="Notes">
         <ul className="space-y-px">
           {nav.map(({ href, label, icon: Icon, count }) => {
             const isActive = pathname === href;
@@ -120,11 +120,13 @@ export function Sidebar({ onNavigate, onCollapse }: { onNavigate?: () => void; o
                   href={href}
                   onClick={onNavigate}
                   aria-current={isActive ? "page" : undefined}
-                  className={cn(row, isActive ? "bg-active font-medium text-ink" : "text-ink/70 hover:bg-hover")}
+                  className={cn(row, isActive ? activeRow : "text-body hover:bg-hover hover:text-ink")}
                 >
-                  <Icon className={cn("size-4", isActive ? "text-ink/80" : "text-ink/45")} />
+                  <Icon className={cn("size-4", isActive ? "text-primary" : "text-muted")} />
                   {label}
-                  {count > 0 && <span className="ml-auto text-caption tabular-nums text-ink/40">{count}</span>}
+                  {count > 0 && (
+                    <span className={cn("ml-auto font-mono text-[11px]", isActive ? "text-primary" : "text-muted")}>{count}</span>
+                  )}
                 </Link>
               </li>
             );
@@ -133,7 +135,7 @@ export function Sidebar({ onNavigate, onCollapse }: { onNavigate?: () => void; o
 
         {favorites.length > 0 && (
           <>
-            <p className="mb-1 mt-5 px-2 text-caption font-medium text-ink/45">Favorites</p>
+            <p className="mb-1 mt-6 px-3 text-caption font-medium text-muted">Favorites</p>
             <ul className="space-y-px">
               {favorites.map((n) => {
                 const href = `/dashboard/notes/${n.id}`;
@@ -142,9 +144,9 @@ export function Sidebar({ onNavigate, onCollapse }: { onNavigate?: () => void; o
                     <Link
                       href={href}
                       onClick={onNavigate}
-                      className={cn(row, pathname === href ? "bg-active font-medium text-ink" : "text-ink/70 hover:bg-hover")}
+                      className={cn(row, pathname === href ? activeRow : "text-body hover:bg-hover hover:text-ink")}
                     >
-                      <span className="text-[13px] text-ink/45">📄</span>
+                      <FileText className="size-4 shrink-0 text-muted" />
                       <span className="truncate">{n.title || "Untitled"}</span>
                     </Link>
                   </li>
@@ -154,11 +156,11 @@ export function Sidebar({ onNavigate, onCollapse }: { onNavigate?: () => void; o
           </>
         )}
 
-        <div className="mb-1 mt-5 flex items-center justify-between px-2">
-          <p className="text-caption font-medium text-ink/45">Tags</p>
+        <div className="mb-1 mt-6 flex items-center justify-between px-3">
+          <p className="text-caption font-medium text-muted">Tags</p>
           <button
             onClick={() => setTagDialog({ mode: "create" })}
-            className="grid size-5 place-items-center rounded text-ink/45 hover:bg-hover hover:text-ink"
+            className="grid size-6 place-items-center rounded-full text-muted hover:bg-hover hover:text-primary"
             aria-label="New tag"
           >
             <Plus className="size-3.5" />
@@ -166,7 +168,7 @@ export function Sidebar({ onNavigate, onCollapse }: { onNavigate?: () => void; o
         </div>
         <ul className="space-y-px">
           {tags.length === 0 && (
-            <li className="px-2 py-1 text-[13px] leading-snug text-ink/40">Tags you create show up here.</li>
+            <li className="px-3 py-1 text-[13px] leading-snug text-muted">Tags you create show up here.</li>
           )}
           {tags.map((tag) => {
             const href = `/dashboard/tags/${tag.id}`;
@@ -176,18 +178,18 @@ export function Sidebar({ onNavigate, onCollapse }: { onNavigate?: () => void; o
                 <Link
                   href={href}
                   onClick={onNavigate}
-                  className={cn(row, "pr-8", isActive ? "bg-active" : "hover:bg-hover")}
+                  className={cn(row, "pr-9", isActive ? "bg-primary-tint" : "hover:bg-hover")}
                 >
-                  <span className={cn("max-w-[160px] truncate rounded px-1.5 text-[13px] leading-5", tagColor(tag.id))}>
+                  <span className={cn("max-w-[160px] truncate rounded-full px-2 text-[12.5px] leading-[22px]", tagColor(tag.id))}>
                     {tag.name}
                   </span>
-                  <span className="ml-auto text-caption tabular-nums text-ink/40 group-hover/tag:opacity-0">
+                  <span className="ml-auto font-mono text-[11px] text-muted group-hover/tag:opacity-0">
                     {tagCounts[tag.id] ?? 0}
                   </span>
                 </Link>
                 <DropdownMenu>
                   <DropdownMenuTrigger
-                    className="absolute right-1 top-1/2 grid size-6 -translate-y-1/2 place-items-center rounded text-ink/50 opacity-0 transition-opacity hover:bg-active focus-visible:opacity-100 group-hover/tag:opacity-100 data-[state=open]:opacity-100"
+                    className="absolute right-1.5 top-1/2 grid size-6 -translate-y-1/2 place-items-center rounded-full text-muted opacity-0 transition-opacity hover:bg-active focus-visible:opacity-100 group-hover/tag:opacity-100 data-[state=open]:opacity-100"
                     aria-label={`Options for ${tag.name}`}
                   >
                     <MoreHorizontal className="size-4" />
@@ -216,7 +218,14 @@ export function Sidebar({ onNavigate, onCollapse }: { onNavigate?: () => void; o
         </ul>
       </nav>
 
-      <div className="p-2">
+      <div className="space-y-1 p-3">
+        <Link
+          href="/dashboard/settings"
+          onClick={onNavigate}
+          className={cn(row, pathname === "/dashboard/settings" ? activeRow : "text-body hover:bg-hover hover:text-ink")}
+        >
+          <Settings className="size-4" /> Settings
+        </Link>
         <CreditsCard onNavigate={onNavigate} />
       </div>
 

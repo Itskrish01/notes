@@ -2,14 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { collection, onSnapshot, orderBy, query, Timestamp } from "firebase/firestore";
-import { Receipt, Sparkles } from "lucide-react";
-import { toast } from "sonner";
+import { AlertTriangle, Receipt, Sparkles } from "lucide-react";
 import { useWorkspace } from "@/providers/workspace-provider";
-import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
-import { CharacterMark } from "@/components/ui/marks";
+import { LoadingDots } from "@/components/ui/loading-dots";
+import { usePayPalCheckout } from "@/components/billing/use-paypal-checkout";
+import { PageHeader } from "@/components/app/page-header";
 import { getDb } from "@/lib/firebase/db";
-import { authedFetch } from "@/lib/firebase/auth";
 import { CREDIT_PACKAGES, type CreditPackage } from "@/lib/credits";
 import { cn, formatDate } from "@/lib/utils";
 import type { Payment } from "@/lib/types";
@@ -17,7 +16,7 @@ import type { Payment } from "@/lib/types";
 export default function BillingPage() {
   const { credits, user } = useWorkspace();
   const [payments, setPayments] = useState<Payment[] | null>(null);
-  const [buying, setBuying] = useState<CreditPackage | null>(null);
+  const paypal = usePayPalCheckout();
 
   useEffect(() => {
     const q = query(collection(getDb(), "users", user.uid, "payments"), orderBy("createdAt", "desc"));
@@ -40,49 +39,45 @@ export default function BillingPage() {
     );
   }, [user.uid]);
 
-  async function buy(pkg: CreditPackage) {
-    setBuying(pkg);
-    try {
-      const res = await authedFetch("/api/payments/create-checkout", {
-        method: "POST",
-        body: JSON.stringify({ packageType: pkg }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error ?? "Checkout failed");
-      window.location.href = data.approveUrl;
-    } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Checkout failed");
-      setBuying(null);
-    }
-  }
-
   const used = Math.max(0, 50 + (payments ?? []).reduce((s, p) => s + p.credits, 0) - (credits ?? 50));
+
+  const total = 50 + (payments ?? []).reduce((s, p) => s + p.credits, 0);
+  const pct = credits === null ? 0 : Math.min(100, Math.round((credits / Math.max(total, 1)) * 100));
 
   return (
     <div className="mx-auto max-w-[1000px] px-4 pb-24 pt-8 sm:px-10 lg:pt-14">
-      <p className="text-[40px] leading-none">✨</p>
-      <h1 className="mt-3 text-heading font-bold">Credits & billing</h1>
-      <p className="mt-2 text-[15px] text-body">Every AI action uses one credit. Credits never expire.</p>
+      <PageHeader
+        icon={<Sparkles />}
+        title="Credits & billing"
+        description="Every AI action uses one credit. Credits never expire."
+      />
 
       <div className="mt-8 grid gap-3 md:grid-cols-3">
-        <div className="relative overflow-hidden rounded-xl bg-midnight p-6 text-white md:col-span-2">
-          <p className="text-sm text-white/60">Available credits</p>
-          <p className="mt-3 text-display-lg font-bold">{credits ?? "—"}</p>
-          <CharacterMark variant={2} size={52} className="absolute right-6 top-6 animate-bob" />
+        <div className="relative overflow-hidden rounded-[28px] bg-[linear-gradient(180deg,#145aff_0%,#6d97ff_100%)] p-7 text-white shadow-glow md:col-span-2 dark:bg-[linear-gradient(180deg,#1d4fd8_0%,#0b1235_100%)]">
+          <p className="flex items-center gap-2 text-sm font-medium text-white/80">
+            <span className="size-1.5 rounded-full bg-mint" /> Available credits
+          </p>
+          <p className="mt-4 text-[72px] font-semibold tabular-nums leading-none tracking-[-0.05em]">{credits ?? "—"}</p>
+          <div className="mt-6 h-1.5 overflow-hidden rounded-full bg-white/20">
+            <div className="h-full rounded-full bg-white transition-[width] duration-500" style={{ width: `${pct}%` }} />
+          </div>
+          <p className="mt-2 font-mono text-[12px] text-white/70">
+            {credits ?? 0} / {total.toLocaleString()} remaining
+          </p>
         </div>
         <div className="grid gap-3">
-          <div className="rounded-xl border border-line bg-surface p-5">
-            <p className="text-sm text-body">Actions used so far</p>
-            <p className="mt-1 text-[32px] font-bold tracking-tight">{used}</p>
+          <div className="rounded-3xl border border-line bg-surface p-5 shadow-sm">
+            <p className="text-sm text-muted">Actions used so far</p>
+            <p className="mt-1 text-[32px] font-semibold tabular-nums tracking-[-0.04em] text-ink">{used}</p>
           </div>
-          <div className="rounded-xl bg-sky p-5 text-black">
-            <Sparkles className="size-5" />
-            <p className="mt-3 text-sm font-medium">Every account starts with 50 free credits.</p>
+          <div className="rounded-3xl border border-line bg-primary-tint p-5">
+            <Sparkles className="size-5 text-primary" />
+            <p className="mt-3 text-sm font-medium text-ink">Every account starts with 50 free credits.</p>
           </div>
         </div>
       </div>
 
-      <h2 className="mt-14 text-heading-sm font-semibold">Top up</h2>
+      <h2 className="mt-14 text-heading-sm font-semibold text-ink">Top up</h2>
       <div className="mt-4 grid gap-3 md:grid-cols-3">
         {(Object.keys(CREDIT_PACKAGES) as CreditPackage[]).map((key) => {
           const p = CREDIT_PACKAGES[key];
@@ -90,47 +85,89 @@ export default function BillingPage() {
           return (
             <div
               key={key}
-              className={cn("flex flex-col rounded-xl p-6", featured ? "bg-marigold text-black" : "border border-line bg-surface")}
+              className={cn(
+                "flex flex-col rounded-3xl border bg-surface p-6",
+                featured ? "border-primary shadow-glow" : "border-line shadow-sm"
+              )}
             >
               <div className="flex items-center justify-between">
-                <p className="text-[15px] font-semibold">{p.label}</p>
-                {featured && <span className="rounded-full bg-black px-2 py-0.5 text-caption font-medium text-white">Popular</span>}
+                <p className="text-[15px] font-semibold text-ink">{p.label}</p>
+                {featured && (
+                  <span className="rounded-full bg-primary-tint px-2 py-0.5 text-caption font-medium text-primary">Popular</span>
+                )}
               </div>
-              <p className={cn("text-sm", featured ? "text-black/60" : "text-body")}>{p.note}</p>
-              <p className="mt-6 text-display-sm font-bold">${p.amount}</p>
-              <p className={cn("mt-1 text-sm", featured ? "text-black/70" : "text-body")}>
-                {p.credits.toLocaleString()} credits · ${(p.amount / p.credits).toFixed(2)} each
+              <p className="text-sm text-muted">{p.note}</p>
+              <p className="mt-6 text-[40px] font-semibold tabular-nums leading-none tracking-[-0.04em] text-ink">${p.amount}</p>
+              <p className="mt-2 text-sm text-body">
+                <span className="font-medium tabular-nums text-ink">{p.credits.toLocaleString()}</span> credits · ${(p.amount / p.credits).toFixed(2)} each
               </p>
-              <Button
-                variant={featured ? "white" : "primary"}
-                className="mt-6"
-                disabled={!!buying}
-                onClick={() => buy(key)}
-              >
-                {buying === key && <Spinner />}
-                Buy with PayPal
-              </Button>
+              <div className="mt-6 min-h-[44px]">
+                {paypal.status === "ready" ? (
+                  <div
+                    className={cn(
+                      "rounded-full transition-opacity",
+                      (paypal.capturing || (paypal.pending && paypal.pending !== key)) && "pointer-events-none opacity-50"
+                    )}
+                  >
+                    <paypal-button
+                      type="pay"
+                      className="block w-full"
+                      onClick={() => paypal.checkout(key)}
+                    />
+                  </div>
+                ) : paypal.status === "loading" ? (
+                  <div className="flex h-11 items-center justify-center rounded-full bg-fog text-muted">
+                    <LoadingDots />
+                  </div>
+                ) : (
+                  <div className="flex h-11 items-center justify-center rounded-full bg-fog text-sm text-muted">
+                    Unavailable
+                  </div>
+                )}
+              </div>
             </div>
           );
         })}
       </div>
 
-      <h2 id="history" className="mt-14 scroll-mt-24 text-heading-sm font-semibold">
+      {paypal.capturing && (
+        <div className="mt-4 flex items-center gap-2 rounded-2xl bg-primary-tint px-4 py-3 text-sm font-medium text-primary">
+          <Spinner className="size-3.5" /> Confirming your payment and adding credits…
+        </div>
+      )}
+      {(paypal.status === "unavailable" || paypal.status === "error") && (
+        <div className="mt-4 flex items-start gap-2 rounded-2xl border border-danger/30 bg-danger-tint px-4 py-3 text-sm text-danger">
+          <AlertTriangle className="mt-0.5 size-4 shrink-0" />
+          <div>
+            <p className="font-medium">
+              {paypal.status === "unavailable"
+                ? "Purchasing isn't set up on this deployment yet."
+                : "PayPal couldn't load. Disable ad-blockers for this site or try again later."}
+            </p>
+            {paypal.reason && <p className="mt-0.5 text-danger/80">{paypal.reason}</p>}
+          </div>
+        </div>
+      )}
+      <p className="mt-3 text-caption text-muted">
+        Payments are processed securely by PayPal. You can pay with a PayPal account or a card.
+      </p>
+
+      <h2 id="history" className="mt-14 scroll-mt-24 text-heading-sm font-semibold text-ink">
         History
       </h2>
-      <div className="mt-4 overflow-hidden rounded-xl border border-line bg-surface">
+      <div className="mt-4 overflow-hidden rounded-3xl border border-line bg-surface shadow-sm">
         {payments === null ? (
-          <div className="grid place-items-center py-12 text-ink/40">
+          <div className="grid place-items-center py-12 text-muted">
             <Spinner />
           </div>
         ) : payments.length === 0 ? (
           <div className="flex items-center gap-3 px-5 py-8 text-sm text-body">
-            <Receipt className="size-5 text-ink/40" /> No purchases yet — you&apos;re on the free starter credits.
+            <Receipt className="size-5 text-muted" /> No purchases yet — you&apos;re on the free starter credits.
           </div>
         ) : (
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-line text-caption text-ink/50">
+              <tr className="border-b border-line bg-fog/60 text-caption text-muted">
                 <th className="px-5 py-3 font-medium">Date</th>
                 <th className="px-4 py-3 font-medium">Credits</th>
                 <th className="px-4 py-3 font-medium">Amount</th>
@@ -141,10 +178,13 @@ export default function BillingPage() {
               {payments.map((p) => (
                 <tr key={p.id} className="border-b border-line last:border-0 hover:bg-hover">
                   <td className="px-5 py-3">{formatDate(p.createdAt)}</td>
-                  <td className="px-4 py-3">+{p.credits.toLocaleString()}</td>
-                  <td className="px-4 py-3">${p.amount.toFixed(2)}</td>
+                  <td className="px-4 py-3 font-mono">+{p.credits.toLocaleString()}</td>
+                  <td className="px-4 py-3 font-mono">${p.amount.toFixed(2)}</td>
                   <td className="px-5 py-3 text-right">
-                    <span className="tag-green rounded px-1.5 py-0.5 text-caption font-medium capitalize">{p.status}</span>
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-mint/12 px-2 py-0.5 text-caption font-medium capitalize text-[#0f9d24]">
+                      <span className="size-1.5 rounded-full bg-mint" />
+                      {p.status}
+                    </span>
                   </td>
                 </tr>
               ))}

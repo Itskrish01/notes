@@ -16,20 +16,20 @@ export function CreditsCard({ onNavigate }: { onNavigate?: () => void }) {
     <Link
       href="/dashboard/billing"
       onClick={onNavigate}
-      className="block rounded-lg border border-line bg-surface p-3 transition-colors duration-200 hover:bg-hover"
+      className="block rounded-2xl border border-line bg-canvas p-3.5 shadow-sm transition-[border-color,box-shadow] duration-200 hover:border-primary/40 hover:shadow-glow"
     >
-      <div className="flex items-center gap-1.5 text-caption font-medium text-ink/55">
+      <div className="flex items-center gap-1.5 text-caption font-medium text-body">
         <Sparkles className="size-3.5 text-primary" /> AI credits
-        <span className="ml-auto text-sm font-semibold tabular-nums text-ink">{credits === null ? "—" : value}</span>
+        <span className="ml-auto font-mono text-[15px] font-medium text-ink">{credits === null ? "—" : value}</span>
       </div>
-      <div className="mt-2 h-1 overflow-hidden rounded-full bg-active">
+      <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-fog">
         <div
           className={cn("h-full rounded-full transition-[width] duration-500", low ? "bg-coral" : "bg-primary")}
           style={{ width: `${pct}%` }}
         />
       </div>
-      <p className={cn("mt-2 text-caption", low ? "text-danger" : "text-ink/45")}>
-        {low ? "Running low — top up" : "Top up credits"}
+      <p className={cn("mt-2 text-caption", low ? "text-danger" : "text-primary")}>
+        {low ? "Running low — top up →" : "Top up credits →"}
       </p>
     </Link>
   );

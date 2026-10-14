@@ -60,12 +60,6 @@ const ACTION_LABELS: Record<AIAction, string> = {
   customPrompt: "Custom prompt",
 };
 
-const TILE = [
-  "bg-marigold text-black",
-  "bg-coral text-white",
-  "bg-sky text-black",
-  "bg-midnight text-white",
-];
 
 const QUICK: { action: AIAction; icon: typeof Wand2; hint: string }[] = [
   { action: "rephraseContent", icon: Wand2, hint: "Clearer, same voice" },
@@ -160,29 +154,31 @@ export function AIPanel({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <SheetContent aria-describedby={undefined}>
-        <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-3.5">
+        <div className="flex items-center justify-between gap-3 border-b border-line bg-[linear-gradient(180deg,var(--wash),var(--surface))] px-5 py-4">
           <div>
-            <DialogPrimitive.Title className="flex items-center gap-2 text-[16px] font-semibold">
-              <Sparkles className="size-4 text-primary" />
+            <DialogPrimitive.Title className="flex items-center gap-2 text-[16px] font-semibold text-ink">
+              <span className="grid size-7 place-items-center rounded-lg bg-primary text-white">
+                <Sparkles className="size-3.5" />
+              </span>
               AI co-writer
             </DialogPrimitive.Title>
-            <p className="mt-0.5 text-caption text-ink/45">
+            <p className="mt-0.5 text-caption text-muted">
               {scope?.isSelection ? (
-                <>Working on your <strong className="font-medium text-ink/80">selection</strong> · {scopeWords} words</>
+                <>Working on your <strong className="font-medium text-text">selection</strong> · {scopeWords} words</>
               ) : (
-                <>Working on the <strong className="font-medium text-ink/80">whole note</strong> · {scopeWords} words</>
+                <>Working on the <strong className="font-medium text-text">whole note</strong> · {scopeWords} words</>
               )}
             </p>
           </div>
           <div className="flex items-center gap-1">
             <Link
               href="/dashboard/billing"
-              className="inline-flex h-7 items-center gap-1.5 rounded-full bg-active px-2.5 text-caption font-medium hover:bg-hover"
+              className="inline-flex h-7 items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 font-mono text-[11.5px] font-medium shadow-sm hover:border-primary/40"
             >
               <span className={cn("size-1.5 rounded-full", (credits ?? 1) <= 5 ? "bg-coral" : "bg-primary")} />
               {credits ?? "—"}
             </Link>
-            <DialogPrimitive.Close className="grid size-7 place-items-center rounded-md text-ink/50 hover:bg-hover hover:text-ink" aria-label="Close">
+            <DialogPrimitive.Close className="grid size-8 place-items-center rounded-full text-muted hover:bg-hover hover:text-ink" aria-label="Close">
               <X className="size-4" />
             </DialogPrimitive.Close>
           </div>
@@ -193,7 +189,7 @@ export function AIPanel({
           {(running || result || err) && (
             <div ref={resultRef} className="animate-rise">
               {running && (
-                <div className="flex items-center gap-3 rounded-xl bg-primary-tint px-4 py-3.5 text-primary">
+                <div className="flex items-center gap-3 rounded-2xl border border-primary/25 bg-primary-tint px-4 py-3.5 text-primary">
                   <Sparkles className="size-4 animate-pulse" />
                   <div className="flex-1">
                     <p className="flex items-center gap-2 text-sm font-medium">
@@ -205,7 +201,7 @@ export function AIPanel({
               )}
 
               {err && (
-                <div className="rounded-xl bg-danger-tint p-4">
+                <div className="rounded-2xl border border-danger/30 bg-danger-tint p-4">
                   <p className="text-sm font-medium text-danger">{err.message}</p>
                   {err.status === 402 && (
                     <Button asChild variant="primary" size="sm" className="mt-3">
@@ -216,12 +212,12 @@ export function AIPanel({
               )}
 
               {result?.kind === "title" && (
-                <div className="rounded-xl bg-marigold p-5 text-black">
-                  <p className="text-caption font-medium text-black/55">Suggested title</p>
-                  <p className="mt-1.5 text-[22px] font-bold leading-tight tracking-[-0.02em]">{result.title}</p>
+                <div className="rounded-2xl border border-primary/30 bg-primary-tint p-5">
+                  <p className="text-caption font-medium text-primary">Suggested title</p>
+                  <p className="mt-1.5 text-[22px] font-semibold leading-tight tracking-[-0.03em] text-ink">{result.title}</p>
                   <div className="mt-4 flex gap-2">
                     <Button
-                      variant="white"
+                      variant="primary"
                       size="sm"
                       onClick={() => {
                         onTitle(result.title);
@@ -231,7 +227,7 @@ export function AIPanel({
                     >
                       <Check /> Use title
                     </Button>
-                    <Button variant="ghost" size="sm" className="text-black hover:bg-black/10" onClick={() => run("generateTitle")}>
+                    <Button variant="ghost" size="sm" onClick={() => run("generateTitle")}>
                       Try another
                     </Button>
                   </div>
@@ -241,9 +237,10 @@ export function AIPanel({
               {result?.kind === "sentiment" && <SentimentCard raw={result.raw} />}
 
               {result?.kind === "html" && (
-                <div className="overflow-hidden rounded-xl border border-line">
-                  <div className="flex items-center justify-between border-b border-line bg-canvas px-4 py-2">
-                    <p className="text-caption font-medium text-ink/50">
+                <div className="overflow-hidden rounded-2xl border border-primary/30 bg-surface shadow-glow">
+                  <div className="flex items-center justify-between border-b border-line bg-primary-tint/60 px-4 py-2">
+                    <p className="flex items-center gap-1.5 text-caption font-medium text-primary">
+                      <Sparkles className="size-3.5" />
                       {ACTION_LABELS[result.action]}
                     </p>
                     <button
@@ -251,7 +248,7 @@ export function AIPanel({
                         void navigator.clipboard.writeText(htmlToText(result.html));
                         toast.success("Copied");
                       }}
-                      className="grid size-7 place-items-center rounded-md text-ink/45 hover:bg-hover hover:text-ink"
+                      className="grid size-7 place-items-center rounded-full text-muted hover:bg-surface hover:text-ink"
                       aria-label="Copy result"
                     >
                       <Copy className="size-4" />
@@ -268,7 +265,7 @@ export function AIPanel({
                       </Button>
                     )}
                     <Button
-                      variant={result.action === "continueWriting" ? "primary" : "tint"}
+                      variant={result.action === "continueWriting" ? "primary" : "outline"}
                       size="sm"
                       onClick={() => apply("below")}
                     >
@@ -285,24 +282,24 @@ export function AIPanel({
 
           {/* Quick actions */}
           <section>
-            <p className="mb-2 text-caption font-medium text-ink/45">Write & rewrite</p>
+            <p className="mb-2 text-caption font-medium text-muted">Write & rewrite</p>
             <div className="grid grid-cols-2 gap-2">
-              {QUICK.map(({ action, icon: Icon, hint }, i) => (
+              {QUICK.map(({ action, icon: Icon, hint }) => (
                 <button
                   key={action}
                   disabled={busy}
                   onClick={() => run(action)}
                   className={cn(
-                    "group flex items-center gap-2.5 rounded-lg border border-line bg-surface p-2.5 text-left transition-colors duration-150 hover:bg-hover disabled:opacity-50",
+                    "group flex items-center gap-2.5 rounded-2xl border border-line bg-surface p-2.5 text-left shadow-sm transition-[border-color,box-shadow] duration-150 hover:border-primary/40 hover:shadow-glow disabled:opacity-50",
                     running === action && "border-primary bg-primary-tint"
                   )}
                 >
-                  <span className={cn("grid size-8 shrink-0 place-items-center rounded-md", TILE[i % TILE.length])}>
+                  <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-primary-tint text-primary transition-colors group-hover:bg-primary group-hover:text-white">
                     <Icon className="size-4" />
                   </span>
                   <span className="min-w-0">
                     <span className="block truncate text-sm font-medium leading-tight">{ACTION_LABELS[action]}</span>
-                    <span className="mt-0.5 block truncate text-caption text-ink/45">{hint}</span>
+                    <span className="mt-0.5 block truncate text-caption text-muted">{hint}</span>
                   </span>
                 </button>
               ))}
@@ -311,14 +308,14 @@ export function AIPanel({
 
           {/* Tone */}
           <section>
-            <p className="mb-2 text-caption font-medium text-ink/45">Change tone</p>
+            <p className="mb-2 text-caption font-medium text-muted">Change tone</p>
             <div className="flex flex-wrap gap-2">
               {TONES.map((tone) => (
                 <button
                   key={tone}
                   disabled={busy}
                   onClick={() => run("changeTone", { tone })}
-                  className="h-8 rounded-full border border-line-strong px-3 text-sm font-medium capitalize transition-colors duration-150 hover:bg-hover disabled:opacity-50"
+                  className="h-8 rounded-full border border-line bg-surface px-3.5 text-sm font-medium capitalize shadow-sm transition-colors duration-150 hover:border-primary hover:text-primary disabled:opacity-50"
                 >
                   {tone}
                 </button>
@@ -328,14 +325,14 @@ export function AIPanel({
 
           {/* Translate */}
           <section>
-            <p className="mb-2 text-caption font-medium text-ink/45">Translate</p>
+            <p className="mb-2 text-caption font-medium text-muted">Translate</p>
             <div className="flex gap-2">
               <div className="relative flex-1">
-                <Languages className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-ink/40" />
+                <Languages className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
                 <select
                   value={language}
                   onChange={(e) => setLanguage(e.target.value)}
-                  className="h-9 w-full appearance-none rounded-lg border border-line-strong bg-surface pl-9 pr-3 text-sm focus:border-primary focus:outline-none focus:ring-3 focus:ring-primary/20"
+                  className="h-10 w-full appearance-none rounded-full border border-line bg-surface pl-9 pr-3 text-sm shadow-sm focus:border-azure focus:shadow-[0_0_0_4px_rgba(0,153,255,0.15)] focus:outline-none"
                   aria-label="Target language"
                 >
                   {LANGUAGES.map((l) => (
@@ -351,13 +348,13 @@ export function AIPanel({
 
           {/* Custom */}
           <section>
-            <p className="mb-2 text-caption font-medium text-ink/45">Ask anything</p>
+            <p className="mb-2 text-caption font-medium text-muted">Ask anything</p>
             <form
               onSubmit={(e) => {
                 e.preventDefault();
                 if (prompt.trim() && promptWords <= CUSTOM_PROMPT_WORD_LIMIT) run("customPrompt", { userPrompt: prompt.trim() });
               }}
-              className="rounded-lg border border-line-strong bg-surface p-1.5 transition-[border-color,box-shadow] duration-200 focus-within:border-primary focus-within:ring-3 focus-within:ring-primary/20"
+              className="rounded-2xl border border-line bg-surface p-1.5 shadow-sm transition-[border-color,box-shadow] duration-200 focus-within:border-azure focus-within:shadow-[0_0_0_4px_rgba(0,153,255,0.15)]"
             >
               <textarea
                 value={prompt}
@@ -370,10 +367,10 @@ export function AIPanel({
                 }}
                 rows={3}
                 placeholder="“Turn this into a checklist”, “make it warmer”, “add a conclusion”…"
-                className="w-full resize-none bg-transparent px-2 py-1.5 text-sm placeholder:text-ink/40 focus:outline-none"
+                className="w-full resize-none bg-transparent px-2 py-1.5 text-sm placeholder:text-muted focus:outline-none"
               />
               <div className="flex items-center justify-between px-2 pb-1">
-                <span className={cn("text-caption", promptWords > CUSTOM_PROMPT_WORD_LIMIT ? "text-danger" : "text-ink/40")}>
+                <span className={cn("text-caption", promptWords > CUSTOM_PROMPT_WORD_LIMIT ? "text-danger" : "text-muted")}>
                   <MessageSquareText className="mr-1 inline size-3.5" />
                   {promptWords}/{CUSTOM_PROMPT_WORD_LIMIT} words
                 </span>
@@ -390,7 +387,7 @@ export function AIPanel({
             </form>
           </section>
 
-          <p className="pb-2 text-caption text-ink/40">
+          <p className="pb-2 text-caption text-muted">
             Each action uses one credit. Results are previews — nothing changes until you choose Replace or Insert.
           </p>
         </div>
@@ -402,21 +399,24 @@ export function AIPanel({
 function SentimentCard({ raw }: { raw: string }) {
   const data = parseSentiment(raw);
   if (!data) {
-    return <div className="rounded-xl border border-line p-4 text-sm">{raw}</div>;
+    return <div className="rounded-2xl border border-line p-4 text-sm">{raw}</div>;
   }
   const tone =
     data.sentiment === "positive"
-      ? "bg-sky text-black"
+      ? "bg-mint"
       : data.sentiment === "negative"
-        ? "bg-coral text-white"
-        : "bg-marigold text-black";
+        ? "bg-coral"
+        : "bg-amber";
   return (
-    <div className="rounded-xl bg-midnight p-5 text-white">
+    <div className="rounded-2xl bg-midnight p-5 text-white">
       <div className="flex items-center gap-2">
-        <span className={cn("rounded-full px-3 py-1 text-sm font-medium capitalize", tone)}>{data.sentiment}</span>
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-3 py-1 text-sm font-medium capitalize">
+          <span className={cn("size-1.5 rounded-full", tone)} />
+          {data.sentiment}
+        </span>
         <span className="text-sm text-white/70">{data.tone}</span>
       </div>
-      <p className="mt-3 font-serif text-[20px] leading-snug">{data.summary}</p>
+      <p className="mt-3 text-[20px] leading-snug">{data.summary}</p>
       {data.indicators.length > 0 && (
         <div className="mt-4 flex flex-wrap gap-1.5">
           {data.indicators.map((i) => (

@@ -12,7 +12,7 @@ export const DropdownMenuSub = DropdownMenuPrimitive.Sub;
 export const DropdownMenuRadioGroup = DropdownMenuPrimitive.RadioGroup;
 
 const panel =
-  "z-50 min-w-[210px] overflow-hidden rounded-lg bg-surface p-1 text-ink shadow-float data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0";
+  "z-50 min-w-[210px] overflow-hidden rounded-2xl border border-line bg-surface p-1.5 text-text shadow-float data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0";
 
 export function DropdownMenuContent({
   className,
@@ -27,7 +27,7 @@ export function DropdownMenuContent({
 }
 
 const item =
-  "relative flex h-8 cursor-pointer select-none items-center gap-2 rounded-md px-2 text-sm text-ink/90 outline-none transition-colors data-[highlighted]:bg-hover data-[disabled]:pointer-events-none data-[disabled]:opacity-40 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-ink/60";
+  "relative flex h-9 cursor-pointer select-none items-center gap-2 rounded-xl px-2.5 text-sm text-text outline-none transition-colors data-[highlighted]:bg-hover data-[disabled]:pointer-events-none data-[disabled]:opacity-40 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted";
 
 export function DropdownMenuItem({
   className,
@@ -90,7 +90,7 @@ export function DropdownMenuLabel({
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Label>) {
   return (
     <DropdownMenuPrimitive.Label
-      className={cn("px-2 pb-1 pt-2 text-caption font-medium text-ink/45", className)}
+      className={cn("px-2.5 pb-1 pt-2 text-caption font-medium text-muted", className)}
       {...props}
     />
   );

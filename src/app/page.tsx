@@ -1,337 +1,359 @@
 import Link from "next/link";
 import {
   ArrowRight,
+  Braces,
   Check,
-  CloudOff,
-  Command,
-  Globe2,
+  Download,
   Hash,
-  Languages,
+  Keyboard,
   ListChecks,
-  ScanText,
+  Moon,
   Sigma,
-  Smile,
-  Sparkles,
-  SpellCheck,
-  Star,
-  Type,
-  Wand2,
+  Slash,
 } from "lucide-react";
 import { NavPill } from "@/components/marketing/nav-pill";
-import { ProductMock } from "@/components/marketing/product-mock";
+import { HeroStage } from "@/components/marketing/hero-stage";
+import { RotatingWord } from "@/components/marketing/rotating-word";
+import { AiVignette, OrganizeVignette, PublishVignette, SyncVignette } from "@/components/marketing/vignettes";
 import { SiteFooter } from "@/components/marketing/footer";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { CharacterMark, CharacterRow, Doodle, HighlightPill } from "@/components/ui/marks";
-import { LoadingDots } from "@/components/ui/loading-dots";
+import { Panel } from "@/components/ui/card";
+import { BlueWord, StatusDot } from "@/components/ui/marks";
+import { CREDIT_PACKAGES } from "@/lib/credits";
+import { cn } from "@/lib/utils";
 
-const AI_ACTIONS = [
-  { icon: Wand2, title: "Improve writing", body: "Clearer wording, same voice." },
-  { icon: SpellCheck, title: "Fix grammar", body: "Corrections only — nothing rewritten." },
-  { icon: ScanText, title: "Summarize", body: "The few lines that matter." },
-  { icon: Sparkles, title: "Expand", body: "Turn a bullet into a paragraph." },
-  { icon: Languages, title: "Translate", body: "25 languages, formatting kept." },
-  { icon: ListChecks, title: "Key points", body: "Takeaways as a tidy list." },
-  { icon: Type, title: "Title it", body: "A crisp title from your content." },
-  { icon: Smile, title: "Read the tone", body: "Sentiment before you hit send." },
+const STACK = ["Firebase", "Groq", "Next.js", "Tiptap", "KaTeX", "PayPal", "Vercel", "Tailwind"];
+
+const FEATURES = [
+  {
+    id: "ai",
+    eyebrow: "Refine",
+    title: (
+      <>
+        Notes that <BlueWord>write back</BlueWord>.
+      </>
+    ),
+    body: "Select a sentence or run it on the whole page. Improve, fix grammar, summarize, expand, translate, pull key points or name it — every result is a preview you can replace, insert or discard.",
+    points: ["8 one-click actions + custom prompts", "Preview before anything changes", "⌘J opens the co-writer anywhere"],
+    visual: <AiVignette />,
+  },
+  {
+    id: "features",
+    eyebrow: "Organize",
+    title: (
+      <>
+        Tags, not <BlueWord>folders</BlueWord>.
+      </>
+    ),
+    body: "Colour-coded tags, favorites, an archive and a ⌘K palette keep hundreds of notes one keystroke away.",
+    points: ["Filter by tag, favorite or archive", "Search titles and content instantly", "Grid or list, sorted your way"],
+    visual: <OrganizeVignette />,
+  },
+  {
+    id: "sync",
+    eyebrow: "Sync",
+    title: (
+      <>
+        Offline-first. <BlueWord>Everywhere</BlueWord> at once.
+      </>
+    ),
+    body: "Every keystroke saves to your device first, then syncs through Firebase. Open a second tab or your phone — it's already there.",
+    points: ["Works on a plane", "Multi-tab safe", "Realtime across devices"],
+    visual: <SyncVignette />,
+  },
+  {
+    id: "publish",
+    eyebrow: "Publish",
+    title: (
+      <>
+        One link. <BlueWord>Your</BlueWord> byline.
+      </>
+    ),
+    body: "Turn any note into a clean public page with its own share image. Readers can react without signing up; unpublish whenever you like.",
+    points: ["Beautiful public pages", "Auto-generated share images", "Reactions without accounts"],
+    visual: <PublishVignette />,
+  },
 ];
 
-const DOTS = ["bg-marigold", "bg-coral", "bg-sky", "bg-midnight"];
+const EXTRAS = [
+  { icon: Slash, title: "Slash commands", body: "Type / for headings, lists, quotes, code and math." },
+  { icon: Sigma, title: "LaTeX math", body: "Inline and block KaTeX that renders as you type." },
+  { icon: Braces, title: "Code blocks", body: "Syntax highlighting for every language you use." },
+  { icon: ListChecks, title: "Checklists", body: "Tasks you can tick off, right inside the note." },
+  { icon: Moon, title: "Light & dark", body: "A calm canvas by day, deep navy by night." },
+  { icon: Download, title: "Export anytime", body: "Markdown or JSON — your notes are yours." },
+];
 
-function SectionHeading({
-  eyebrow,
-  title,
-  sub,
-  center,
-}: {
-  eyebrow?: string;
-  title: React.ReactNode;
-  sub?: string;
-  center?: boolean;
-}) {
+const STATS = [
+  { k: "8", u: "AI actions", v: "plus free-form prompts on any selection" },
+  { k: "25", u: "languages", v: "translated with formatting preserved" },
+  { k: "50", u: "free credits", v: "on every new account, no card" },
+  { k: "0", u: "setup", v: "works offline from the first keystroke" },
+];
+
+function SectionHeading({ eyebrow, title, sub }: { eyebrow?: string; title: React.ReactNode; sub?: string }) {
   return (
-    <div className={center ? "mx-auto max-w-3xl text-center" : "max-w-2xl"}>
-      {eyebrow && <p className="text-[15px] font-semibold text-primary">{eyebrow}</p>}
-      <h2 className="mt-2 text-display-sm font-semibold text-balance">{title}</h2>
-      {sub && <p className="mt-4 font-serif text-[19px] leading-[1.56] text-body text-pretty">{sub}</p>}
+    <div className="mx-auto max-w-3xl text-center">
+      {eyebrow && (
+        <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-[13px] font-medium text-ink shadow-sm">
+          <StatusDot tone="royal" /> {eyebrow}
+        </p>
+      )}
+      <h2 className="mt-5 text-display-sm font-semibold text-balance text-ink">{title}</h2>
+      {sub && <p className="mx-auto mt-4 max-w-xl text-[18px] leading-[1.6] text-body text-pretty">{sub}</p>}
     </div>
   );
 }
 
 export default function HomePage() {
   return (
-    <div className="min-h-dvh overflow-x-clip">
+    <div className="min-h-dvh overflow-x-clip bg-canvas">
       <NavPill />
 
       <main>
         {/* ------------------------------------------------------------ Hero */}
-        <section className="mx-auto max-w-[1440px] px-5 pb-16 pt-14 text-center sm:px-8 sm:pt-20">
-          <CharacterRow />
-          <h1 className="relative mx-auto mt-8 max-w-5xl animate-rise text-display-lg font-bold text-balance">
-            Write it down.
-            <br />
-            Let AI <HighlightPill>polish</HighlightPill> it.
-            <Doodle kind="sparkle" className="absolute -right-2 -top-4 hidden size-8 animate-bob text-marigold md:block" />
-            <Doodle kind="squiggle" className="absolute -left-6 bottom-2 hidden size-10 text-coral md:block" />
-          </h1>
-          <p className="mx-auto mt-6 max-w-xl animate-rise font-serif text-[20px] leading-[1.56] text-body [animation-delay:80ms]">
-            A warm, fast notebook with a co-writer built in. Draft freely, then summarize, translate or
-            polish in one click — synced everywhere, even offline.
-          </p>
-          <div className="mt-8 flex animate-rise flex-wrap justify-center gap-2 [animation-delay:140ms]">
-            <Button asChild variant="primary" size="lg">
-              <Link href="/register">Get Notes AI free</Link>
-            </Button>
-            <Button asChild variant="tint" size="lg">
-              <a href="#ai">See the AI co-writer</a>
-            </Button>
-          </div>
-          <p className="mt-4 text-sm text-ink/45">Free forever · 50 AI credits included · No card</p>
+        <section id="product" className="relative scroll-mt-20">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 -top-20 h-[760px] bg-[radial-gradient(70%_60%_at_50%_0%,var(--wash),transparent)]"
+          />
+          <div className="relative mx-auto max-w-[1200px] px-5 pt-12 text-center sm:px-8 sm:pt-20">
+            <Link
+              href="#ai"
+              className="group inline-flex animate-rise items-center gap-2 rounded-full border border-line bg-surface/80 py-1 pl-1 pr-3 text-[13px] font-medium text-ink shadow-sm backdrop-blur transition-colors hover:border-primary/40"
+            >
+              <span className="rounded-full bg-primary px-2 py-0.5 text-[11px] font-medium text-white">New</span>
+              AI co-writer, now powered by Groq
+              <ArrowRight className="size-3.5 text-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-primary" />
+            </Link>
 
-          <div className="relative mx-auto mt-14 max-w-[1180px] animate-rise [animation-delay:200ms]">
-            <ProductMock />
-          </div>
-        </section>
-
-        {/* ----------------------------------------------------- Built with */}
-        <section aria-label="Built with" className="mx-auto max-w-[1200px] px-5 py-10 sm:px-8">
-          <p className="text-center text-sm text-ink/45">Built on tools you can trust</p>
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-12 gap-y-4 text-[22px] font-bold tracking-[-0.02em] text-ink/60">
-            <span>Firebase</span>
-            <span>Groq</span>
-            <span>Tiptap</span>
-            <span className="font-serif font-normal italic">KaTeX</span>
-            <span>Next.js</span>
-          </div>
-        </section>
-
-        {/* -------------------------------------------- Feature block: AI */}
-        <section id="ai" className="mx-auto max-w-[1200px] scroll-mt-20 px-5 py-20 sm:px-8">
-          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-            <div>
-              <SectionHeading
-                eyebrow="AI co-writer"
-                title="Notes that write back."
-                sub="Select a sentence or run it on the whole page. Every result is a preview — replace, insert, or discard. You stay the author."
+            <h1 className="mx-auto mt-7 max-w-[1000px] animate-rise text-display-lg font-semibold text-balance text-ink [animation-delay:60ms]">
+              Notes that
+              <br />
+              <RotatingWord
+                words={["write back.", "summarize.", "translate.", "fix grammar."]}
               />
-              <ul className="mt-8 grid gap-2 sm:grid-cols-2">
-                {AI_ACTIONS.map(({ icon: Icon, title, body }, i) => (
-                  <li key={title} className="flex gap-3 rounded-xl border border-line bg-surface p-4">
-                    <span className={`grid size-8 shrink-0 place-items-center rounded-lg ${DOTS[i % 4]} ${i % 4 === 3 || i % 4 === 1 ? "text-white" : "text-black"}`}>
-                      <Icon className="size-4" />
-                    </span>
-                    <span>
-                      <span className="block text-[15px] font-semibold">{title}</span>
-                      <span className="block text-sm text-body">{body}</span>
-                    </span>
+            </h1>
+
+            <p className="mx-auto mt-6 max-w-[560px] animate-rise text-[18px] leading-[1.6] text-body text-pretty [animation-delay:120ms] sm:text-[19px]">
+              A calm, fast notebook with an AI co-writer built in. Draft freely, then polish, translate or summarize
+              in one click — synced everywhere, even offline.
+            </p>
+
+            <div className="mt-8 flex animate-rise flex-wrap justify-center gap-2.5 [animation-delay:180ms]">
+              <Button asChild variant="primary" size="lg">
+                <Link href="/register">
+                  Start writing — it&apos;s free <ArrowRight />
+                </Link>
+              </Button>
+              <Button asChild variant="frosted" size="lg" className="border-line shadow-sm">
+                <a href="#ai">See the co-writer</a>
+              </Button>
+            </div>
+
+            <ul className="mt-6 flex animate-rise flex-wrap justify-center gap-x-5 gap-y-2 text-[13.5px] text-body [animation-delay:220ms]">
+              {["Free forever", "50 AI credits included", "Works offline"].map((t) => (
+                <li key={t} className="flex items-center gap-1.5">
+                  <span className="grid size-4 place-items-center rounded-full bg-mint/15 text-[#0f9d24]">
+                    <Check className="size-2.5" strokeWidth={3.5} />
+                  </span>
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Product stage over the blue band */}
+          <div className="relative mt-14 sm:mt-16">
+            <div
+              aria-hidden
+              className="absolute inset-x-2 bottom-0 top-[30%] rounded-[32px] bg-[linear-gradient(180deg,#145aff_0%,#6d97ff_100%)] sm:inset-x-4 sm:rounded-[48px] dark:bg-[linear-gradient(180deg,#1d4fd8_0%,#0b1235_100%)]"
+            />
+            <div className="relative animate-rise px-5 [animation-delay:260ms] sm:px-10">
+              <HeroStage />
+            </div>
+
+            <div className="relative mx-auto max-w-[960px] px-8 pb-14 pt-14 sm:pb-16">
+              <p className="text-center text-[13px] font-medium text-white/75">Built on infrastructure you already trust</p>
+              <ul className="mt-6 grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
+                {STACK.map((name) => (
+                  <li
+                    key={name}
+                    className="text-center text-[19px] font-semibold tracking-[-0.03em] text-white/85 sm:text-[21px]"
+                  >
+                    {name}
                   </li>
                 ))}
               </ul>
             </div>
-            <div className="relative rounded-xl bg-marigold p-6 sm:p-10">
-              <div className="rounded-xl bg-white p-5 text-black shadow-mock">
-                <div className="flex items-center justify-between">
-                  <p className="font-semibold">AI co-writer</p>
-                  <span className="rounded-full bg-black/[0.05] px-2 py-0.5 text-caption font-medium">42 credits</span>
-                </div>
-                <p className="mt-1 text-sm text-black/50">Working on your selection · 64 words</p>
-                <div className="mt-4 rounded-lg border border-black/[0.08]">
-                  <p className="border-b border-black/[0.06] px-4 py-2 text-caption font-medium text-black/45">Improve writing</p>
-                  <p className="px-4 py-3 text-[15px] leading-relaxed">
-                    Good tools behave like paper — they wait patiently, then step aside so the thinking can take centre stage.
-                  </p>
-                  <div className="flex gap-2 border-t border-black/[0.06] p-3">
-                    <span className="rounded-lg bg-[#0075de] px-3 py-1.5 text-sm font-medium text-white">Replace selection</span>
-                    <span className="rounded-lg bg-[#e6f3fe] px-3 py-1.5 text-sm font-medium text-[#0075de]">Insert after</span>
-                  </div>
-                </div>
-              </div>
-              <CharacterMark variant={4} className="absolute -bottom-5 -left-4 animate-bob" size={48} />
-            </div>
           </div>
         </section>
 
-        {/* -------------------------------------- Feature block: organise */}
-        <section id="features" className="mx-auto max-w-[1200px] scroll-mt-20 px-5 py-20 sm:px-8">
-          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-            <div className="relative order-2 rounded-xl bg-coral p-6 sm:p-10 lg:order-1">
-              <div className="grid grid-cols-3 gap-2">
-                {[
-                  { tag: "research", c: "tag-blue", items: ["Interview synthesis", "Reading list"] },
-                  { tag: "journal", c: "tag-yellow", items: ["Morning pages", "Weekly review"] },
-                  { tag: "product", c: "tag-pink", items: ["Q3 planning", "Launch checklist"] },
-                ].map((col) => (
-                  <div key={col.tag} className="rounded-lg bg-white/90 p-2 text-black shadow-mock">
-                    <span className={`rounded px-1.5 py-0.5 text-caption font-medium ${col.c}`}>{col.tag}</span>
-                    <div className="mt-2 space-y-1.5">
-                      {col.items.map((t, i) => (
-                        <div key={t} className="rounded-lg border border-black/[0.08] bg-white px-3 py-2 text-[13px] font-medium">
-                          {i === 0 && <Star className="mb-1 size-3 fill-[#ffb110] text-[#ffb110]" />}
-                          {t}
-                        </div>
+        {/* ----------------------------------------------------- Features */}
+        <section className="mx-auto max-w-[1240px] px-4 pb-10 pt-24 sm:px-8 sm:pt-32">
+          <SectionHeading
+            eyebrow="Everything in one notebook"
+            title={
+              <>
+                Write. Refine. Organize. <BlueWord>Publish.</BlueWord>
+              </>
+            }
+            sub="The four things you do with a note — each one a little faster than you're used to."
+          />
+
+          <div className="mt-14 space-y-5 sm:mt-16 sm:space-y-6">
+            {FEATURES.map((f, i) => (
+              <Panel key={f.id} id={f.id} className="scroll-mt-24">
+                <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
+                  <div className={cn(i % 2 === 1 && "lg:order-2")}>
+                    <p className="flex items-center gap-2 text-sm font-medium text-primary">
+                      <span className="font-mono text-[12px] text-muted">0{i + 1}</span> {f.eyebrow}
+                    </p>
+                    <h3 className="mt-3 text-heading font-semibold text-balance text-ink">{f.title}</h3>
+                    <p className="mt-4 max-w-md text-[16px] leading-[1.65] text-body">{f.body}</p>
+                    <ul className="mt-6 space-y-2.5">
+                      {f.points.map((p) => (
+                        <li key={p} className="flex items-center gap-2.5 text-[15px] text-text">
+                          <span className="grid size-5 place-items-center rounded-full bg-primary-tint text-primary">
+                            <Check className="size-3" strokeWidth={3} />
+                          </span>
+                          {p}
+                        </li>
                       ))}
-                    </div>
+                    </ul>
                   </div>
-                ))}
-              </div>
-              <div className="mt-4 flex items-center gap-2 rounded-lg bg-white px-3 py-2.5 text-sm text-black shadow-mock">
-                <Command className="size-4 text-black/50" />
-                <span className="text-black/45">Search notes, tags and actions…</span>
-                <span className="ml-auto rounded bg-black/[0.05] px-1.5 text-caption text-black/50">⌘K</span>
-              </div>
-            </div>
-            <div className="order-1 lg:order-2">
-              <SectionHeading
-                eyebrow="Organize"
-                title="Tags, not folders."
-                sub="Favorites, tags, an archive and a ⌘K command palette keep hundreds of notes one keystroke away."
-              />
-              <div className="mt-8 flex flex-wrap gap-2">
-                {[
-                  [Hash, "Colour-coded tags"],
-                  [Star, "Favorites"],
-                  [Command, "⌘K palette"],
-                  [Globe2, "Public links"],
-                ].map(([Icon, label]) => {
-                  const I = Icon as typeof Hash;
-                  return (
-                    <Badge key={label as string} variant="outline" className="py-2">
-                      <I /> {label as string}
-                    </Badge>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ------------------------------------------ Feature block: sync */}
-        <section className="mx-auto max-w-[1200px] px-5 py-20 sm:px-8">
-          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-            <div>
-              <SectionHeading
-                eyebrow="Realtime"
-                title="Offline-first. Everywhere at once."
-                sub="Every keystroke saves to your device first, then syncs through Firebase. Open a second tab or your phone — it's already there."
-              />
-            </div>
-            <div className="relative rounded-xl bg-sky p-6 sm:p-10">
-              <div className="grid gap-3">
-                {[
-                  { d: "MacBook", s: "Saved · just now" },
-                  { d: "iPhone", s: "Synced · 2s ago" },
-                  { d: "Offline tab", s: "Saved on this device" },
-                ].map((row, i) => (
-                  <div key={row.d} className="flex items-center gap-3 rounded-lg bg-white px-4 py-3 text-black shadow-mock">
-                    <span className={`grid size-6 place-items-center rounded-full ${i < 2 ? "bg-[#0075de] text-white" : "bg-black/[0.06] text-black/60"}`}>
-                      {i < 2 ? <Check className="size-3.5" strokeWidth={3} /> : <CloudOff className="size-3.5" />}
-                    </span>
-                    <span className="font-medium">{row.d}</span>
-                    <span className="ml-auto text-sm text-black/50">{row.s}</span>
-                  </div>
-                ))}
-              </div>
-              <Doodle kind="flower" className="absolute -right-3 -top-3 size-10 animate-bob text-marigold" />
-            </div>
-          </div>
-        </section>
-
-        {/* ----------------------------------------------------- 2x2 grid */}
-        <section id="how" className="mx-auto max-w-[1200px] scroll-mt-20 px-5 py-20 sm:px-8">
-          <SectionHeading center title="Ask your co-writer anything." sub="Beyond the one-click actions, custom prompts work on any note — or any selection." />
-          <div className="mt-12 grid gap-4 md:grid-cols-2">
-            <div className="relative overflow-hidden rounded-xl bg-midnight p-8 text-white md:col-span-2 sm:p-10">
-              <div className="grid items-center gap-8 md:grid-cols-[1fr_1.1fr]">
-                <div>
-                  <p className="text-heading font-semibold">Or just ask.</p>
-                  <p className="mt-3 max-w-md text-[16px] text-white/70">
-                    “Turn this into a checklist.” “Make it sound warmer.” “Explain it like I&apos;m five.” Up to 50 words, applied to exactly what you selected.
-                  </p>
+                  <div className={cn(i % 2 === 1 && "lg:order-1")}>{f.visual}</div>
                 </div>
-                <div className="rounded-xl bg-white/[0.06] p-4 ring-1 ring-white/10">
-                  <div className="rounded-lg bg-white/[0.08] px-4 py-3 text-[15px] text-white/90">Turn this into a checklist for Monday</div>
-                  <div className="mt-3 flex items-center gap-2 px-1 text-sm text-white/60">
-                    <Sparkles className="size-4 text-sky" /> Thinking <LoadingDots />
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="rounded-xl border border-line bg-surface p-8">
-              <Languages className="size-6 text-primary" />
-              <p className="mt-6 text-heading-sm font-semibold">Translate into 25 languages</p>
-              <p className="mt-2 text-[15px] text-body">Headings, lists and links survive the trip. Code and LaTeX stay untouched.</p>
-            </div>
-            <div className="rounded-xl border border-line bg-surface p-8">
-              <Sigma className="size-6 text-coral" />
-              <p className="mt-6 text-heading-sm font-semibold">Math, code and checklists</p>
-              <p className="mt-2 text-[15px] text-body">
-                KaTeX equations with <code className="rounded bg-active px-1 text-[13px]">$$x^2$$</code>, highlighted code blocks, and tasks you can tick off.
-              </p>
-            </div>
+              </Panel>
+            ))}
           </div>
         </section>
 
         {/* ----------------------------------------------------- Stats */}
-        <section className="mx-auto max-w-[1200px] px-5 py-10 sm:px-8">
-          <div className="grid gap-4 md:grid-cols-3">
-            {[
-              { k: "1 click", v: "to summarize any note — or ⌘J" },
-              { k: "25", v: "languages, formatting preserved" },
-              { k: "50", v: "free AI credits on sign-up" },
-            ].map((s) => (
-              <div key={s.k} className="rounded-xl border border-line bg-surface p-6">
-                <p className="text-display-sm font-bold">{s.k}</p>
-                <p className="mt-2 text-[15px] text-body">{s.v}</p>
+        <section className="mx-auto max-w-[1240px] px-4 py-16 sm:px-8">
+          <div className="grid overflow-hidden rounded-[28px] border border-line bg-surface shadow-sm sm:grid-cols-2 lg:grid-cols-4">
+            {STATS.map((s, i) => (
+              <div
+                key={s.u}
+                className={cn(
+                  "p-7 sm:p-8",
+                  i > 0 && "border-t border-line sm:border-t-0",
+                  i % 2 === 1 && "sm:border-l",
+                  i >= 2 && "sm:border-t lg:border-t-0",
+                  i === 2 && "lg:border-l"
+                )}
+              >
+                <p className="flex items-baseline gap-2">
+                  <span className="text-[44px] font-semibold tabular-nums leading-none tracking-[-0.04em] text-ink">{s.k}</span>
+                  <span className="text-[15px] font-medium text-primary">{s.u}</span>
+                </p>
+                <p className="mt-3 text-[14px] text-body">{s.v}</p>
               </div>
             ))}
           </div>
         </section>
 
+        {/* ----------------------------------------------------- Extras */}
+        <section className="mx-auto max-w-[1240px] px-4 py-16 sm:px-8">
+          <SectionHeading eyebrow="The details" title="Small things, done properly." />
+          <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {EXTRAS.map(({ icon: Icon, title, body }) => (
+              <div
+                key={title}
+                className="group rounded-3xl border border-line bg-surface p-6 shadow-sm transition-shadow duration-300 hover:shadow-glow"
+              >
+                <span className="grid size-10 place-items-center rounded-xl bg-primary-tint text-primary">
+                  <Icon className="size-[18px]" />
+                </span>
+                <p className="mt-5 text-[17px] font-semibold tracking-[-0.02em] text-ink">{title}</p>
+                <p className="mt-1.5 text-[14.5px] leading-relaxed text-body">{body}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[13px] text-muted">
+            <span className="flex items-center gap-1.5">
+              <Keyboard className="size-3.5" /> Keyboard-first
+            </span>
+            <span className="flex items-center gap-1.5">
+              <Hash className="size-3.5" /> Unlimited notes & tags
+            </span>
+          </p>
+        </section>
+
         {/* ----------------------------------------------------- Pricing */}
-        <section id="pricing" className="mx-auto max-w-[1200px] scroll-mt-20 px-5 py-20 sm:px-8">
-          <SectionHeading center title="Free to write. Pay only for AI." sub="Notes, sync, tags and sharing are free forever. Each AI action uses one credit." />
-          <div className="mt-12 grid gap-4 md:grid-cols-4">
+        <section id="pricing" className="mx-auto max-w-[1240px] scroll-mt-20 px-4 py-20 sm:px-8">
+          <SectionHeading
+            eyebrow="Pricing"
+            title={
+              <>
+                Free to write. <BlueWord>Pay only for AI.</BlueWord>
+              </>
+            }
+            sub="Notes, sync, tags and sharing are free forever. Each AI action uses one credit, and credits never expire."
+          />
+          <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { name: "Starter", credits: "50", price: "Free", note: "Included with every account" },
-              { name: "Small", credits: "10", price: "$1", note: "A quick top-up" },
-              { name: "Medium", credits: "100", price: "$10", note: "Most popular", featured: true },
-              { name: "Large", credits: "1,000", price: "$100", note: "For heavy writers" },
+              { name: "Starter", credits: 50, price: "Free", note: "Included with every account" },
+              ...(["SMALL", "MEDIUM", "LARGE"] as const).map((k) => ({
+                name: CREDIT_PACKAGES[k].label,
+                credits: CREDIT_PACKAGES[k].credits,
+                price: `$${CREDIT_PACKAGES[k].amount}`,
+                note: k === "SMALL" ? "A quick top-up" : k === "MEDIUM" ? "Most popular" : "For heavy writers",
+                featured: k === "MEDIUM",
+              })),
             ].map((p) => (
               <div
                 key={p.name}
-                className={p.featured ? "rounded-xl bg-marigold p-6 text-black" : "rounded-xl border border-line bg-surface p-6"}
+                className={cn(
+                  "relative flex flex-col rounded-3xl border bg-surface p-6",
+                  "featured" in p && p.featured ? "border-primary shadow-glow" : "border-line shadow-sm"
+                )}
               >
-                <p className="text-[15px] font-semibold">{p.name}</p>
-                <p className={p.featured ? "text-sm text-black/60" : "text-sm text-body"}>{p.note}</p>
-                <p className="mt-8 text-display-sm font-bold">{p.price}</p>
-                <p className={p.featured ? "mt-1 text-sm text-black/70" : "mt-1 text-sm text-body"}>{p.credits} AI credits</p>
+                <div className="flex items-center justify-between">
+                  <p className="text-[15px] font-semibold text-ink">{p.name}</p>
+                  {"featured" in p && p.featured && (
+                    <span className="rounded-full bg-primary-tint px-2 py-0.5 text-caption font-medium text-primary">Popular</span>
+                  )}
+                </div>
+                <p className="text-sm text-muted">{p.note}</p>
+                <p className="mt-8 text-[40px] font-semibold tabular-nums leading-none tracking-[-0.04em] text-ink">{p.price}</p>
+                <p className="mt-2 text-sm text-body">
+                  <span className="font-medium tabular-nums text-ink">{p.credits.toLocaleString()}</span> AI credits
+                </p>
+                <Button
+                  asChild
+                  variant={"featured" in p && p.featured ? "primary" : "outline"}
+                  className="mt-6 w-full"
+                >
+                  <Link href={p.price === "Free" ? "/register" : "/dashboard/billing"}>
+                    {p.price === "Free" ? "Start free" : "Buy credits"}
+                  </Link>
+                </Button>
               </div>
             ))}
           </div>
         </section>
 
         {/* ----------------------------------------------------- Final CTA */}
-        <section className="mx-auto max-w-[1200px] px-5 py-24 text-center sm:px-8">
-          <div className="flex justify-center gap-3">
-            <CharacterMark variant={1} size={48} className="animate-bob" />
-            <CharacterMark variant={5} size={48} className="animate-bob [animation-delay:0.4s]" />
-            <CharacterMark variant={3} size={48} className="animate-bob [animation-delay:0.8s]" />
-          </div>
-          <h2 className="mt-8 text-display font-bold text-balance">
-            Your next note starts <HighlightPill tone="marigold">here</HighlightPill>.
-          </h2>
-          <p className="mx-auto mt-4 max-w-md font-serif text-[19px] leading-[1.56] text-body">
-            One click to your first page. One more to your first summary.
-          </p>
-          <div className="mt-8 flex justify-center gap-2">
-            <Button asChild variant="primary" size="lg">
-              <Link href="/register">
-                Get Notes AI free <ArrowRight />
-              </Link>
-            </Button>
-            <Button asChild variant="ghost" size="lg">
-              <Link href="/login">Log in</Link>
-            </Button>
+        <section className="px-2 pb-2 sm:px-4 sm:pb-4">
+          <div className="relative overflow-hidden rounded-[32px] bg-[linear-gradient(180deg,#145aff_0%,#6d97ff_100%)] px-6 py-20 text-center text-white sm:rounded-[48px] sm:py-28 dark:bg-[linear-gradient(180deg,#1d4fd8_0%,#0b1235_100%)]">
+            <p className="inline-flex items-center gap-2 rounded-full border border-white/30 px-3 py-1 text-[13px] font-medium">
+              <span className="size-1.5 rounded-full bg-mint" /> Free forever · No card
+            </p>
+            <h2 className="mx-auto mt-6 max-w-3xl text-display font-semibold text-balance">Your next note starts here.</h2>
+            <p className="mx-auto mt-4 max-w-md text-[18px] leading-[1.6] text-white/80">
+              One click to your first page. One more to your first summary.
+            </p>
+            <div className="mt-9 flex flex-wrap justify-center gap-2.5">
+              <Button asChild variant="white" size="lg" className="shadow-[0_12px_32px_-12px_rgba(2,5,32,0.5)]">
+                <Link href="/register">
+                  Get started free <ArrowRight />
+                </Link>
+              </Button>
+              <Button asChild variant="outline-white" size="lg">
+                <Link href="/login">Log in</Link>
+              </Button>
+            </div>
           </div>
         </section>
       </main>

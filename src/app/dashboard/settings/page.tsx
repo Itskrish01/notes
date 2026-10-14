@@ -13,11 +13,12 @@ import {
   updateProfile,
 } from "firebase/auth";
 import { serverTimestamp, setDoc } from "firebase/firestore";
-import { ArrowUpRight, Download, KeyRound, LogOut, Mail, Trash2 } from "lucide-react";
+import { ArrowUpRight, Download, KeyRound, LogOut, Mail, Settings, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { useAuth } from "@/providers/auth-provider";
 import { useWorkspace } from "@/providers/workspace-provider";
 import { Avatar } from "@/components/app/user-menu";
+import { PageHeader } from "@/components/app/page-header";
 import { ThemeSegmented } from "@/components/app/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { Input, Label } from "@/components/ui/input";
@@ -38,9 +39,9 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section className="grid gap-4 border-t border-line py-8 md:grid-cols-[240px_1fr] md:gap-10">
+    <section className="grid gap-4 rounded-3xl border border-line bg-surface p-6 shadow-sm sm:p-8 md:grid-cols-[220px_1fr] md:gap-10">
       <div>
-        <h2 className="text-[16px] font-semibold">{title}</h2>
+        <h2 className="text-[16px] font-semibold text-ink">{title}</h2>
         {description && <p className="mt-1 text-sm leading-relaxed text-body">{description}</p>}
       </div>
       <div>{children}</div>
@@ -153,30 +154,29 @@ export default function SettingsPage() {
 
   return (
     <div className="mx-auto max-w-[900px] px-4 pb-24 pt-8 sm:px-10 lg:pt-14">
-      <p className="text-[40px] leading-none">⚙️</p>
-      <h1 className="mt-3 text-heading font-bold">Settings</h1>
+      <PageHeader icon={<Settings />} title="Settings" description="Your profile, appearance, security and data." />
 
-      <div className="mt-8 flex flex-col gap-5 rounded-xl border border-line bg-surface p-5 sm:flex-row sm:items-center">
-        <Avatar name={user.displayName || user.email} photo={user.photoURL} className="size-14 rounded-xl text-lg" />
+      <div className="mt-8 flex flex-col gap-5 rounded-3xl bg-[linear-gradient(180deg,var(--wash),var(--surface))] p-6 shadow-card sm:flex-row sm:items-center">
+        <Avatar name={user.displayName || user.email} photo={user.photoURL} className="size-14 text-lg ring-4 ring-surface" />
         <div className="min-w-0 flex-1">
-          <p className="truncate text-heading-sm font-semibold">{user.displayName || "Unnamed writer"}</p>
+          <p className="truncate text-heading-sm font-semibold text-ink">{user.displayName || "Unnamed writer"}</p>
           <p className="mt-0.5 truncate text-sm text-body">
             {user.email} · Member since {formatDate(user.metadata.creationTime ?? Date.now())}
           </p>
         </div>
         <div className="flex gap-2">
-          <div className="rounded-lg bg-marigold px-4 py-2.5 text-black">
-            <p className="text-[22px] font-bold leading-none">{notes.length}</p>
-            <p className="mt-1 text-caption text-black/60">notes</p>
+          <div className="rounded-2xl border border-line bg-surface px-4 py-2.5 shadow-sm">
+            <p className="font-mono text-[22px] font-medium leading-none tracking-[-0.04em] text-ink">{notes.length}</p>
+            <p className="mt-1.5 text-caption text-muted">notes</p>
           </div>
-          <div className="rounded-lg bg-sky px-4 py-2.5 text-black">
-            <p className="text-[22px] font-bold leading-none">{credits ?? "—"}</p>
-            <p className="mt-1 text-caption text-black/60">credits</p>
+          <div className="rounded-2xl border border-line bg-surface px-4 py-2.5 shadow-sm">
+            <p className="font-mono text-[22px] font-medium leading-none tracking-[-0.04em] text-primary">{credits ?? "—"}</p>
+            <p className="mt-1.5 text-caption text-muted">credits</p>
           </div>
         </div>
       </div>
 
-      <div className="mt-10">
+      <div className="mt-6 space-y-4">
         <Section title="Profile" description="How your name appears on notes you publish.">
           <form onSubmit={saveName} className="space-y-5">
             <div>
@@ -185,7 +185,7 @@ export default function SettingsPage() {
             </div>
             <div>
               <Label htmlFor="email">Email</Label>
-              <div className="flex h-10 items-center gap-2 rounded-lg bg-active px-3 text-[15px] text-ink/55">
+              <div className="flex h-11 items-center gap-2 rounded-xl border border-line bg-fog px-3.5 text-[15px] text-body">
                 <Mail className="size-4" /> {user.email}
               </div>
             </div>
@@ -195,7 +195,7 @@ export default function SettingsPage() {
           </form>
         </Section>
 
-        <Section title="Appearance" description="Cream paper by day, velvet ink by night.">
+        <Section title="Appearance" description="A calm canvas by day, deep navy by night.">
           <ThemeSegmented />
         </Section>
 
@@ -233,7 +233,7 @@ export default function SettingsPage() {
               </div>
             </form>
           ) : (
-            <div className="flex items-center gap-3 rounded-lg border border-line p-3">
+            <div className="flex items-center gap-3 rounded-2xl border border-line p-3">
               <span className="rounded-full bg-primary-tint px-2.5 py-1 text-caption font-medium text-primary">Google</span>
               <span className="text-sm text-body">Connected as {user.email}</span>
             </div>
@@ -268,7 +268,7 @@ export default function SettingsPage() {
         </Section>
 
         <Section title="Danger zone" description="Permanently delete your account, notes and tags.">
-          <div className="rounded-xl border border-danger/40 p-5">
+          <div className="rounded-2xl border border-danger/40 bg-danger-tint/40 p-5">
             <p className="text-sm text-body">
               This removes <strong>{notes.length} notes</strong> and <strong>{tags.length} tags</strong>, unpublishes
               every shared link, and deletes your login. It cannot be undone.
