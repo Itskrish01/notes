@@ -75,7 +75,13 @@ export function usePayPalCheckout() {
           components: ["paypal-payments"],
           pageType: "checkout",
         });
-        const methods = await sdk.findEligibleMethods({ currencyCode: "USD" });
+        const methods = await sdk.findEligibleMethods({ currencyCode: "USD" }).catch((e: unknown) => {
+          throw new Error(
+            `PayPal couldn't check payment methods in ${config.environment === "production" ? "live" : "sandbox"} mode (${
+              e instanceof Error ? e.message : "unknown error"
+            }). Make sure PAYPAL_ENV matches your keys.`
+          );
+        });
         if (!methods.isEligible("paypal")) {
           if (!cancelled) {
             setReason(
