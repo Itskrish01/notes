@@ -1,9 +1,16 @@
 import "server-only";
 import { CREDIT_PACKAGES, type CreditPackage } from "./credits";
 
-/** "production" for live payments, "sandbox" for testing (PAYPAL_ENV=sandbox). */
+/**
+ * "production" for live payments, "sandbox" for testing. PAYPAL_ENV wins when
+ * set; otherwise only the production deployment goes live — Vercel previews
+ * and local dev default to sandbox so test builds never take real money.
+ */
 export function paypalEnvironment(): "production" | "sandbox" {
-  const env = (process.env.PAYPAL_ENV ?? (process.env.NODE_ENV === "production" ? "live" : "sandbox"))
+  const deployedLive = process.env.VERCEL_ENV
+    ? process.env.VERCEL_ENV === "production"
+    : process.env.NODE_ENV === "production";
+  const env = (process.env.PAYPAL_ENV || (deployedLive ? "live" : "sandbox"))
     .trim()
     .toLowerCase();
   return env === "live" || env === "production" ? "production" : "sandbox";
@@ -37,6 +44,29 @@ async function accessToken() {
   if (!res.ok) throw new Error(`PayPal auth failed (${res.status})`);
   const data = (await res.json()) as { access_token: string };
   return data.access_token;
+}
+
+let credentialsChecked = false;
+
+/**
+ * Confirms the client id/secret work against the selected PayPal environment.
+ * Returns null when they do, or a human-readable reason (no secrets included).
+ */
+export async function checkPayPalCredentials(): Promise<string | null> {
+  if (credentialsChecked) return null;
+  try {
+    await accessToken();
+    credentialsChecked = true;
+    return null;
+  } catch (e) {
+    const env = paypalEnvironment();
+    const other = env === "production" ? "sandbox" : "live";
+    const status = e instanceof Error ? e.message.match(/\((\d+)\)/)?.[1] : undefined;
+    if (status === "401") {
+      return `PayPal rejected these keys in ${env === "production" ? "live" : "sandbox"} mode. If they are ${other} keys, set PAYPAL_ENV=${other}`;
+    }
+    return `Couldn't reach PayPal to verify the keys (${e instanceof Error ? e.message : "unknown error"})`;
+  }
 }
 
 interface PayPalOrder {
